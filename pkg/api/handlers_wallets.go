@@ -8,8 +8,8 @@ import (
 
 	"github.com/hanzoai/orm"
 
-	"github.com/luxfi/mpc/pkg/address"
-	"github.com/luxfi/mpc/pkg/db"
+	"lux.network/mpc/pkg/address"
+	"lux.network/mpc/pkg/db"
 )
 
 // deriveFromPubKey turns a stored hex public key into an address using one of

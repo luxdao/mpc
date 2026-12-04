@@ -22,17 +22,17 @@ import (
 	"github.com/nats-io/nats.go"
 	"github.com/rs/zerolog"
 
-	"github.com/luxfi/fhe"
-	"github.com/luxfi/lattice/v7/multiparty"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/protocols/tfhe"
+	"lux.network/fhe"
+	"lux.network/lattice/v7/multiparty"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/protocols/tfhe"
 
-	"github.com/luxfi/mpc/pkg/identity"
-	"github.com/luxfi/mpc/pkg/keyinfo"
-	"github.com/luxfi/mpc/pkg/kvstore"
-	"github.com/luxfi/mpc/pkg/messaging"
-	"github.com/luxfi/mpc/pkg/types"
-	"github.com/luxfi/mpc/pkg/utils"
+	"lux.network/mpc/pkg/identity"
+	"lux.network/mpc/pkg/keyinfo"
+	"lux.network/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/messaging"
+	"lux.network/mpc/pkg/types"
+	"lux.network/mpc/pkg/utils"
 )
 
 // tfheParams resolves the parameter set every threshold-FHE wallet uses:

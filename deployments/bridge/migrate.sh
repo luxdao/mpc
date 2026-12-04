@@ -31,7 +31,7 @@ build_image() {
     echo
     echo "Building Lux MPC Docker image..."
     cd ../.. # Go to project root
-    docker build -t luxfi/lux-mpc:latest .
+    docker build -t lux.network/lux-mpc:latest .
     cd deployments/bridge
     echo "✓ Docker image built"
 }

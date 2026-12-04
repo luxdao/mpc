@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/luxfi/mpc/pkg/client"
-	"github.com/luxfi/mpc/pkg/event"
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/client"
+	"lux.network/mpc/pkg/event"
+	"lux.network/mpc/pkg/types"
 	"github.com/nats-io/nats.go"
 )
 

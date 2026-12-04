@@ -18,11 +18,11 @@ import (
 
 	"github.com/decred/dcrd/dcrec/secp256k1/v4"
 
-	cryptothreshold "github.com/luxfi/crypto/threshold"
+	cryptothreshold "lux.network/crypto/threshold"
 
-	"github.com/luxfi/mpc/pkg/protocol"
-	"github.com/luxfi/mpc/pkg/protocol/cggmp21"
-	"github.com/luxfi/mpc/pkg/protocol/frost"
+	"lux.network/mpc/pkg/protocol"
+	"lux.network/mpc/pkg/protocol/cggmp21"
+	"lux.network/mpc/pkg/protocol/frost"
 )
 
 // Register installs these adapters into the process-global crypto/threshold

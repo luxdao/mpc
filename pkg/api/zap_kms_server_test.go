@@ -1,4 +1,4 @@
-// In-process KMS ZAP server round-trip test. Spins up a real luxfi/zap.Node
+// In-process KMS ZAP server round-trip test. Spins up a real lux.network/zap.Node
 // listener, dials it as a synthetic client, exercises the handshake +
 // status / sign / keygen opcodes, and asserts wire framing.
 package api
@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/zap"
+	"lux.network/zap"
 
-	"github.com/luxfi/mpc/pkg/types"
-	kmszap "github.com/luxfi/mpc/pkg/zap"
+	"lux.network/mpc/pkg/types"
+	kmszap "lux.network/mpc/pkg/zap"
 )
 
 // stubBackend implements MPCBackend with deterministic results so tests can
@@ -91,7 +91,7 @@ func startServer(t *testing.T) (*KMSZapServer, string, func()) {
 	return srv, addr, func() { srv.Stop() }
 }
 
-// dialClient creates a luxfi/zap.Node, dials the server, and returns the
+// dialClient creates a lux.network/zap.Node, dials the server, and returns the
 // peer ID once a connection is up.
 func dialClient(t *testing.T, addr string) (*zap.Node, string) {
 	t.Helper()

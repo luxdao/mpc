@@ -10,10 +10,10 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
 
-	"github.com/luxfi/mpc/pkg/evm"
+	"lux.network/mpc/pkg/evm"
 )
 
 // evmCommand groups the operator tools for signing Lux (and any EVM) transactions

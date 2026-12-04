@@ -1,20 +1,20 @@
 'use client'
 
-import { AppProvider } from '@luxfi/ui'
-import { AuthProvider } from '@luxfi/ui/auth'
+import { AppProvider } from '@luxdao/ui'
+import { AuthProvider } from '@luxdao/ui/auth'
 import { useEffect, useState, type ReactNode } from 'react'
 
 import { clearTokens } from '@/lib/auth'
 
 // The root providers: brand + identity, both resolved from the HOST.
 //
-// `AppProvider` (@luxfi/ui) carries the white-label — brand, gui theme row,
+// `AppProvider` (@luxdao/ui) carries the white-label — brand, gui theme row,
 // OIDC issuer and IAM client id all come from the Host header, so one image
 // serves mpc.lux.network, mpc.zoo.network and mpc.pars.network with no
 // per-deployment branding table. It also owns the QueryClient, so there is one
 // query cache per surface instead of one per provider file.
 //
-// `AuthProvider` (@luxfi/ui/auth) is the identity read AND the PKCE login,
+// `AuthProvider` (@luxdao/ui/auth) is the identity read AND the PKCE login,
 // bound to that same host. This file used to hand-roll the credential half —
 // `configureIam` + `startLogin` + `logout` — and so did lux/market, while
 // lux/explore hand-built an authorize URL with no PKCE at all. One flow now

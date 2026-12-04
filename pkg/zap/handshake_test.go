@@ -1,5 +1,5 @@
 // Smoke test for the vendored ML-KEM-768 hybrid handshake. The audited
-// reference suite lives in luxfi/kms/pkg/zap. This file pins three
+// reference suite lives in lux.network/kms/pkg/zap. This file pins three
 // invariants that MUST hold for KMS↔MPC interop:
 //
 //  1. NewClient → ServerRespond → ClientFinish round-trips with hybrid=true

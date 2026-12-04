@@ -94,8 +94,8 @@ changelog:
 
 dockers:
   - image_templates:
-      - "luxfi/mpc:{{ .Tag }}-amd64"
-      - "ghcr.io/luxfi/mpc:{{ .Tag }}-amd64"
+      - "lux.network/mpc:{{ .Tag }}-amd64"
+      - "oci.hanzo.ai/luxdao/mpc:{{ .Tag }}-amd64"
     dockerfile: Dockerfile
     use: buildx
     goarch: amd64
@@ -109,8 +109,8 @@ dockers:
       - "--label=org.opencontainers.image.description=MPC - Threshold Signature Service"
       - "--label=org.opencontainers.image.licenses=MIT"
   - image_templates:
-      - "luxfi/mpc:{{ .Tag }}-arm64"
-      - "ghcr.io/luxfi/mpc:{{ .Tag }}-arm64"
+      - "lux.network/mpc:{{ .Tag }}-arm64"
+      - "oci.hanzo.ai/luxdao/mpc:{{ .Tag }}-arm64"
     dockerfile: Dockerfile
     use: buildx
     goarch: arm64
@@ -125,28 +125,28 @@ dockers:
       - "--label=org.opencontainers.image.licenses=MIT"
 
 docker_manifests:
-  - name_template: "luxfi/mpc:{{ .Tag }}"
+  - name_template: "lux.network/mpc:{{ .Tag }}"
     image_templates:
-      - "luxfi/mpc:{{ .Tag }}-amd64"
-      - "luxfi/mpc:{{ .Tag }}-arm64"
-  - name_template: "luxfi/mpc:latest"
+      - "lux.network/mpc:{{ .Tag }}-amd64"
+      - "lux.network/mpc:{{ .Tag }}-arm64"
+  - name_template: "lux.network/mpc:latest"
     image_templates:
-      - "luxfi/mpc:{{ .Tag }}-amd64"
-      - "luxfi/mpc:{{ .Tag }}-arm64"
-  - name_template: "ghcr.io/luxfi/mpc:{{ .Tag }}"
+      - "lux.network/mpc:{{ .Tag }}-amd64"
+      - "lux.network/mpc:{{ .Tag }}-arm64"
+  - name_template: "oci.hanzo.ai/luxdao/mpc:{{ .Tag }}"
     image_templates:
-      - "ghcr.io/luxfi/mpc:{{ .Tag }}-amd64"
-      - "ghcr.io/luxfi/mpc:{{ .Tag }}-arm64"
-  - name_template: "ghcr.io/luxfi/mpc:latest"
+      - "oci.hanzo.ai/luxdao/mpc:{{ .Tag }}-amd64"
+      - "oci.hanzo.ai/luxdao/mpc:{{ .Tag }}-arm64"
+  - name_template: "oci.hanzo.ai/luxdao/mpc:latest"
     image_templates:
-      - "ghcr.io/luxfi/mpc:{{ .Tag }}-amd64"
-      - "ghcr.io/luxfi/mpc:{{ .Tag }}-arm64"
+      - "oci.hanzo.ai/luxdao/mpc:{{ .Tag }}-amd64"
+      - "oci.hanzo.ai/luxdao/mpc:{{ .Tag }}-arm64"
 
 nfpms:
   - id: packages
     package_name: mpcd
     vendor: Lux Industries Inc
-    homepage: https://github.com/luxfi/mpc
+    homepage: https://github.com/luxdao/mpc
     maintainer: Lux Development Team <dev@lux.network>
     description: |-
       MPC - Multi-Party Computation Threshold Signature Service
@@ -176,13 +176,13 @@ release:
     
     ### Container Images
     
-    - `docker pull luxfi/mpc:{{ .Tag }}`
-    - `docker pull ghcr.io/luxfi/mpc:{{ .Tag }}`
+    - `docker pull lux.network/mpc:{{ .Tag }}`
+    - `docker pull oci.hanzo.ai/luxdao/mpc:{{ .Tag }}`
     
     ### Verifying Checksums
     
     ```bash
-    curl -L https://github.com/luxfi/mpc/releases/download/{{ .Tag }}/checksums.txt | sha256sum -c --ignore-missing
+    curl -L https://github.com/luxdao/mpc/releases/download/{{ .Tag }}/checksums.txt | sha256sum -c --ignore-missing
     ```
 
 announce:

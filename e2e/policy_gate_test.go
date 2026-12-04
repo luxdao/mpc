@@ -5,7 +5,7 @@ package e2e
 
 // Per-node policy gate end-to-end test.
 //
-// Build tag rationale: the e2e module imports luxfi/zapdb which is not
+// Build tag rationale: the e2e module imports lux.network/zapdb which is not
 // in go.mod (pre-existing breakage tracked separately). This file is
 // gated behind `-tags policygate` so it can be exercised independently
 // of the daemon-driven e2e tests:
@@ -40,10 +40,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/intent"
-	"github.com/luxfi/mpc/pkg/mpc"
-	"github.com/luxfi/mpc/pkg/policy"
-	"github.com/luxfi/mpc/pkg/risk"
+	"lux.network/mpc/pkg/intent"
+	"lux.network/mpc/pkg/mpc"
+	"lux.network/mpc/pkg/policy"
+	"lux.network/mpc/pkg/risk"
 )
 
 const (

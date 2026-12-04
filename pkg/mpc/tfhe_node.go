@@ -8,7 +8,7 @@ package mpc
 import (
 	"fmt"
 
-	"github.com/luxfi/mpc/pkg/messaging"
+	"lux.network/mpc/pkg/messaging"
 )
 
 // CreateTFHEKeyGenSession starts a dealerless threshold-FHE key generation

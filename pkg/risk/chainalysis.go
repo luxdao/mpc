@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/intent"
+	"lux.network/mpc/pkg/intent"
 )
 
 // ChainalysisProvider screens addresses against the Chainalysis KYT API.

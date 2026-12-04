@@ -12,7 +12,7 @@ import (
 
 	"github.com/hanzoai/orm"
 
-	"github.com/luxfi/mpc/pkg/db"
+	"lux.network/mpc/pkg/db"
 )
 
 // errOperationConflict signals concurrent modification of an Operation's

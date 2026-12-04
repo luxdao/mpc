@@ -4,7 +4,7 @@
 
 services:
   api:
-    image: ghcr.io/luxfi/mpc-api:latest
+    image: oci.hanzo.ai/luxdao/mpc-api:latest
     command: >
       start --mode consensus
       --api-listen :8081
@@ -23,7 +23,7 @@ services:
       retries: 3
 
   dashboard:
-    image: ghcr.io/luxfi/mpc-dashboard:latest
+    image: oci.hanzo.ai/luxdao/mpc-dashboard:latest
     ports:
       - "3000:3000"
     environment:

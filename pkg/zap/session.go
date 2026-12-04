@@ -10,7 +10,7 @@
 // big-endian monotonic counter. The direction tag prevents a sealed frame
 // the server emits from being re-injected on the client→server channel
 // and vice versa. The counter is enforced never to wrap inside a single
-// session; the underlying TCP stream from luxfi/zap delivers frames
+// session; the underlying TCP stream from lux.network/zap delivers frames
 // strictly in-order so peer counters stay in lockstep without any
 // sequence number on the wire.
 //

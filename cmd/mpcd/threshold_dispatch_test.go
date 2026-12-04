@@ -1,14 +1,14 @@
 // Copyright (C) 2026, Lux Industries Inc. All rights reserved.
 // See the file LICENSE for licensing terms.
 
-// Verifies the embedded threshold dispatcher (luxfi/threshold/pkg/thresholdd)
+// Verifies the embedded threshold dispatcher (lux.network/threshold/pkg/thresholdd)
 // is reachable from mpcd's process and answers a full keygen → sign → verify
 // round-trip over the ZAP wire with at least one production scheme (FROST —
 // fast keygen, no upstream flakiness).
 //
 // These tests used to drive "bls". thresholdd no longer serves that scheme —
 // trusted-dealer threshold-BLS custody was ripped for security (H-2) and
-// luxfi/threshold v1.12.x exposes only cggmp21, frost, pulsar, corona,
+// lux.network/threshold v1.12.x exposes only cggmp21, frost, pulsar, corona,
 // magnetar and doerner — so every call answered `unknown procedure
 // "bls.keygen"` instead of exercising the dispatcher. FROST is a live
 // production scheme on the same wire, so the assertions below are unchanged
@@ -29,7 +29,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/threshold/pkg/thresholdd"
+	"lux.network/threshold/pkg/thresholdd"
 )
 
 // startEmbeddedDispatcher brings up the threshold ZAP dispatcher on an

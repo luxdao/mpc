@@ -18,7 +18,7 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/intent"
+	"lux.network/mpc/pkg/intent"
 )
 
 // FHEVerifier-side errors. Distinct from LocalVerifier errors so the audit
@@ -61,9 +61,9 @@ type FChainClient interface {
 // FChainClient — local evaluation avoids one network hop per intent
 // and benefits from the plan cache (compile-once-per-policy-version).
 //
-// Concrete implementations live in luxfi/fhe (which owns the
+// Concrete implementations live in lux.network/fhe (which owns the
 // dependencies on fhe.Parameters / BootstrapKey / *Engine). Keeping
-// the interface here means luxfi/mpc does not depend on luxfi/fhe.
+// the interface here means lux.network/mpc does not depend on lux.network/fhe.
 type PlanProvider interface {
 	// EvaluatePlan compiles+caches the policy referenced by
 	// (policyID, policyHash), encrypts the intent fields under the
@@ -82,7 +82,7 @@ type PlanProvider interface {
 
 // ThresholdDecryptor performs threshold decryption of an FHE ciphertext
 // produced by FChainClient. In production this is wired to the M-Chain
-// MPC committee running luxfi/lattice's t-of-n threshold protocol.
+// MPC committee running lux.network/lattice's t-of-n threshold protocol.
 //
 // Errors are treated as "deny" by the verifier — failing-closed is the
 // only safe posture when the committee cannot reach consensus on a bit.

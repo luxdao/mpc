@@ -12,7 +12,7 @@ In the bridge's Go backend:
 
 ```bash
 cd /Users/z/work/lux/bridge/app/server
-go get github.com/luxfi/mpc@v0.3.1  # or latest tag
+go get lux.network/mpc@v0.3.1  # or latest tag
 ```
 
 ### 2. Import and Use the Package
@@ -21,9 +21,9 @@ go get github.com/luxfi/mpc@v0.3.1  # or latest tag
 package main
 
 import (
-    "github.com/luxfi/mpc/pkg/client"
-    "github.com/luxfi/mpc/pkg/mpc"
-    "github.com/luxfi/mpc/pkg/types"
+    "lux.network/mpc/pkg/client"
+    "lux.network/mpc/pkg/mpc"
+    "lux.network/mpc/pkg/types"
 )
 
 // Initialize MPC client
@@ -41,8 +41,8 @@ package mpc
 
 import (
     "context"
-    "github.com/luxfi/mpc/pkg/client"
-    "github.com/luxfi/mpc/pkg/types"
+    "lux.network/mpc/pkg/client"
+    "lux.network/mpc/pkg/types"
 )
 
 type BridgeMPCService struct {
@@ -82,12 +82,12 @@ func (s *BridgeMPCService) Sign(ctx context.Context, keyID string, message []byt
 
 The MPC module exports these packages:
 
-- `github.com/luxfi/mpc/pkg/client` - High-level client API
-- `github.com/luxfi/mpc/pkg/mpc` - Core MPC node implementation
-- `github.com/luxfi/mpc/pkg/types` - Common types and messages
-- `github.com/luxfi/mpc/pkg/messaging` - NATS messaging utilities
-- `github.com/luxfi/mpc/pkg/infra` - Consul integration
-- `github.com/luxfi/mpc/pkg/kvstore` - BadgerDB storage
+- `lux.network/mpc/pkg/client` - High-level client API
+- `lux.network/mpc/pkg/mpc` - Core MPC node implementation
+- `lux.network/mpc/pkg/types` - Common types and messages
+- `lux.network/mpc/pkg/messaging` - NATS messaging utilities
+- `lux.network/mpc/pkg/infra` - Consul integration
+- `lux.network/mpc/pkg/kvstore` - BadgerDB storage
 
 ## Version Tags
 
@@ -95,12 +95,12 @@ Current version: `v0.3.1`
 
 To use a specific version:
 ```bash
-go get github.com/luxfi/mpc@v0.3.1
+go get lux.network/mpc@v0.3.1
 ```
 
 To use the latest:
 ```bash
-go get github.com/luxfi/mpc@latest
+go get lux.network/mpc@latest
 ```
 
 ## Creating a New Release
@@ -141,7 +141,7 @@ cp lux-mpc ../bridge/
 Use:
 ```go
 // New way - Go module
-import "github.com/luxfi/mpc/pkg/client"
+import "lux.network/mpc/pkg/client"
 mpcClient := client.NewClient(config)
 ```
 

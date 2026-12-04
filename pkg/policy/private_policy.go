@@ -14,7 +14,7 @@ import (
 // ============================================================
 
 // FHEEngine provides homomorphic encryption operations.
-// This interface abstracts the underlying FHE implementation (luxfi/fhe).
+// This interface abstracts the underlying FHE implementation (lux.network/fhe).
 type FHEEngine interface {
 	// Encryption
 	Encrypt64(value uint64) EncryptedValue

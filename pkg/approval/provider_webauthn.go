@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	mpcwebauthn "github.com/luxfi/mpc/pkg/webauthn"
+	mpcwebauthn "lux.network/mpc/pkg/webauthn"
 )
 
 // WebAuthnProvider implements ApprovalProvider for FIDO2 / WebAuthn

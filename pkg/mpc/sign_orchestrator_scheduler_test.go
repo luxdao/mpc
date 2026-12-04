@@ -7,7 +7,7 @@
 // This file lives in package mpc_test alongside the existing
 // per-node policy-gate tests so it runs under the same `go test
 // ./pkg/mpc/...` invocation. There is a pre-existing breakage in
-// pkg/policy (luxfi/fhe import path resolution) that blocks pkg/mpc
+// pkg/policy (lux.network/fhe import path resolution) that blocks pkg/mpc
 // from compiling at HEAD; once that is resolved, this test passes
 // without further changes — see the truth-table in
 // pkg/scheduler/orchestrator_integration_test.go for the same
@@ -24,11 +24,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/intent"
-	"github.com/luxfi/mpc/pkg/mpc"
-	"github.com/luxfi/mpc/pkg/policy"
-	"github.com/luxfi/mpc/pkg/risk"
-	"github.com/luxfi/mpc/pkg/scheduler"
+	"lux.network/mpc/pkg/intent"
+	"lux.network/mpc/pkg/mpc"
+	"lux.network/mpc/pkg/policy"
+	"lux.network/mpc/pkg/risk"
+	"lux.network/mpc/pkg/scheduler"
 )
 
 // buildVerifier returns a LocalVerifier that approves the canonical

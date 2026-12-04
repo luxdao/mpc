@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/intent"
-	"github.com/luxfi/mpc/pkg/mpc"
-	"github.com/luxfi/mpc/pkg/policy"
-	"github.com/luxfi/mpc/pkg/risk"
+	"lux.network/mpc/pkg/intent"
+	"lux.network/mpc/pkg/mpc"
+	"lux.network/mpc/pkg/policy"
+	"lux.network/mpc/pkg/risk"
 )
 
 func TestSignGate_NilGate(t *testing.T) {

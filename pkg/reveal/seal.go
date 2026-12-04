@@ -7,8 +7,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	tr "github.com/luxfi/threshold/protocols/reveal"
+	"lux.network/threshold/pkg/math/curve"
+	tr "lux.network/threshold/protocols/reveal"
 )
 
 // PublicKeySize is the length of the group key a ring publishes for a wallet:

@@ -6,26 +6,26 @@ import (
 	"fmt"
 	"sync"
 
-	log "github.com/luxfi/log"
+	log "lux.network/log"
 	"github.com/nats-io/nats.go"
 
-	"github.com/luxfi/threshold/pkg/ecdsa"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/cmp"
-	"github.com/luxfi/threshold/protocols/cmp/config"
+	"lux.network/threshold/pkg/ecdsa"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/cmp"
+	"lux.network/threshold/protocols/cmp/config"
 	"github.com/rs/zerolog"
 
-	"github.com/luxfi/mpc/pkg/encoding"
-	"github.com/luxfi/mpc/pkg/event"
-	"github.com/luxfi/mpc/pkg/identity"
-	"github.com/luxfi/mpc/pkg/keyinfo"
-	"github.com/luxfi/mpc/pkg/kvstore"
-	"github.com/luxfi/mpc/pkg/messaging"
-	"github.com/luxfi/mpc/pkg/types"
-	"github.com/luxfi/mpc/pkg/utils"
+	"lux.network/mpc/pkg/encoding"
+	"lux.network/mpc/pkg/event"
+	"lux.network/mpc/pkg/identity"
+	"lux.network/mpc/pkg/keyinfo"
+	"lux.network/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/messaging"
+	"lux.network/mpc/pkg/types"
+	"lux.network/mpc/pkg/utils"
 )
 
 type SignSession interface {
@@ -433,7 +433,7 @@ func (s *cggmp21SigningSession) publishResult() {
 
 	// Canonical Ethereum-format signature via the shared threshold helper:
 	// EIP-2 low-S normalization + recovery id in one place. The previous path
-	// emitted a raw, possibly high-S S; luxfi/evm ecrecover rejects a high-S
+	// emitted a raw, possibly high-S S; lux.network/evm ecrecover rejects a high-S
 	// signature ("invalid sender", EIP-2). SigEthereum returns R.x‖S(low)‖V so
 	// every consumer (KMS /sign, bridge) gets an EVM-ready signature.
 	ethSig, err := s.signature.SigEthereum()

@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	luxhsm "github.com/luxfi/hsm"
+	luxhsm "lux.network/hsm"
 )
 
 // AWSKMSProvider produces ECDSA-P256 / secp256k1 approval signatures using
@@ -118,7 +118,7 @@ func (p *AWSKMSProvider) ApproveIntent(ctx context.Context, approverID string, i
 		return ApprovalSignature{}, fmt.Errorf("approval/aws-kms: approver %q not enrolled", approverID)
 	}
 	digest := intent.Digest()
-	// luxfi/hsm AWS Signer hashes the message itself (MessageType=DIGEST).
+	// lux.network/hsm AWS Signer hashes the message itself (MessageType=DIGEST).
 	// We pass digest[:] directly — the wrapper SHA-256s it again, which is
 	// what AWS KMS expects when MessageType=DIGEST and the input IS already
 	// the digest bytes. To avoid double-hash, pass the canonical Bytes()

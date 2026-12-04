@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/types"
 )
 
 // mockMPCBackend implements MPCBackend for KMS handler tests.

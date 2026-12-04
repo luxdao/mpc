@@ -71,7 +71,7 @@ package compatibility
 
 import (
     "net/http"
-    "github.com/luxfi/lux-mpc/pkg/client"
+    "lux.network/lux-mpc/pkg/client"
 )
 
 // BridgeCompatServer provides backward compatibility with bridge API
@@ -115,7 +115,7 @@ Update bridge deployment to use MPC:
 # docker-compose.yaml
 services:
   mpc-node-0:
-    image: luxfi/lux-mpc:latest
+    image: lux.network/lux-mpc:latest
     environment:
       - MPC_CONFIG=/config/config.yaml
       - NODE_ID=0

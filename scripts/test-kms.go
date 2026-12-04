@@ -7,7 +7,7 @@ import (
 
 	"github.com/spf13/viper"
 
-	"github.com/luxfi/mpc/pkg/kms"
+	"lux.network/mpc/pkg/kms"
 )
 
 func main() {

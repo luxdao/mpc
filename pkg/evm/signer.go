@@ -11,7 +11,7 @@
 //
 // An account is derived from a curve, never a byte length: the address is the
 // last 20 bytes of Keccak256 over the 64-byte uncompressed secp256k1 public key,
-// which is exactly what luxfi/geth's own sender recovery computes, so an account
+// which is exactly what lux.network/geth's own sender recovery computes, so an account
 // derived here and a sender recovered from an assembled transaction are the same
 // value by construction.
 package evm
@@ -22,8 +22,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/geth/common"
+	"lux.network/crypto"
+	"lux.network/geth/common"
 )
 
 // digestLen is the width of an EVM signing digest: Keccak256 is 32 bytes, and
@@ -40,7 +40,7 @@ type Signature struct {
 	V byte
 }
 
-// Bytes returns the 65-byte r‖s‖v encoding luxfi/geth and every EVM tool
+// Bytes returns the 65-byte r‖s‖v encoding lux.network/geth and every EVM tool
 // consume. v is 0 or 1, the low form; callers that need the EIP-155 or typed
 // form get it from transaction assembly, not from here.
 func (sig Signature) Bytes() []byte {
@@ -97,7 +97,7 @@ func Account(pub []byte) (common.Address, error) {
 		return common.Address{}, err
 	}
 	// address = Keccak256(X‖Y)[12:], i.e. the uncompressed key without its 0x04
-	// tag. This is byte-for-byte what luxfi/geth's recoverPlain computes for a
+	// tag. This is byte-for-byte what lux.network/geth's recoverPlain computes for a
 	// transaction sender.
 	return common.BytesToAddress(crypto.Keccak256(uncompressed[1:])[12:]), nil
 }

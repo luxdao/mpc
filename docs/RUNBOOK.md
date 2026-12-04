@@ -22,7 +22,7 @@ where it has not been filled in yet. PRs welcome.
   - `9999` — P2P ZAP transport (peer ↔ peer)
   - `9800` — internal MPC API (bearer-auth, K8s-internal only)
   - `8081` — dashboard API (JWT-auth, may be ingressed)
-  - `9653` — KMS-facing ZAP (consumed by `luxfi/kms`)
+  - `9653` — KMS-facing ZAP (consumed by `lux.network/kms`)
   - `7301` — embedded threshold dispatcher (loopback by default)
 - Persistent state: `--data` directory (key shares in ZapDB, dashboard
   in SQLite, backups under `backups/`)

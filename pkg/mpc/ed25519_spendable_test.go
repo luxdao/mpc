@@ -6,15 +6,15 @@ import (
 	"crypto/sha256"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/pkg/taproot"
-	"github.com/luxfi/threshold/protocols/frost"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/pkg/taproot"
+	"lux.network/threshold/protocols/frost"
 	"github.com/mr-tron/base58"
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/mpc/pkg/address"
+	"lux.network/mpc/pkg/address"
 )
 
 // ed25519Keygen runs the keygen the daemon's Ed25519 session runs, then puts

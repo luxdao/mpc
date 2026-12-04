@@ -4,7 +4,7 @@ This document provides comprehensive guidance for AI assistants working with the
 
 ## ✅ `eddsa_pub_key` / `sol_address` are LIVE — Ed25519, and only from `KeygenEd25519`
 
-Solana/TON keys are real as of `luxfi/threshold` **v1.12.7**, which added the
+Solana/TON keys are real as of `lux.network/threshold` **v1.12.7**, which added the
 FROST(Ed25519, SHA-512) ciphersuite of RFC 9591. This section previously said the
 opposite and told you to leave `eddsa_pub_key` empty; that blocker is cleared.
 
@@ -114,7 +114,7 @@ wallet's address, so live wallets need a coordinated migration, never re-key in 
 sign: `node.go CreateSignSession` rejects `len(signers) < keyInfo.Threshold+1`
 (`ErrNotEnoughParticipants`); the cmp library independently rejects it at
 `cmp.Sign → sign.StartSign → config.CanSign → ValidThreshold(t, n)` (false when `t > n-1`).
-Property pinned by `luxfi/threshold` test `protocols/cmp/degree2_proof_test.go` (degree-2:
+Property pinned by `lux.network/threshold` test `protocols/cmp/degree2_proof_test.go` (degree-2:
 2 signers refused, 3 verify).
 
 ### Ring status (2026-07-15)
@@ -122,9 +122,9 @@ Property pinned by `luxfi/threshold` test `protocols/cmp/degree2_proof_test.go` 
 |------|----------|-------|--------|--------|
 | zoo-mpc | zoo-mpc / do-sfo3-zoo-k8s | zooai/mpc:1.17.12 | **degree 2 (3-of-5)** | ✅ FIXED + PROVEN. Fresh wallet `zoo-threshold-proof-v1` (pub `02f21a7a…`, EVM `0x394d6480…`) real sign verifies; KMS-driven wallet `713f5c2d…` (pub `0360ac6b…`) also degree-2, KMS sign verifies. |
 | hanzo-mpc | hanzo-mpc / do-sfo3-hanzo-k8s | →hanzoai/mpc:1.17.12 | degree 1 (2-of-3) | deploy in progress (separate agent) |
-| bridge-mpc | bridge-mpc / do-sfo3-lux-k8s | luxfi/mpc:v1.17.9 | **degree 0 (1-of-5) 🔴** | VULNERABLE — see below |
-| lux-mpc | lux-mpc / do-sfo3-lux-k8s | luxfi/mpc:v1.10.0 | **degree 0 (1-of-n) 🔴** | STAGED (7-version jump = risky; 5 PVC snapshots `mpc-node-{0..4}-prefix1712` ReadyToUse) |
-| lux-bridge (own 3-node ring) | lux-bridge / do-sfo3-lux-k8s | luxfi/mpc:v1.5.3 | — | dormant, 0 keygens, holds NO keys → not a vuln |
+| bridge-mpc | bridge-mpc / do-sfo3-lux-k8s | lux.network/mpc:v1.17.9 | **degree 0 (1-of-5) 🔴** | VULNERABLE — see below |
+| lux-mpc | lux-mpc / do-sfo3-lux-k8s | lux.network/mpc:v1.10.0 | **degree 0 (1-of-n) 🔴** | STAGED (7-version jump = risky; 5 PVC snapshots `mpc-node-{0..4}-prefix1712` ReadyToUse) |
+| lux-bridge (own 3-node ring) | lux-bridge / do-sfo3-lux-k8s | lux.network/mpc:v1.5.3 | — | dormant, 0 keygens, holds NO keys → not a vuln |
 
 ### 🔴 HIGH-STAKES BRIDGE-ORACLE FINDING
 The LUX↔ZOO corridor signer keys are **degree-0 (1-of-n)**: a SINGLE compromised MPC node
@@ -157,7 +157,7 @@ presented in `OpAuthHello` (0x00EF) BEFORE the X25519+ML-KEM-768
 handshake. Configured via `ZAP_JWKS_URL`, `ZAP_EXPECTED_ISS`,
 `ZAP_EXPECTED_AUDIENCES`, `ZAP_AUTH_REQUIRED`. See `docs/zap-auth.md`.
 Backwards compatible: defaults to `auth=off`; flips to `auth=required`
-once every KMS deploys with bearer minting (luxfi/kms v1.9.0
+once every KMS deploys with bearer minting (lux.network/kms v1.9.0
 `pkg/iamclient`).
 
 ## 🏭 Production Deployment State (2026-03-02)
@@ -168,7 +168,7 @@ once every KMS deploys with bearer minting (luxfi/kms v1.9.0
 - `hanzo` — Legacy NATS/Consul MPC nodes (5 nodes, older deployment)
 
 ### Key Decisions
-- **Storage**: ZapDB (`github.com/luxfi/database/zapdb`) — our fork, NOT badger directly
+- **Storage**: ZapDB (`lux.network/database/zapdb`) — our fork, NOT badger directly
 - **Encryption**: `encdb.New(password, rawDB)` wraps ZapDB with ChaCha20-Poly1305; backups contain pre-encrypted values, restore into raw zapdb
 - **Dashboard API**: Port 8081, enabled by `MPC_API_DB` env var; uses ORM's `_entities` JSONB table
 - **Multi-tenancy**: One postgres instance, one `_entities` table, `kind` + `orgId` in JSONB data
@@ -669,7 +669,7 @@ make e2e-test
     vendor code in lux. To plug a vendor in from a downstream binary:
 
     ```go
-    import "github.com/luxfi/mpc/pkg/webauthn"
+    import "lux.network/mpc/pkg/webauthn"
     // Ed25519-envelope vendor — just supply the public key:
     webauthn.RegisterVerifier("acme-pad2", webauthn.Ed25519EnvelopeVerifier{
         PubKey: acmePubKey, ProviderID: "acme-pad2",

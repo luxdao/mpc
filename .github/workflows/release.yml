@@ -1,6 +1,6 @@
 name: Release
 
-# Builds ghcr.io/luxfi/mpc, cuts the GitHub release, and tells luxfi/universe
+# Builds oci.hanzo.ai/luxdao/mpc, cuts the GitHub release, and tells lux.network/universe
 # the image exists.
 #
 # THE SAME FILE ON BOTH PLANES, and that is the point rather than a duplicate.
@@ -69,7 +69,7 @@ concurrency:
 #   cloud-build-git's token as the gh_token build secret, source in by
 #   `git archive <tag> | kubectl exec -i … tar xzf -`, then per architecture
 #   `buildctl --addr tcp://<that arch's buildkitd pod IP>:1234 build …
-#   --output type=image,name=ghcr.io/luxfi/mpc:<tag>-<arch>,push=true`,
+#   --output type=image,name=oci.hanzo.ai/luxdao/mpc:<tag>-<arch>,push=true`,
 #   joined with `crane index append -m …-amd64 -m …-arm64 -t <tag>`.
 #
 #   Address the POD, not the service: buildkitd-node is a DaemonSet with one
@@ -91,7 +91,7 @@ jobs:
     # amd64 runner covers both and no cross-compiler is needed.
     runs-on: [linux-amd64]
     timeout-minutes: 30
-    # luxfi/* are PUBLIC modules, fetched and checksum-verified through the
+    # lux.network/* are PUBLIC modules, fetched and checksum-verified through the
     # default immutable proxy.golang.org + sum.golang.org. No GOPRIVATE /
     # GONOSUMDB / GOPROXY=direct bypass — those route around the checksum db.
     steps:
@@ -146,21 +146,21 @@ jobs:
     runs-on: [linux-amd64]
     timeout-minutes: 10
     steps:
-      - name: Tell luxfi/universe the image is published
+      - name: Tell lux.network/universe the image is published
         # Called against api.github.com explicitly. The old workflow used
         # peter-evans/repository-dispatch, which resolves GITHUB_API_URL — here
         # that is this forge's API, where a github.com PAT does not authenticate
-        # and luxfi/universe's dispatch endpoint does not live.
+        # and lux.network/universe's dispatch endpoint does not live.
         run: |
           set -euo pipefail
-          curl -fsSL -X POST https://api.github.com/repos/luxfi/universe/dispatches \
+          curl -fsSL -X POST https://api.github.com/repos/luxdao/universe/dispatches \
             -H 'Accept: application/vnd.github+json' \
             -H 'Authorization: Bearer ${{ secrets.UNIVERSE_PAT }}' \
             -d '{
                   "event_type": "image-published",
                   "client_payload": {
                     "service": "mpc",
-                    "image": "ghcr.io/luxfi/mpc:${{ github.ref_name }}",
+                    "image": "oci.hanzo.ai/luxdao/mpc:${{ github.ref_name }}",
                     "tag": "${{ github.ref_name }}"
                   }
                 }'

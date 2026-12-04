@@ -101,7 +101,7 @@ contract DEXVault {
 **MPC Configuration**:
 ```typescript
 // TypeScript client for DEX integration
-import { MPCClient } from '@luxfi/mpc-client';
+import { MPCClient } from '@luxdao/mpc-client';
 
 const client = new MPCClient({
     nodes: [
@@ -409,7 +409,7 @@ spec:
           - topologyKey: failure-domain.beta.kubernetes.io/zone
       containers:
       - name: mpc-node
-        image: luxfi/mpc:latest
+        image: lux.network/mpc:latest
         env:
         - name: NODE_ID
           valueFrom:

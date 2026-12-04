@@ -1,6 +1,6 @@
 // Package client — canonical client interface for Lux MPC.
 //
-//	import mpc "github.com/luxfi/mpc/client"
+//	import mpc "lux.network/mpc/client"
 //	var t mpc.Threshold = luxmpc.NewThreshold(cfg)
 
 package client

@@ -9,8 +9,8 @@ import (
 	"github.com/hashicorp/consul/api"
 	"github.com/samber/lo"
 
-	"github.com/luxfi/mpc/pkg/infra"
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/infra"
+	"lux.network/mpc/pkg/logger"
 )
 
 const (

@@ -20,8 +20,8 @@ XRPL uses **secp256k1** (ECDSA) signatures. The library automatically selects th
 
 ```go
 import (
-    "github.com/luxfi/mpc/pkg/types"
-    "github.com/luxfi/mpc/pkg/client"
+    "lux.network/mpc/pkg/types"
+    "lux.network/mpc/pkg/client"
 )
 
 // Create signing request for XRPL

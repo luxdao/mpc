@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/intent"
-	"github.com/luxfi/mpc/pkg/risk"
+	"lux.network/mpc/pkg/intent"
+	"lux.network/mpc/pkg/risk"
 )
 
 // signerKey is a generated keypair for an approval signer in tests.

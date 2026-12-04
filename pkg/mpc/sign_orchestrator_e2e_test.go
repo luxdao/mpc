@@ -4,7 +4,7 @@ package mpc_test
 //
 // Mirrors e2e/policy_gate_test.go, but lives in pkg/mpc so it runs
 // under the normal `go test ./pkg/mpc/...` flow. The e2e module has
-// a pre-existing build break (missing luxfi/zapdb dep) so the
+// a pre-existing build break (missing lux.network/zapdb dep) so the
 // equivalent test there is gated behind -tags policygate.
 
 import (
@@ -16,10 +16,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/intent"
-	"github.com/luxfi/mpc/pkg/mpc"
-	"github.com/luxfi/mpc/pkg/policy"
-	"github.com/luxfi/mpc/pkg/risk"
+	"lux.network/mpc/pkg/intent"
+	"lux.network/mpc/pkg/mpc"
+	"lux.network/mpc/pkg/policy"
+	"lux.network/mpc/pkg/risk"
 )
 
 const numClusterNodes = 3

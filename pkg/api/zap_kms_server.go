@@ -1,6 +1,6 @@
 // Package api — KMS-facing ZAP server.
 //
-// This file implements a luxfi/zap node that exposes MPC threshold operations
+// This file implements a lux.network/zap node that exposes MPC threshold operations
 // to the KMS control plane. KMS dials this node, runs the ML-KEM-768 hybrid
 // handshake (kms/pkg/zap), then issues opcode-prefixed JSON requests for
 // keygen / sign / reshare / status / wallet lookup. The wire contract is the
@@ -22,16 +22,16 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/zap"
+	"lux.network/zap"
 
-	"github.com/luxfi/mpc/pkg/logger"
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/logger"
+	"lux.network/mpc/pkg/types"
 
-	kmszap "github.com/luxfi/mpc/pkg/zap"
+	kmszap "lux.network/mpc/pkg/zap"
 )
 
 // KMS-facing opcode constants. These are the contract with
-// luxfi/kms/pkg/mpc/zap_client.go and MUST stay in lockstep with that file.
+// lux.network/kms/pkg/mpc/zap_client.go and MUST stay in lockstep with that file.
 const (
 	OpKMSStatus  uint16 = 0x0001
 	OpKMSKeygen  uint16 = 0x0010
@@ -44,7 +44,7 @@ const (
 	OpKMSReveal uint16 = 0x0031
 )
 
-// KMSZapServer wires MPCBackend onto a luxfi/zap.Node and frames responses in
+// KMSZapServer wires MPCBackend onto a lux.network/zap.Node and frames responses in
 // KMS's opcode-prefixed JSON dialect.
 type KMSZapServer struct {
 	backend MPCBackend
@@ -64,7 +64,7 @@ type KMSZapServer struct {
 	node *zap.Node
 }
 
-// StartKMSZAP creates a luxfi/zap.Node bound to listenAddr and registers KMS
+// StartKMSZAP creates a lux.network/zap.Node bound to listenAddr and registers KMS
 // opcode handlers. Returns the server (so callers can stop it on shutdown).
 //
 // nodeID is the ZAP advertised identity — KMS uses it as the auditable

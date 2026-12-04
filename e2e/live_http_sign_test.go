@@ -29,7 +29,7 @@
 //	  -run TestLiveHTTPSign -count=1 -timeout 300s -v
 //
 // mpcd is built from the repo ROOT module (the checked-out source), not from
-// the e2e module's pinned luxfi/mpc dependency — so this exercises the local
+// the e2e module's pinned lux.network/mpc dependency — so this exercises the local
 // tree. See buildMPCD.
 package e2e
 

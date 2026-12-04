@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
 // Committee is the FHE policy gate's threshold decryptor, backed by the
-// M-Chain committee of github.com/luxfi/threshold/protocols/tfhe.
+// M-Chain committee of lux.network/threshold/protocols/tfhe.
 //
 // One encrypted verdict bit goes to every member; each returns a partial
 // decryption under its own share, bound by digest to the ciphertext. Any
@@ -15,8 +15,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/fhe"
-	"github.com/luxfi/threshold/protocols/tfhe"
+	"lux.network/fhe"
+	"lux.network/threshold/protocols/tfhe"
 )
 
 // PartyClient is the per-member RPC client, one per node holding one share.

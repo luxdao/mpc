@@ -13,12 +13,12 @@ import (
 	chimw "github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
 
-	"github.com/luxfi/mpc/pkg/custody"
-	"github.com/luxfi/mpc/pkg/db"
-	"github.com/luxfi/mpc/pkg/txtracker"
-	"github.com/luxfi/mpc/pkg/types"
-	"github.com/luxfi/mpc/pkg/wallet"
-	"github.com/luxfi/mpc/pkg/webauthn"
+	"lux.network/mpc/pkg/custody"
+	"lux.network/mpc/pkg/db"
+	"lux.network/mpc/pkg/txtracker"
+	"lux.network/mpc/pkg/types"
+	"lux.network/mpc/pkg/wallet"
+	"lux.network/mpc/pkg/webauthn"
 )
 
 // MPCBackend is the interface the API layer uses to trigger MPC operations.
@@ -62,7 +62,7 @@ type KeygenResult struct {
 	// for instead of assuming it. Keygen takes no per-request threshold — the
 	// ring's own --threshold governs — so without these fields a client that
 	// requests 3-of-5 has no way to learn it actually got something else. That
-	// is not hypothetical: luxfi/kms pkg/keys/manager.go validated req.Threshold
+	// is not hypothetical: lux.network/kms pkg/keys/manager.go validated req.Threshold
 	// and then stored `Threshold: result.Threshold`, which was always 0 because
 	// mpcd never sent the field. Every validator key set on record reads 0-of-0.
 	// Clients must compare these against what they requested and fail closed.

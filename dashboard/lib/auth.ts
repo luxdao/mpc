@@ -3,7 +3,7 @@
 // TWO tokens, two audiences, said plainly:
 //   * the IAM access token — the SESSION. Owned by @hanzo/iam (PKCE, one
 //     refresh timer) under its own `hanzo_iam_*` keys, and read by the shared
-//     @luxfi/ui chrome. Nothing in this file touches it.
+//     @luxdao/ui chrome. Nothing in this file touches it.
 //   * the MPC API JWT below — minted FROM the IAM token by `POST /auth/oidc`,
 //     and only good against the MPC API.
 //

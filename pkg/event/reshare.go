@@ -1,6 +1,6 @@
 package event
 
-import "github.com/luxfi/mpc/pkg/types"
+import "lux.network/mpc/pkg/types"
 
 type ResharingResultEvent struct {
 	WalletID     string        `json:"wallet_id"`

@@ -8,7 +8,7 @@ import (
 
 	"github.com/hanzoai/orm"
 
-	"github.com/luxfi/mpc/pkg/db"
+	"lux.network/mpc/pkg/db"
 )
 
 // TradeApprovalExpiry is the window within which the user must approve.

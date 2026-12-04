@@ -1,4 +1,4 @@
-import { Check } from '@luxfi/ui/icons'
+import { Check } from '@luxdao/ui/icons'
 
 interface DeployWizardProps {
   currentStep: 'type' | 'config' | 'advanced' | 'deploy'

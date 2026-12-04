@@ -23,7 +23,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/luxfi/mpc/pkg/approval"
+	"lux.network/mpc/pkg/approval"
 )
 
 // approvalSession tracks a pending approval bundle for a single intent.

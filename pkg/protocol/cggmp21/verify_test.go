@@ -4,11 +4,11 @@ import (
 	"crypto/rand"
 	"testing"
 
-	tecdsa "github.com/luxfi/threshold/pkg/ecdsa"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/sample"
+	tecdsa "lux.network/threshold/pkg/ecdsa"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/sample"
 
-	"github.com/luxfi/mpc/pkg/protocol"
+	"lux.network/mpc/pkg/protocol"
 )
 
 // newTestSignature produces a genuine ECDSA signature over hash under secret

@@ -9,11 +9,11 @@ import (
 
 	"github.com/hanzoai/orm"
 
-	"github.com/luxfi/zap"
+	"lux.network/zap"
 
-	"github.com/luxfi/mpc/pkg/db"
-	"github.com/luxfi/mpc/pkg/logger"
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/db"
+	"lux.network/mpc/pkg/logger"
+	"lux.network/mpc/pkg/types"
 )
 
 // ZAP opcodes for MPC API operations (0x0060-0x006F range).

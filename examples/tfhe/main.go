@@ -18,7 +18,7 @@ func main() {
 	fmt.Println()
 
 	// Note: This example demonstrates the concepts and API usage.
-	// Full TFHE requires the luxfi/fhe package to be properly configured.
+	// Full TFHE requires the lux.network/fhe package to be properly configured.
 
 	// Define MPC nodes with 2-of-3 threshold
 	partyIDs := []string{"node1", "node2", "node3"}

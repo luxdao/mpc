@@ -1,7 +1,7 @@
 /*
  * The MPC dashboard rides the canonical Lux token set.
  *
- * @luxfi/ui/tokens.css supplies every --background / --foreground / --card /
+ * @luxdao/ui/tokens.css supplies every --background / --foreground / --card /
  * --muted / --border / --input / --ring / --primary / --secondary / --accent /
  * --destructive value, in both modes, off one achromatic ladder.
  *
@@ -12,7 +12,7 @@
  * as a different product. The tokens are hex now, not bare HSL triples, so
  * tailwind.config.ts consumes var(--x) directly instead of hsl(var(--x)).
  */
-@import '@luxfi/ui/tokens.css';
+@import '@luxdao/ui/tokens.css';
 
 @tailwind base;
 @tailwind components;

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/luxfi/mpc/pkg/db"
+	"lux.network/mpc/pkg/db"
 )
 
 func mustMarshal(t *testing.T, v interface{}) []byte {

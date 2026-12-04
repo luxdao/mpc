@@ -1,10 +1,10 @@
 'use client'
 
-import { AppNav } from '@luxfi/ui'
+import { AppNav } from '@luxdao/ui'
 import { usePathname } from 'next/navigation'
 
 // The nav is the ONE nav — brand, org switcher, links, settings, user menu —
-// from @luxfi/ui. It used to be a bespoke header with a bespoke user menu and
+// from @luxdao/ui. It used to be a bespoke header with a bespoke user menu and
 // `hidden md:flex` links that simply vanished on a phone with nothing to
 // replace them; the shared chrome collapses them into the same gui Sheet the
 // switchers use, so mobile is a real presentation rather than an omission.

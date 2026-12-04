@@ -34,7 +34,7 @@ services:
 
   # MPC Node 0 (consensus mode)
   lux-mpc-0:
-    image: ghcr.io/luxfi/mpc:latest
+    image: oci.hanzo.ai/luxdao/mpc:latest
     platform: linux/amd64
     command:
       - mpcd
@@ -68,7 +68,7 @@ services:
 
   # MPC Node 1 (consensus mode)
   lux-mpc-1:
-    image: ghcr.io/luxfi/mpc:latest
+    image: oci.hanzo.ai/luxdao/mpc:latest
     platform: linux/amd64
     command:
       - mpcd
@@ -102,7 +102,7 @@ services:
 
   # MPC Node 2 (consensus mode)
   lux-mpc-2:
-    image: ghcr.io/luxfi/mpc:latest
+    image: oci.hanzo.ai/luxdao/mpc:latest
     platform: linux/amd64
     command:
       - mpcd

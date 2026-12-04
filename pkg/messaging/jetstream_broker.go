@@ -11,7 +11,7 @@ import (
 	"github.com/nats-io/nats.go"
 	"github.com/nats-io/nats.go/jetstream"
 
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/logger"
 )
 
 var (

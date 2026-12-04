@@ -6,8 +6,8 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/sample"
 )
 
 // CurvePoint and PublicKey must be exact inverses. Every signature

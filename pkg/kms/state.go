@@ -14,7 +14,7 @@
 //
 //   - MemoryNonceStore — in-process map, suitable for tests and single-
 //     process dev. Resets on restart (does NOT survive crashes).
-//   - DatabaseNonceStore — backed by a luxfi/database.Database (Hanzo
+//   - DatabaseNonceStore — backed by a lux.network/database.Database (Hanzo
 //     Base / ZapDB / encdb). Survives restart, GC reclaims expired
 //     entries.
 //
@@ -30,7 +30,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/database"
+	"lux.network/database"
 )
 
 // Errors surfaced by the store + gate. Callers MUST distinguish — a
@@ -166,7 +166,7 @@ func (m *MemoryNonceStore) EpochSet(epoch uint64) error {
 
 func (m *MemoryNonceStore) Close() error { return nil }
 
-// DatabaseNonceStore is a luxfi/database-backed implementation. Use
+// DatabaseNonceStore is a lux.network/database-backed implementation. Use
 // with encdb-wrapped ZapDB for at-rest encryption (Hanzo Base in prod).
 //
 // Layout:

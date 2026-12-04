@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/address"
-	"github.com/luxfi/mpc/pkg/event"
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/address"
+	"lux.network/mpc/pkg/event"
+	"lux.network/mpc/pkg/logger"
 )
 
 // runEd25519Keygen runs FROST distributed key generation over edwards25519 and

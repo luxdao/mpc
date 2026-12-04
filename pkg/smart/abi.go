@@ -1,5 +1,5 @@
 // Package smart provides Ethereum ABI encoding utilities for Safe and ERC-4337.
-// Uses only luxfi/crypto — no go-ethereum or third-party ABI libraries.
+// Uses only lux.network/crypto — no go-ethereum or third-party ABI libraries.
 package smart
 
 import (

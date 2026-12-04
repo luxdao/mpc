@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Check } from '@luxfi/ui/icons'
+import { Check } from '@luxdao/ui/icons'
 import { Nav } from '@/components/layout/nav'
 import { api } from '@/lib/api'
 import type { Wallet } from '@/lib/types'

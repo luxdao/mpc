@@ -9,8 +9,8 @@ import (
 	"github.com/hanzoai/orm"
 	"golang.org/x/crypto/sha3"
 
-	"github.com/luxfi/mpc/pkg/db"
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/db"
+	"lux.network/mpc/pkg/types"
 )
 
 // Bridge signing request — matches the bridge server's expected format.

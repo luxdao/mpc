@@ -4,13 +4,13 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/party"
 
-	"github.com/luxfi/mpc/pkg/identity"
-	"github.com/luxfi/mpc/pkg/keyinfo"
-	"github.com/luxfi/mpc/pkg/kvstore"
-	"github.com/luxfi/mpc/pkg/logger"
-	"github.com/luxfi/mpc/pkg/messaging"
+	"lux.network/mpc/pkg/identity"
+	"lux.network/mpc/pkg/keyinfo"
+	"lux.network/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/logger"
+	"lux.network/mpc/pkg/messaging"
 )
 
 const (

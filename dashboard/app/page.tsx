@@ -9,7 +9,7 @@
 'use client'
 
 import { startLogin } from '@hanzo/iam/browser'
-import { useIdentity, useWhiteLabel } from '@luxfi/ui'
+import { useIdentity, useWhiteLabel } from '@luxdao/ui'
 import Link from 'next/link'
 
 const features = [

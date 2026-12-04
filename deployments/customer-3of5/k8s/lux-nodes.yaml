@@ -62,7 +62,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: mpcd
-          image: ghcr.io/luxfi/mpc:latest
+          image: oci.hanzo.ai/luxdao/mpc:latest
           args:
             - mpcd
             - start

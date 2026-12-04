@@ -1,6 +1,6 @@
 // Status is a TONE, not a hue. Lux permits exactly two hues — success and error
 // — and carries everything else on the achromatic ladder, so `pending` no longer
-// paints itself amber. Tones resolve through @luxfi/ui/tokens.css, which means a
+// paints itself amber. Tones resolve through @luxdao/ui/tokens.css, which means a
 // white-label host retints them without a rebuild.
 const TONE_CLASS = {
   good: 'bg-[var(--muted)] text-[var(--color-status-good)] border-[var(--border)]',

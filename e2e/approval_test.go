@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/approval"
+	"lux.network/mpc/pkg/approval"
 )
 
 // e2eIntent is the test stand-in for pkg/intent.CanonicalIntent.

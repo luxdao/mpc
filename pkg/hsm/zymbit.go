@@ -11,7 +11,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/logger"
 )
 
 // ZymbitProvider implements Provider using the Zymbit Secure Compute Module REST API.

@@ -1,7 +1,7 @@
 'use client'
 
-import { useWhiteLabel } from '@luxfi/ui'
-import { AuthCallback } from '@luxfi/ui/auth'
+import { useWhiteLabel } from '@luxdao/ui'
+import { AuthCallback } from '@luxdao/ui/auth'
 import { useRouter } from 'next/navigation'
 import { Suspense } from 'react'
 import { markSession, setTokens, setUserEmail } from '@/lib/auth'
@@ -11,7 +11,7 @@ import { api } from '@/lib/api'
 // https://<host>/auth/callback.
 //
 // The state check, the PKCE verifier and the code→token exchange are
-// `@luxfi/ui/auth`'s (which is `@hanzo/iam`'s). This page says only what MPC
+// `@luxdao/ui/auth`'s (which is `@hanzo/iam`'s). This page says only what MPC
 // does with a fresh session. It used to restate the exchange, the error card
 // and the spinner — as did lux/explore's callback, over a DIFFERENT and
 // PKCE-less exchange.

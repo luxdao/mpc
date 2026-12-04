@@ -10,7 +10,7 @@ import (
 
 	"github.com/hanzoai/orm"
 
-	"github.com/luxfi/mpc/pkg/db"
+	"lux.network/mpc/pkg/db"
 )
 
 // errSessionConflict is the sentinel for concurrent session mutation. Callers

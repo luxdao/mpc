@@ -14,14 +14,14 @@ import (
 	"time"
 
 	"github.com/hashicorp/consul/api"
-	badger "github.com/luxfi/zapdb"
-	"github.com/luxfi/zapdb/options"
+	badger "lux.network/zapdb"
+	"lux.network/zapdb/options"
 	"github.com/nats-io/nats.go"
 	"github.com/stretchr/testify/require"
 	"gopkg.in/yaml.v2"
 
-	"github.com/luxfi/mpc/pkg/client"
-	"github.com/luxfi/mpc/pkg/event"
+	"lux.network/mpc/pkg/client"
+	"lux.network/mpc/pkg/event"
 )
 
 const (

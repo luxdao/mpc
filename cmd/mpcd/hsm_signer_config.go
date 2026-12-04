@@ -11,7 +11,7 @@ import (
 )
 
 // buildHSMSignerConfig assembles the per-provider configuration map that
-// hsm.NewSigner consumes. The luxfi/hsm factory reads each provider's
+// hsm.NewSigner consumes. The lux.network/hsm factory reads each provider's
 // config keys from the supplied map first, then falls back to its
 // documented MPC_HSM_<PROVIDER>_* environment variables. The job of this
 // helper is therefore narrow:
@@ -90,7 +90,7 @@ func buildHSMSignerConfig(c *cli.Command, provider string) (map[string]string, e
 }
 
 // supportedHSMSignerProviders lists the canonical signer provider names
-// accepted by luxfi/hsm.NewSigner. Kept in lockstep with that factory's
+// accepted by lux.network/hsm.NewSigner. Kept in lockstep with that factory's
 // switch — adding an entry here without a matching factory case is a
 // configuration lie.
 func supportedHSMSignerProviders() []string {
@@ -107,7 +107,7 @@ func supportedHSMSignerProviders() []string {
 }
 
 // isSupportedHSMSignerProvider returns true when the given provider name
-// (already lower-cased + trimmed) is one luxfi/hsm.NewSigner will accept.
+// (already lower-cased + trimmed) is one lux.network/hsm.NewSigner will accept.
 // Aliases honored by the factory (yubico/yubi for yubihsm, lattice for
 // gridplus, pq/post-quantum for mldsa) are accepted here so the surface
 // stays consistent between the helper and the factory.

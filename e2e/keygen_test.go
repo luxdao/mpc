@@ -9,8 +9,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/mpc/pkg/event"
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/event"
+	"lux.network/mpc/pkg/logger"
 )
 
 func TestKeyGeneration(t *testing.T) {

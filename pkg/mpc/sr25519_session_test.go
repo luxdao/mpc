@@ -3,9 +3,9 @@ package mpc
 import (
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/protocols/frost"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/protocols/frost"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

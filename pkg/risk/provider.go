@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/intent"
+	"lux.network/mpc/pkg/intent"
 )
 
 // Verdict is the outcome of a risk screening call.

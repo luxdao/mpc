@@ -1,4 +1,4 @@
-module github.com/luxfi/mpc
+module lux.network/mpc
 
 go 1.27.1
 
@@ -31,17 +31,17 @@ require (
 	github.com/hanzoai/sqlite v0.4.0
 	github.com/hanzos3/go-sdk v1.0.2
 	github.com/hashicorp/consul/api v1.33.7
-	github.com/luxfi/cc v0.3.0
-	github.com/luxfi/crypto v1.20.2
-	github.com/luxfi/database v1.21.5
-	github.com/luxfi/fhe v1.11.3
-	github.com/luxfi/geth v1.20.2
-	github.com/luxfi/hsm v1.1.3
-	github.com/luxfi/lattice/v7 v7.1.4
-	github.com/luxfi/log v1.4.3
-	github.com/luxfi/metric v1.8.1
-	github.com/luxfi/threshold v1.12.16
-	github.com/luxfi/zap v1.2.6
+	lux.network/cc v0.3.0
+	lux.network/crypto v1.20.14
+	lux.network/database v1.21.6
+	lux.network/fhe v1.11.5
+	lux.network/geth v1.20.4
+	lux.network/hsm v1.1.3
+	lux.network/lattice/v7 v7.1.8
+	lux.network/log v1.6.4
+	lux.network/metric v1.11.4
+	lux.network/threshold v1.12.17
+	lux.network/zap v1.2.12
 	github.com/mitchellh/mapstructure v1.5.0
 	github.com/mr-tron/base58 v1.3.0
 	github.com/nats-io/nats.go v1.50.0
@@ -164,29 +164,29 @@ require (
 	github.com/klauspost/cpuid/v2 v2.3.0 // indirect
 	github.com/klauspost/crc32 v1.3.0 // indirect
 	github.com/kylelemons/godebug v1.1.0 // indirect
-	github.com/luxfi/accel v1.2.4 // indirect
-	github.com/luxfi/age v1.6.0 // indirect
-	github.com/luxfi/cache v1.3.1 // indirect
-	github.com/luxfi/compress v0.1.1 // indirect
-	github.com/luxfi/concurrent v0.1.1 // indirect
-	github.com/luxfi/consensus v1.36.81 // indirect
-	github.com/luxfi/constants v1.6.2 // indirect
-	github.com/luxfi/container v0.2.2 // indirect
-	github.com/luxfi/corona v0.10.4 // indirect
-	github.com/luxfi/crypto/ipa v1.2.4 // indirect
-	github.com/luxfi/dkg v0.3.5 // indirect
-	github.com/luxfi/ids v1.3.2 // indirect
-	github.com/luxfi/lens v0.2.1 // indirect
-	github.com/luxfi/magnetar v1.2.3 // indirect
-	github.com/luxfi/math v1.5.1 // indirect
-	github.com/luxfi/math/big v0.1.0 // indirect
-	github.com/luxfi/mdns v0.1.1 // indirect
-	github.com/luxfi/mlwe v0.3.0 // indirect
-	github.com/luxfi/mock v0.1.1 // indirect
-	github.com/luxfi/pq v1.1.2 // indirect
-	github.com/luxfi/pulsar v1.9.2 // indirect
-	github.com/luxfi/sampler v1.1.0 // indirect
-	github.com/luxfi/zapdb v1.10.6 // indirect
+	lux.network/accel v1.3.4 // indirect
+	lux.network/age v1.6.1 // indirect
+	lux.network/cache v1.3.6 // indirect
+	lux.network/compress v0.1.4 // indirect
+	lux.network/concurrent v0.1.3 // indirect
+	lux.network/consensus v1.36.96 // indirect
+	lux.network/constants v1.6.6 // indirect
+	lux.network/container v0.2.6 // indirect
+	lux.network/corona v0.10.7 // indirect
+	lux.network/crypto/ipa v1.2.5 // indirect
+	lux.network/dkg v0.5.1 // indirect
+	lux.network/ids v1.3.5 // indirect
+	lux.network/lens v0.2.4 // indirect
+	lux.network/magnetar v1.4.2 // indirect
+	lux.network/math v1.5.4 // indirect
+	lux.network/math/big v0.1.1 // indirect
+	lux.network/mdns v0.2.2 // indirect
+	lux.network/mlwe v0.3.1 // indirect
+	lux.network/mock v0.2.1 // indirect
+	lux.network/pq v1.1.3 // indirect
+	lux.network/pulsar v1.9.8 // indirect
+	lux.network/sampler v1.2.1 // indirect
+	lux.network/zapdb v1.10.8 // indirect
 	github.com/mattn/go-colorable v0.1.15 // indirect
 	github.com/mattn/go-isatty v0.0.22 // indirect
 	github.com/mgutz/ansi v0.0.0-20200706080929-d51e80ef957d // indirect
@@ -268,14 +268,14 @@ require (
 // v0.1.1 (not v0.1.0): v0.1.0's git bytes were force-republished, so its zip
 // hash diverges from the immutable sum.golang.org pin and no copy verifies;
 // v0.1.1 is the clean patch the proxy + checksum db agree on.
-replace github.com/agl/ed25519 => github.com/luxfi/edwards25519 v0.1.1
+replace github.com/agl/ed25519 => lux.network/edwards25519 v0.1.1
 
-replace github.com/luxfi/log v1.3.0 => github.com/luxfi/log v1.4.1
+replace lux.network/log v1.6.4 => lux.network/log v1.6.4
 
-// luxfi/genesis v1.5.21 / v1.5.22 are missing from proxy.golang.org; no
-// luxfi/mpc code path imports them, but transitive resolution can pick them
+// lux.network/genesis v1.5.21 / v1.5.22 are missing from proxy.golang.org; no
+// lux.network/mpc code path imports them, but transitive resolution can pick them
 // up. Excluded until genesis retags.
 exclude (
-	github.com/luxfi/genesis v1.5.21
-	github.com/luxfi/genesis v1.5.22
+	lux.network/genesis v1.16.26
+	lux.network/genesis v1.16.26
 )

@@ -29,5 +29,5 @@ labels:
 # Image is pinned per-release; the tag is the only thing operators
 # bump between deployments. CI tags new releases as v1.<minor>.<patch>.
 images:
-  - name: ghcr.io/luxfi/mpc
+  - name: oci.hanzo.ai/luxdao/mpc
     newTag: v1.10.0

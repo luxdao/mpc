@@ -2,7 +2,7 @@ package e2e
 
 // Tier lifecycle test — exercises the 9-tier wallet architecture end to end
 // without standing up a real MPC cluster. The package under test is
-// `github.com/luxfi/mpc/pkg/wallet`. The "e2e" framing is the lifecycle:
+// `lux.network/mpc/pkg/wallet`. The "e2e" framing is the lifecycle:
 // create → list → list-by-tier → assert domain separation → sign-dispatch
 // for each tier path. The actual MPC keygen/signing is exercised by the
 // other e2e tests in this package; this file proves the *policy/dispatch
@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/wallet"
+	"lux.network/mpc/pkg/wallet"
 )
 
 func mkNodes(prefix string, providers []string, hsms []string) []wallet.NodeBinding {

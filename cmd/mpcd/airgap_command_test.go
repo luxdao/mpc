@@ -6,12 +6,12 @@ package main
 import (
 	"testing"
 
-	"github.com/luxfi/hsm"
+	"lux.network/hsm"
 )
 
 // TestAirgapProvidersRoundTripFactory enforces the contract documented
 // on airgapProviders(): every reserved provider name MUST be a known
-// factory case in luxfi/hsm. We supply each constructor's required
+// factory case in lux.network/hsm. We supply each constructor's required
 // fields so we exercise the dispatch table and the per-signer
 // validators — the goal is to catch missing factory cases or rename
 // drift, not to validate operational config.

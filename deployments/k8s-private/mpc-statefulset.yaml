@@ -30,7 +30,7 @@ spec:
         - name: registry-luxfi
       containers:
         - name: mpc-node
-          image: ghcr.io/luxfi/mpc:v1.10.0
+          image: oci.hanzo.ai/luxdao/mpc:v1.10.0
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/luxfi/zap"
+	"lux.network/zap"
 )
 
 // The frame hanzoai/commerce builds, reproduced here rather than imported —

@@ -10,7 +10,7 @@
 // to gate workloads through LanePolicy.Eligible / WorkloadPolicy.Eligible.
 //
 // The trust + privacy enums (ComputeTrustMode, ConfidentialIOLevel,
-// WorkloadPrivacyClass) live in github.com/luxfi/lattice/v7/types because
+// WorkloadPrivacyClass) live in lux.network/lattice/v7/types because
 // they are also imported by FHE / KMS / cevm. This package only adds the
 // hardware-shape fields (GPU arch, backend, VRAM, peer interconnect, etc.)
 // that the scheduler needs on top.
@@ -22,7 +22,7 @@ import (
 	"errors"
 	"strings"
 
-	lattice "github.com/luxfi/lattice/v7/types"
+	lattice "lux.network/lattice/v7/types"
 )
 
 // GPUArch identifies the architectural family of a GPU. The scheduler uses

@@ -17,7 +17,7 @@ importers:
       '@hanzo/iam':
         specifier: ^0.21.18
         version: 0.21.18(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      '@luxfi/ui':
+      '@luxdao/ui':
         specifier: 7.4.9
         version: 7.4.9(ae66867249a41e6ab566845ea245d073)
       '@tanstack/react-query':
@@ -1657,7 +1657,7 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@luxfi/ui@7.4.9':
+  '@luxdao/ui@7.4.9':
     resolution: {integrity: sha512-94B7GQUCrx5e4Cjdk0rmT+sTctKy5rTDblkImFKiGwBhfsKOqJDnRfuEKvKUWZDyhEqDJAY8B/R1liOAF5sQfQ==}
     peerDependencies:
       '@hanzo/gui': ^7.3.0
@@ -8046,7 +8046,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@luxfi/ui@7.4.9(ae66867249a41e6ab566845ea245d073)':
+  '@luxdao/ui@7.4.9(ae66867249a41e6ab566845ea245d073)':
     dependencies:
       '@hanzo/gui': 8.3.5(react-dom@19.2.4(react@19.2.4))(react-native@0.86.2(@babel/core@7.29.0)(@react-native/metro-config@0.86.2(@babel/core@7.29.0))(@types/react@19.2.14)(react@19.2.4))(react@19.2.4)
       '@hanzogui/config': 7.3.0(expo@57.0.8)(react-dom@19.2.4(react@19.2.4))(react-native-reanimated@4.5.3(react-native-worklets@0.11.3(@babel/core@7.29.0)(@react-native/metro-config@0.86.2(@babel/core@7.29.0))(react-native@0.86.2(@babel/core@7.29.0)(@react-native/metro-config@0.86.2(@babel/core@7.29.0))(@types/react@19.2.14)(react@19.2.4))(react@19.2.4))(react-native@0.86.2(@babel/core@7.29.0)(@react-native/metro-config@0.86.2(@babel/core@7.29.0))(@types/react@19.2.14)(react@19.2.4))(react@19.2.4))(react-native@0.86.2(@babel/core@7.29.0)(@react-native/metro-config@0.86.2(@babel/core@7.29.0))(@types/react@19.2.14)(react@19.2.4))(react@19.2.4)(sf-symbols-typescript@2.2.0)

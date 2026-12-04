@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import { Zen } from '@hanzo/font/sans'
 import { ZenMono } from '@hanzo/font/mono'
-import { resolveWhiteLabel } from '@luxfi/ui/white-label'
+import { resolveWhiteLabel } from '@luxdao/ui/white-label'
 import { Providers } from './providers'
 import './globals.css'
 

@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	luxhsm "github.com/luxfi/hsm"
+	luxhsm "lux.network/hsm"
 )
 
 // GCPKMSProvider produces ECDSA-P256 approval signatures via Google Cloud
@@ -34,7 +34,7 @@ type gcpKMSEntry struct {
 
 // NewGCPKMS constructs a GCP-KMS-backed ApprovalProvider. config currently
 // has no required fields — credentials are picked up from
-// GOOGLE_APPLICATION_CREDENTIALS via luxfi/hsm.
+// GOOGLE_APPLICATION_CREDENTIALS via lux.network/hsm.
 func NewGCPKMS(config map[string]string) (ApprovalProvider, error) {
 	_ = config
 	signer, err := luxhsm.NewSigner("gcp", nil)

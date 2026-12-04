@@ -6,7 +6,7 @@ do
 if [ "$previous_tag" != 0 ];then
     tag_date=$(git log -1 --pretty=format:'%ad' --date=short ${previous_tag})
     printf "## ${previous_tag} (${tag_date})\n\n"
-    git log ${current_tag}...${previous_tag} --pretty=format:'*  %s [View](https://github.com/luxfi/mpc/commit/%H)' | grep -v Merge
+    git log ${current_tag}...${previous_tag} --pretty=format:'*  %s [View](https://github.com/luxdao/mpc/commit/%H)' | grep -v Merge
     printf "\n\n"
 fi
 previous_tag=${current_tag}

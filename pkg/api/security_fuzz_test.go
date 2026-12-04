@@ -9,7 +9,7 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/mpc/pkg/mpc"
+	"lux.network/mpc/pkg/mpc"
 )
 
 // ============================================================================

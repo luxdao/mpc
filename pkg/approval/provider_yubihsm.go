@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	luxhsm "github.com/luxfi/hsm"
+	luxhsm "lux.network/hsm"
 )
 
 // YubiHSMProvider produces ECDSA-P256 approval signatures via a Yubico
@@ -45,7 +45,7 @@ type yubihsmEntry struct {
 	PubKeyDER []byte
 }
 
-// NewYubiHSM constructs a YubiHSMProvider. The underlying luxfi/hsm
+// NewYubiHSM constructs a YubiHSMProvider. The underlying lux.network/hsm
 // signer handles wire-protocol details (session auth, AES-CMAC, AES-CBC).
 func NewYubiHSM(config map[string]string) (ApprovalProvider, error) {
 	signer, err := luxhsm.NewSigner("yubihsm", config)

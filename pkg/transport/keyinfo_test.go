@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/types"
 )
 
 // mapKV is the smallest thing satisfying kvstore.KVStore, so the real state

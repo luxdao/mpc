@@ -1,7 +1,7 @@
 'use client'
 
-import { useWhiteLabel } from '@luxfi/ui'
-import { useAuth } from '@luxfi/ui/auth'
+import { useWhiteLabel } from '@luxdao/ui'
+import { useAuth } from '@luxdao/ui/auth'
 import { useCallback } from 'react'
 
 // One button, one flow. The authorize URL, the PKCE challenge, the state nonce

@@ -22,8 +22,8 @@ import (
 
 	"github.com/hanzoai/orm"
 
-	"github.com/luxfi/mpc/pkg/db"
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/db"
+	"lux.network/mpc/pkg/logger"
 )
 
 const (

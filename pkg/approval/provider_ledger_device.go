@@ -32,7 +32,7 @@ import (
 // transactions — and the same hardware key signs Hanzo / Zoo / Pars
 // transactions through the Ethereum-compat path (chain_id replay
 // protection lives in the EIP-155 RLP body, not in the derivation
-// path). See github.com/luxfi/ledger/docs/CHAIN_PATHS.md.
+// path). See lux.network/ledger/docs/CHAIN_PATHS.md.
 //
 // Configuration:
 //

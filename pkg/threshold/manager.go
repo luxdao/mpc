@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/mpc/pkg/protocol"
-	"github.com/luxfi/mpc/pkg/protocol/cggmp21"
-	"github.com/luxfi/mpc/pkg/protocol/frost"
+	"lux.network/mpc/pkg/protocol"
+	"lux.network/mpc/pkg/protocol/cggmp21"
+	"lux.network/mpc/pkg/protocol/frost"
 )
 
 // SignatureScheme represents the type of signature scheme

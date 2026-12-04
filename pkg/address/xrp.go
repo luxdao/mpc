@@ -42,7 +42,7 @@ const xrplAccountIDPrefix = 0x00
 //
 // Only secp256k1 is accepted. XRPL also supports Ed25519 account keys (wire
 // prefix 0xED), and this wallet does hold an Ed25519 key, but the XRPL signing
-// path in luxfi/bridge emits ECDSA signatures only. An Ed25519 XRPL address
+// path in lux.network/bridge emits ECDSA signatures only. An Ed25519 XRPL address
 // would be an address we can fund and cannot spend from.
 func XRP(pub []byte) (string, error) {
 	compressed, err := RequireSecp256k1(pub)

@@ -6,23 +6,23 @@ import (
 	"fmt"
 	"sync"
 
-	log "github.com/luxfi/log"
+	log "lux.network/log"
 	"github.com/nats-io/nats.go"
 
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/frost"
-	"github.com/luxfi/threshold/protocols/frost/sign"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/frost"
+	"lux.network/threshold/protocols/frost/sign"
 	"github.com/rs/zerolog"
 
-	"github.com/luxfi/mpc/pkg/encoding"
-	"github.com/luxfi/mpc/pkg/event"
-	"github.com/luxfi/mpc/pkg/identity"
-	"github.com/luxfi/mpc/pkg/keyinfo"
-	"github.com/luxfi/mpc/pkg/kvstore"
-	"github.com/luxfi/mpc/pkg/messaging"
-	"github.com/luxfi/mpc/pkg/types"
-	"github.com/luxfi/mpc/pkg/utils"
+	"lux.network/mpc/pkg/encoding"
+	"lux.network/mpc/pkg/event"
+	"lux.network/mpc/pkg/identity"
+	"lux.network/mpc/pkg/keyinfo"
+	"lux.network/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/messaging"
+	"lux.network/mpc/pkg/types"
+	"lux.network/mpc/pkg/utils"
 )
 
 // DefaultSigningContext is the default Schnorrkel signing context for Substrate.

@@ -9,10 +9,10 @@ import (
 	"github.com/hashicorp/consul/api"
 	"github.com/urfave/cli/v3"
 
-	"github.com/luxfi/mpc/pkg/common/pathutil"
-	"github.com/luxfi/mpc/pkg/config"
-	"github.com/luxfi/mpc/pkg/infra"
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/common/pathutil"
+	"lux.network/mpc/pkg/config"
+	"lux.network/mpc/pkg/infra"
+	"lux.network/mpc/pkg/logger"
 )
 
 func registerPeers(ctx context.Context, c *cli.Command) error {

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/luxfi/threshold/pkg/thresholdd"
+	"lux.network/threshold/pkg/thresholdd"
 )
 
 // chain_profile.go — mpcd's chain-profile posture for the embedded
@@ -23,8 +23,8 @@ import (
 //
 // Decomplected: this file owns ONLY the config→Profile mapping and the
 // resolver construction. The gate mechanism (when to consult the
-// resolver, what the refusal means) stays in luxfi/threshold. No
-// bespoke resolver type, no luxfi/consensus/config dependency — we use
+// resolver, what the refusal means) stays in lux.network/threshold. No
+// bespoke resolver type, no lux.network/consensus/config dependency — we use
 // the canonical thresholdd.NewStaticChainProfileResolver the package
 // exposes precisely for embedders.
 //
@@ -47,7 +47,7 @@ import (
 // bound signing unless an operator deliberately downgrades posture
 // (legacy-compat) or allow-lists specific chains (--legacy-chains).
 //
-// "fips" is an alias for strict-pq: luxfi/consensus/config ProfileFIPS
+// "fips" is an alias for strict-pq: lux.network/consensus/config ProfileFIPS
 // (0x03) is IsPQ()==true and equally forbids the dealer shortcut.
 func chainProfileFromString(s string) (thresholdd.Profile, error) {
 	switch strings.ToLower(strings.TrimSpace(s)) {

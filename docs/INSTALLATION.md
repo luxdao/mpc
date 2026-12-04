@@ -28,7 +28,7 @@ key-share store (ZapDB) are all embedded in the `mpcd` binary.
 ## Clone and Build
 
 ```bash
-git clone https://github.com/luxfi/mpc.git
+git clone https://github.com/luxdao/mpc.git
 cd mpc
 ```
 
@@ -163,7 +163,7 @@ export JWT_SECRET=$(openssl rand -hex 32)
 docker compose up
 ```
 
-For multi-node clusters in containers, run one `ghcr.io/luxfi/mpc-api`
+For multi-node clusters in containers, run one `oci.hanzo.ai/luxdao/mpc-api`
 container per node and wire the `--peer` flags to the other containers'
 network addresses. See `deployments/onprem/README.md` for a worked
 example.

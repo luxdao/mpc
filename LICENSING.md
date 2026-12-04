@@ -13,6 +13,6 @@ of the Lux three-tier IP strategy.
 For the canonical Lux IP and licensing strategy and the precise
 definitions of "Authorized Network", "Descending Chain", and "Research
 Use", see:
-<https://github.com/luxfi/.github/blob/main/profile/README.md>
+<https://github.com/luxdao/.github/blob/main/profile/README.md>
 
 For commercial licensing inquiries, contact `licensing@lux.network`.

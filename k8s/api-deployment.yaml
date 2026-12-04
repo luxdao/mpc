@@ -28,7 +28,7 @@ spec:
         - name: registry-hanzo
       containers:
         - name: mpc-api
-          image: ghcr.io/luxfi/mpc-api:latest
+          image: oci.hanzo.ai/luxdao/mpc-api:latest
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

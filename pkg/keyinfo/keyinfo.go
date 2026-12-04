@@ -6,7 +6,7 @@ import (
 
 	"github.com/hashicorp/consul/api"
 
-	"github.com/luxfi/mpc/pkg/infra"
+	"lux.network/mpc/pkg/infra"
 )
 
 type KeyInfo struct {

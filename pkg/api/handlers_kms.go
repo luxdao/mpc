@@ -13,7 +13,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/types"
 )
 
 // ValidatorKeySet holds the MPC wallet reference for a validator's custodied
@@ -21,7 +21,7 @@ import (
 //
 // NAMING (truthful): the "Corona" slot is ed25519 signed via FROST threshold.
 // It is NOT post-quantum and NOT the Corona R-LWE lattice protocol (that is a
-// separate primitive in luxfi/threshold's dispatcher) — "Corona" here is a
+// separate primitive in lux.network/threshold's dispatcher) — "Corona" here is a
 // legacy slot label, not a PQ claim. Likewise the paired "BLS" slot is
 // secp256k1/CGGMP21 threshold ECDSA, not bls12-381 aggregation.
 //

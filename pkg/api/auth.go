@@ -13,7 +13,7 @@ import (
 	"github.com/hanzoai/orm"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/luxfi/mpc/pkg/db"
+	"lux.network/mpc/pkg/db"
 )
 
 type JWTClaims struct {

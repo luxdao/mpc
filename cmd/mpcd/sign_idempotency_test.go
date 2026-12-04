@@ -18,8 +18,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	mpcapi "github.com/luxfi/mpc/pkg/api"
-	"github.com/luxfi/mpc/pkg/types"
+	mpcapi "lux.network/mpc/pkg/api"
+	"lux.network/mpc/pkg/types"
 )
 
 // fields builds a signFields with sensible defaults, overridable per test.

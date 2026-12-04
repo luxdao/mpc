@@ -42,7 +42,7 @@ func TestFactory_AllProviders(t *testing.T) {
 		{"gcp-kms", "gcp-kms", nil, false},
 		{"azure-keyvault", "azure-keyvault", map[string]string{"vault_url": "https://x.vault.azure.net"}, false},
 		{"zymbit", "zymbit", map[string]string{"api_addr": "http://localhost:6789"}, false},
-		// yubihsm available since luxfi/hsm v1.1.3 (factory exposes the
+		// yubihsm available since lux.network/hsm v1.1.3 (factory exposes the
 		// hardware-wallet/airgap/USB providers).
 		{"yubihsm", "yubihsm", map[string]string{}, false},
 		{"unknown", "fake", nil, true},

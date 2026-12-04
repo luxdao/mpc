@@ -56,9 +56,9 @@ Recovered ~280 LOC of `airgap_command` plus the canonical product flows for Cold
 
 ## 2025-12-25 — `hsm` v1.1.3 dependency bump
 
-Bumped `luxfi/hsm` from v1.1.2 → v1.1.3 to pick up the universal factory dispatching all 7 hardware wallets (Coldcard, Foundation, Keystone, NGRAVE, GridPlus, Ledger, Trezor) plus cloud HSM, on-prem HSM, and ML-DSA backends.
+Bumped `lux.network/hsm` from v1.1.2 → v1.1.3 to pick up the universal factory dispatching all 7 hardware wallets (Coldcard, Foundation, Keystone, NGRAVE, GridPlus, Ledger, Trezor) plus cloud HSM, on-prem HSM, and ML-DSA backends.
 
-- Re-published as: `deps: bump luxfi/hsm v1.1.2 → v1.1.3 (airgap factory cases published)` (`c0f78221636901b5758fb645c265c56e3b96e71e`)
+- Re-published as: `deps: bump lux.network/hsm v1.1.2 → v1.1.3 (airgap factory cases published)` (`c0f78221636901b5758fb645c265c56e3b96e71e`)
 - Re-published as: `merge: mpc-bump-hsm-airgap-2026-04-28` (`d10daee3823fbf106ae859b171f99e49d7b64f5f`)
 - Key paths: `go.mod`, `go.sum`
 

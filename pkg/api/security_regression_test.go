@@ -10,8 +10,8 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/mpc/pkg/db"
-	"github.com/luxfi/mpc/pkg/mpc"
+	"lux.network/mpc/pkg/db"
+	"lux.network/mpc/pkg/mpc"
 )
 
 // === S-1: Passkey ECDH encryption must actually encrypt ===

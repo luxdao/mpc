@@ -1,4 +1,4 @@
-const { withLuxUi } = require('@luxfi/ui/next')
+const { withLuxUi } = require('@luxdao/ui/next')
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -24,6 +24,6 @@ const nextConfig = {
 }
 
 // ONE incantation for the gui engine (transpile list, react-native-web alias,
-// platform defines) — see @luxfi/ui/next. Hand-rolling it per surface is how
+// platform defines) — see @luxdao/ui/next. Hand-rolling it per surface is how
 // two apps end up transpiling different halves of the same engine.
 module.exports = withLuxUi(nextConfig)

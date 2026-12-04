@@ -31,7 +31,7 @@
 //
 //   - LocalReleaseGate — single-process KMS root (dev, single-tenant prod).
 //   - MPCReleaseGate   — threshold release; t-of-n KMS quorum must agree.
-//   - HSMReleaseGate   — HSM-backed root (AWS/GCP/Azure/Yubi via luxfi/hsm).
+//   - HSMReleaseGate   — HSM-backed root (AWS/GCP/Azure/Yubi via lux.network/hsm).
 //
 // All three satisfy the same ReleaseGate interface, so callers (the
 // confidential-jobs dispatcher in pkg/jobs) compose without branching.
@@ -51,7 +51,7 @@ import (
 	"golang.org/x/crypto/chacha20poly1305"
 	"golang.org/x/crypto/curve25519"
 
-	"github.com/luxfi/cc/attest"
+	"lux.network/cc/attest"
 )
 
 // CompositeAttestation is the contract surface the release gate consumes
@@ -345,7 +345,7 @@ const nonceBindingDomain = "kms/release/v1"
 // State (epoch + pending nonces + consumed-set) lives in the injected
 // NonceStore. Pass NewMemoryNonceStore() for tests; pass
 // NewDatabaseNonceStore(db) for production where db is an
-// encdb-wrapped ZapDB or any luxfi/database-compatible KV.
+// encdb-wrapped ZapDB or any lux.network/database-compatible KV.
 type LocalReleaseGate struct {
 	policy   ReleasePolicy
 	store    NonceStore
@@ -689,13 +689,13 @@ func (g *MPCReleaseGate) Threshold() int { return g.threshold }
 // TotalNodes returns n.
 func (g *MPCReleaseGate) TotalNodes() int { return g.totalNodes }
 
-// HSMReleaseGate routes the seal-key generation through luxfi/hsm so the
+// HSMReleaseGate routes the seal-key generation through lux.network/hsm so the
 // ephemeral private key never appears in process memory. Implementation
-// composes a luxfi/hsm Signer/Wrapper with the LocalReleaseGate state.
+// composes a lux.network/hsm Signer/Wrapper with the LocalReleaseGate state.
 //
 // The current build keeps the ECDH ephemeral in process (LocalReleaseGate
 // behavior) and uses HSM only for policy-attestation signing; once
-// luxfi/hsm exposes ECDH primitives this swaps in transparently without
+// lux.network/hsm exposes ECDH primitives this swaps in transparently without
 // changing the ReleaseGate interface.
 type HSMReleaseGate struct {
 	*LocalReleaseGate

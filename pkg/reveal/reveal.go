@@ -16,12 +16,12 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/protocols/frost"
-	"github.com/luxfi/threshold/protocols/reveal"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/protocols/frost"
+	"lux.network/threshold/protocols/reveal"
 
-	"github.com/luxfi/mpc/pkg/kvstore"
-	"github.com/luxfi/mpc/pkg/mpc"
+	"lux.network/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/mpc"
 )
 
 // ErrNoShare means this node holds no share for the key named. It is an answer,

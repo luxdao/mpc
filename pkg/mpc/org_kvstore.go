@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/luxfi/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/kvstore"
 )
 
 // OrgScopedKey returns the org-namespaced kvstore key.

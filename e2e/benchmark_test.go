@@ -4,7 +4,7 @@ import (
 	"crypto/rand"
 	"testing"
 
-	"github.com/luxfi/mpc/pkg/threshold"
+	"lux.network/mpc/pkg/threshold"
 )
 
 // BenchmarkProtocolKeyGen benchmarks key generation for MPC protocols

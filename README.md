@@ -2,17 +2,17 @@
 
 # MPC
 
-[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/mpc&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/mpc&ref=main&action=edit) [![Deploy with Hanzo](https://hanzo.app/badges/deploy-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/mpc&ref=main&action=deploy)
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/mpc&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/mpc&ref=main&action=edit) [![Deploy with Hanzo](https://hanzo.app/badges/deploy-with-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/mpc&ref=main&action=deploy)
 
 Threshold signing engine -- CGGMP21 (ECDSA), FROST (EdDSA/Schnorr), BLS, SR25519, and post-quantum lattice signatures (Pulsar M-LWE, Corona R-LWE, and double-lattice composition) via the embedded `thresholdd` dispatcher. No full private key reconstruction, ever.
 
 ```
-go get github.com/luxfi/mpc
+go get lux.network/mpc
 ```
 
 ## Architecture
 
-`luxfi/mpc` is a production MPC node (`mpcd`) that performs distributed key generation and threshold signing across a cluster. Each node holds a key share; `t` of `n` nodes must cooperate to produce a signature. The full private key never exists on any single machine, in memory or on disk.
+`lux.network/mpc` is a production MPC node (`mpcd`) that performs distributed key generation and threshold signing across a cluster. Each node holds a key share; `t` of `n` nodes must cooperate to produce a signature. The full private key never exists on any single machine, in memory or on disk.
 
 ### Protocols
 
@@ -28,7 +28,7 @@ go get github.com/luxfi/mpc
 
 Pulsar, Corona, and double-lattice are exposed via the embedded
 threshold dispatcher (`--threshold-listen`, default `127.0.0.1:7300`),
-which is `luxfi/threshold/pkg/thresholdd`. The dispatcher is a JSON-RPC
+which is `lux.network/threshold/pkg/thresholdd`. The dispatcher is a JSON-RPC
 2.0 surface shared with `cggmp21` / `frost` / `bls` — one wire, six
 schemes — and is consumed by the teleport bus
 (`~/work/lux/teleport/mpc/src/signers/`). The wire format is documented
@@ -143,7 +143,7 @@ curl -X POST http://localhost:9800/v1/sign \
 ### Go Client
 
 ```go
-import "github.com/luxfi/mpc/pkg/client"
+import "lux.network/mpc/pkg/client"
 
 c := client.New("http://localhost:9800")
 result, err := c.CreateWallet("w-001", "secp256k1")
@@ -194,18 +194,18 @@ cd e2e && make test
 
 ## Papers
 
-- [Lux Threshold MPC](https://github.com/luxfi/papers/blob/main/lux-threshold-mpc.pdf) -- protocol specification, security proofs
-- [Lux LSS MPC](https://github.com/luxfi/papers/blob/main/lux-lss-mpc.pdf) -- linear secret sharing in MPC
-- [Lux Validator MPC](https://github.com/luxfi/papers/blob/main/lux-validator-mpc.pdf) -- MPC integration with validator nodes
-- [Lux HSM Boundary](https://github.com/luxfi/papers/blob/main/lux-hsm-boundary.pdf) -- HSM trust boundary analysis
-- [Lux FHE MPC Hybrid](https://github.com/luxfi/papers/blob/main/lux-fhe-mpc-hybrid.pdf) -- FHE threshold decryption via MPC
-- [Lux M-Chain MPC](https://github.com/luxfi/papers/blob/main/lux-mchain-mpc.pdf) -- MPC chain architecture
+- [Lux Threshold MPC](https://github.com/luxdao/papers/blob/main/lux-threshold-mpc.pdf) -- protocol specification, security proofs
+- [Lux LSS MPC](https://github.com/luxdao/papers/blob/main/lux-lss-mpc.pdf) -- linear secret sharing in MPC
+- [Lux Validator MPC](https://github.com/luxdao/papers/blob/main/lux-validator-mpc.pdf) -- MPC integration with validator nodes
+- [Lux HSM Boundary](https://github.com/luxdao/papers/blob/main/lux-hsm-boundary.pdf) -- HSM trust boundary analysis
+- [Lux FHE MPC Hybrid](https://github.com/luxdao/papers/blob/main/lux-fhe-mpc-hybrid.pdf) -- FHE threshold decryption via MPC
+- [Lux M-Chain MPC](https://github.com/luxdao/papers/blob/main/lux-mchain-mpc.pdf) -- MPC chain architecture
 
 ## Dependencies
 
-- [`luxfi/threshold`](https://github.com/luxfi/threshold) -- CGGMP21 and FROST protocol implementations
-- [`luxfi/fhe`](https://github.com/luxfi/fhe) -- FHE threshold decryption sessions
-- [`luxfi/hsm`](https://github.com/luxfi/hsm) -- HSM abstraction layer
+- [`lux.network/threshold`](https://github.com/luxdao/threshold) -- CGGMP21 and FROST protocol implementations
+- [`lux.network/fhe`](https://github.com/luxdao/fhe) -- FHE threshold decryption sessions
+- [`lux.network/hsm`](https://github.com/luxdao/hsm) -- HSM abstraction layer
 - [`hanzoai/base`](https://github.com/hanzoai/base) -- Application framework
 
 ## License

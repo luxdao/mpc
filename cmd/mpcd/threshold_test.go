@@ -46,7 +46,7 @@ func TestKeygenDegreeForThreshold(t *testing.T) {
 // whoever happens to be ready, which changes when a pod restarts.
 //
 // This closes a real hole: mpcd's KeygenResult carried neither field, so
-// luxfi/kms stored Threshold:0 Parties:0 for every validator key set while its
+// lux.network/kms stored Threshold:0 Parties:0 for every validator key set while its
 // caller had requested 3-of-5 and passed validation.
 func TestConfiguredParticipants(t *testing.T) {
 	cases := []struct {

@@ -15,12 +15,12 @@ import (
 	"sort"
 	"time"
 
-	"github.com/luxfi/database"
-	"github.com/luxfi/database/zapdb"
-	"github.com/luxfi/metric"
+	"lux.network/database"
+	"lux.network/database/zapdb"
+	"lux.network/metric"
 	"github.com/rs/zerolog/log"
 
-	"github.com/luxfi/mpc/pkg/encryption"
+	"lux.network/mpc/pkg/encryption"
 )
 
 const (

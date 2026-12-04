@@ -11,7 +11,7 @@ The CGGMP21 protocol provides UC-secure ECDSA threshold signatures on secp256k1.
 
 ```go
 import (
-    "github.com/luxfi/mpc/pkg/threshold"
+    "lux.network/mpc/pkg/threshold"
 )
 
 api := threshold.NewUnifiedThresholdAPI()
@@ -44,7 +44,7 @@ fmt.Printf("Signature: %x\n", signature)
 ## Verification
 
 ```go
-import "github.com/luxfi/crypto/ecdsa"
+import "lux.network/crypto/ecdsa"
 
 valid := ecdsa.Verify(publicKey, messageHash[:], signature)
 fmt.Printf("Valid: %v\n", valid)

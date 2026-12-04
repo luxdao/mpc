@@ -7,10 +7,10 @@ import (
 	"testing"
 
 	"github.com/decred/dcrd/dcrec/secp256k1/v4"
-	"github.com/luxfi/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/curve"
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/types"
 )
 
 // These tests sit at the daemon's own boundary, like sol_address_test.go:

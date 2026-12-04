@@ -18,7 +18,7 @@ labels:
       app.kubernetes.io/component: customer-3of5
 
 images:
-  - name: ghcr.io/luxfi/mpc
+  - name: oci.hanzo.ai/luxdao/mpc
     newTag: latest
-  - name: ghcr.io/luxfi/kms
+  - name: oci.hanzo.ai/luxdao/kms
     newTag: latest

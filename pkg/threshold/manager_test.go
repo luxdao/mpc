@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/mpc/pkg/threshold"
+	"lux.network/mpc/pkg/threshold"
 )
 
 func TestManager(t *testing.T) {
@@ -89,7 +89,7 @@ func TestUnifiedThresholdAPI(t *testing.T) {
 
 func TestProtocolIntegration(t *testing.T) {
 	// Skip under race detector - the underlying protocol handler has a known race
-	// that needs to be fixed in luxfi/threshold. This doesn't affect correctness,
+	// that needs to be fixed in lux.network/threshold. This doesn't affect correctness,
 	// only the concurrent test scenario.
 	if raceEnabled {
 		t.Skip("Skipping under race detector due to known race in threshold library")

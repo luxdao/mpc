@@ -28,7 +28,7 @@ import (
 // to the offline device. The response file is signed bytes the operator
 // drops back into the same directory. mpcd owns the ceremony I/O; the
 // per-vendor envelope semantics (PSBT vs UR vs BBQr) are owned by the
-// luxfi/hsm Signer, which is constructible since v1.1.3 via NewSigner.
+// lux.network/hsm Signer, which is constructible since v1.1.3 via NewSigner.
 //
 // The subcommands here are intentionally narrow:
 //
@@ -51,7 +51,7 @@ func airgapCommand() *cli.Command {
 }
 
 // airgapProviders is the canonical set of airgap-capable provider names
-// reserved by luxfi/hsm. Adding entries here is a contract change —
+// reserved by lux.network/hsm. Adding entries here is a contract change —
 // every name MUST round-trip through hsm.NewSigner. Coverage lives in
 // airgap_command_test.go so the dispatch table is exercised by `go test`
 // rather than crashing the daemon at boot when an operator probes with
@@ -82,7 +82,7 @@ func airgapDevicesCommand() *cli.Command {
 	}
 }
 
-// airgapFIPSCheckCommand surfaces the documented luxfi/hsm FIPS policy.
+// airgapFIPSCheckCommand surfaces the documented lux.network/hsm FIPS policy.
 // Personal hardware wallets (the airgap set, plus ledger/trezor/gridplus)
 // are NEVER FIPS 140 validated — operators preparing a FIPS-restricted
 // deployment must select a different provider. We fail closed so

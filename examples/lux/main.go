@@ -12,7 +12,7 @@ import (
 	"log"
 	"math/big"
 
-	"github.com/luxfi/mpc/pkg/threshold"
+	"lux.network/mpc/pkg/threshold"
 	"golang.org/x/crypto/sha3"
 )
 

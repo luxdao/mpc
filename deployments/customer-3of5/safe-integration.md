@@ -185,7 +185,7 @@ generation until this property holds. The MPC DKG does the same.
 
 ## Contracts Reference
 
-All contracts are in `github.com/luxfi/safe-frost/contracts/`:
+All contracts are in `lux.network/safe-frost/contracts/`:
 
 | Contract | Purpose |
 |----------|---------|

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	lattice "github.com/luxfi/lattice/v7/types"
+	lattice "lux.network/lattice/v7/types"
 )
 
 // -----------------------------------------------------------------------------

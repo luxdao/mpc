@@ -7,16 +7,16 @@ import (
 	"math/big"
 	"sync"
 
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/party"
 	"github.com/rs/zerolog"
 
-	"github.com/luxfi/mpc/pkg/keyinfo"
-	"github.com/luxfi/mpc/pkg/kvstore"
-	"github.com/luxfi/mpc/pkg/messaging"
-	"github.com/luxfi/mpc/pkg/protocol"
-	"github.com/luxfi/mpc/pkg/protocol/cggmp21"
-	"github.com/luxfi/mpc/pkg/types"
-	"github.com/luxfi/mpc/pkg/utils"
+	"lux.network/mpc/pkg/keyinfo"
+	"lux.network/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/messaging"
+	"lux.network/mpc/pkg/protocol"
+	"lux.network/mpc/pkg/protocol/cggmp21"
+	"lux.network/mpc/pkg/types"
+	"lux.network/mpc/pkg/utils"
 )
 
 // cggmp21ReshareSession implements ReshareSession for ECDSA using CGGMP21

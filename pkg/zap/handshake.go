@@ -1,6 +1,6 @@
 // Package zap implements the application-layer hybrid post-quantum
 // handshake for the MPC ZAP wire protocol. The construction is identical
-// to luxfi/kms/pkg/zap (#55) so a KMS client and an MPC server can
+// to lux.network/kms/pkg/zap (#55) so a KMS client and an MPC server can
 // negotiate a session without cross-importing. Wire constants MUST stay
 // in lockstep with KMS — do not edit opcodes or HKDF info without a
 // coordinated rev across both repos.

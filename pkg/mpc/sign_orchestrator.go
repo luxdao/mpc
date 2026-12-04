@@ -25,9 +25,9 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/mpc/pkg/intent"
-	"github.com/luxfi/mpc/pkg/policy"
-	"github.com/luxfi/mpc/pkg/scheduler"
+	"lux.network/mpc/pkg/intent"
+	"lux.network/mpc/pkg/policy"
+	"lux.network/mpc/pkg/scheduler"
 )
 
 // AttestationSink persists node attestations (positive or negative) to

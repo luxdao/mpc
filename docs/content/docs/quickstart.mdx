@@ -15,7 +15,7 @@ Get a local MPC cluster running in under 5 minutes.
 ## 1. Clone and Build
 
 ```bash
-git clone https://github.com/luxfi/mpc.git
+git clone https://github.com/luxdao/mpc.git
 cd mpc
 make
 ```
@@ -119,8 +119,8 @@ import (
     "log"
     "time"
 
-    "github.com/luxfi/mpc/pkg/client"
-    "github.com/luxfi/mpc/pkg/event"
+    "lux.network/mpc/pkg/client"
+    "lux.network/mpc/pkg/event"
     "github.com/nats-io/nats.go"
 )
 
@@ -176,9 +176,9 @@ import (
     "log"
     "time"
 
-    "github.com/luxfi/mpc/pkg/client"
-    "github.com/luxfi/mpc/pkg/event"
-    "github.com/luxfi/mpc/pkg/types"
+    "lux.network/mpc/pkg/client"
+    "lux.network/mpc/pkg/event"
+    "lux.network/mpc/pkg/types"
     "github.com/nats-io/nats.go"
 )
 
@@ -217,7 +217,7 @@ func main() {
 ## TypeScript Client
 
 ```typescript
-import { MPCClient } from '@luxfi/mpc-client';
+import { MPCClient } from '@luxdao/mpc-client';
 
 async function main() {
     const client = new MPCClient({

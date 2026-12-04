@@ -62,4 +62,4 @@ R||S (RFC 7518 §3.4 — what real JWTs emit).
   receive an "unknown opcode" error and may proceed plaintext.
 - The flip to `ZAP_AUTH_REQUIRED=true` happens after every KMS
   deployment ships with a build that mints the bearer
-  (`luxfi/kms` v1.9.0 + `pkg/iamclient`).
+  (`lux.network/kms` v1.9.0 + `pkg/iamclient`).

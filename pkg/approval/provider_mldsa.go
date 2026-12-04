@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/crypto/mldsa"
+	"lux.network/crypto/mldsa"
 )
 
 // MLDSAProvider produces ML-DSA-65 (FIPS 204, NIST level 3) post-quantum
@@ -17,7 +17,7 @@ import (
 // resistance to future quantum attacks (e.g. board-level approvals
 // archived for 10+ years).
 //
-// We hold private keys in process memory, mirroring luxfi/hsm's MLDSASigner.
+// We hold private keys in process memory, mirroring lux.network/hsm's MLDSASigner.
 // For production HSM-backed PQ approvals, use AWS KMS (which now supports
 // ML-DSA) and prefer the "aws-kms" provider with an ML-DSA configured key —
 // or wait for hardware ML-DSA support in Zymbit/YubiHSM.

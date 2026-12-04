@@ -22,7 +22,7 @@ services:
     command: "-js -m 8222"
 
   mpc-node-0:
-    image: luxfi/mpc:latest
+    image: lux.network/mpc:latest
     environment:
       - NODE_ID=node0
       - NATS_URL=nats://nats:4222
@@ -31,7 +31,7 @@ services:
       - mpc-data-0:/data
 
   mpc-node-1:
-    image: luxfi/mpc:latest
+    image: lux.network/mpc:latest
     environment:
       - NODE_ID=node1
       - NATS_URL=nats://nats:4222
@@ -39,7 +39,7 @@ services:
       - mpc-data-1:/data
 
   mpc-node-2:
-    image: luxfi/mpc:latest
+    image: lux.network/mpc:latest
     environment:
       - NODE_ID=node2
       - NATS_URL=nats://nats:4222
@@ -68,7 +68,7 @@ spec:
     spec:
       containers:
       - name: mpc
-        image: luxfi/mpc:latest
+        image: lux.network/mpc:latest
         env:
         - name: NODE_ID
           valueFrom:

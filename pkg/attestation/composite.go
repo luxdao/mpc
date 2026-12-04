@@ -45,8 +45,8 @@ import (
 	"time"
 
 	"github.com/fxamacker/cbor/v2"
-	"github.com/luxfi/cc/attest"
-	lattice "github.com/luxfi/lattice/v7/types"
+	"lux.network/cc/attest"
+	lattice "lux.network/lattice/v7/types"
 )
 
 // EnvelopeVersion is the schema version of the CompositeAttestation

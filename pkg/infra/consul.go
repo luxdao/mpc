@@ -6,8 +6,8 @@ import (
 	"github.com/hashicorp/consul/api"
 	"github.com/spf13/viper"
 
-	"github.com/luxfi/mpc/pkg/constant"
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/constant"
+	"lux.network/mpc/pkg/logger"
 )
 
 type ConsulKV interface {
