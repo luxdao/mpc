@@ -7,10 +7,14 @@ const (
 )
 
 type KeygenResultEvent struct {
-	WalletID      string `json:"wallet_id"`
-	ECDSAPubKey   []byte `json:"ecdsa_pub_key"`
-	EDDSAPubKey   []byte `json:"eddsa_pub_key"`
-	SR25519PubKey []byte `json:"sr25519_pub_key,omitempty"`
+	WalletID       string `json:"wallet_id"`
+	ECDSAPubKey    []byte `json:"ecdsa_pub_key"`
+	EDDSAPubKey    []byte `json:"eddsa_pub_key"`
+	SR25519PubKey  []byte `json:"sr25519_pub_key,omitempty"`
+	CoronaPubKey   []byte `json:"corona_pub_key,omitempty"`
+	PulsarPubKey   []byte `json:"pulsar_pub_key,omitempty"`
+	MagnetarPubKey []byte `json:"magnetar_pub_key,omitempty"`
+	Protocol       string `json:"protocol,omitempty"`
 
 	ResultType  ResultType `json:"result_type"`
 	ErrorReason string     `json:"error_reason"`

@@ -179,19 +179,65 @@ func (ec *eventConsumer) handleKeyGenEvent(natMsg *nats.Msg) {
 		return
 	}
 
-	wantSecp256k1, wantEd25519, err := ResolveKeygenCurves(msg.Curve, msg.Curves)
-	if err != nil {
-		logger.Error("Invalid keygen curve selection", err, "walletID", msg.WalletID)
-		ec.handleKeygenSessionError(msg.WalletID, err, "Invalid keygen curve", natMsg)
-		return
-	}
-
 	ec.trackSession(msg.OrgID, msg.WalletID, "")
 	defer ec.untrackSession(msg.OrgID, msg.WalletID, "")
 
 	result := &event.KeygenResultEvent{
 		WalletID:   msg.WalletID,
 		ResultType: event.ResultTypeSuccess,
+	}
+
+	// Post-quantum-only keygen path: when curve or protocol explicitly requests
+	// corona, pulsar (LP-4015 ML-DSA-65), or magnetar (FIPS 205 SLH-DSA), mint
+	// ONLY that PQ key with ZERO classical ECDSA/Ed25519 keygen.
+	if pqScheme := normalizePQProtocol(msg.Curve, msg.Protocol); pqScheme != "" {
+		pqCtx, cancelPQ := context.WithTimeout(context.Background(), PQKeyGenTimeOut)
+		pqPubKey, err := ec.runPQKeygen(pqCtx, pqScheme, msg.OrgID, msg.WalletID)
+		cancelPQ()
+		if err != nil {
+			ec.handleKeygenSessionError(msg.WalletID, err, fmt.Sprintf("%s PQ key generation failed", pqScheme), natMsg)
+			return
+		}
+		result.Protocol = pqScheme
+		switch pqScheme {
+		case "corona":
+			result.CoronaPubKey = pqPubKey
+		case "pulsar":
+			result.PulsarPubKey = pqPubKey
+		case "magnetar":
+			result.MagnetarPubKey = pqPubKey
+		}
+
+		payload, err := json.Marshal(result)
+		if err != nil {
+			logger.Error("Failed to marshal PQ keygen success event", err)
+			ec.handleKeygenSessionError(msg.WalletID, err, "Failed to marshal PQ keygen success event", natMsg)
+			return
+		}
+		key := fmt.Sprintf(mpc.TypeGenerateWalletResultFmt, msg.WalletID)
+		if err := ec.genKeyResultQueue.Enqueue(
+			key,
+			payload,
+			&messaging.EnqueueOptions{IdempotententKey: composeKeygenIdempotentKey(msg.WalletID, natMsg)},
+		); err != nil {
+			logger.Error("Failed to publish PQ keygen success message", err)
+			ec.handleKeygenSessionError(msg.WalletID, err, "Failed to publish PQ keygen success message", natMsg)
+			return
+		}
+		ec.sendReplyToRemoveMsg(natMsg)
+		logger.Info("[COMPLETED PQ KEY GEN] post-quantum key generation completed",
+			"walletID", msg.WalletID,
+			"scheme", pqScheme,
+			"pubKeyBytes", len(pqPubKey),
+		)
+		return
+	}
+
+	wantSecp256k1, wantEd25519, err := ResolveKeygenCurves(msg.Curve, msg.Curves)
+	if err != nil {
+		logger.Error("Invalid keygen curve selection", err, "walletID", msg.WalletID)
+		ec.handleKeygenSessionError(msg.WalletID, err, "Invalid keygen curve", natMsg)
+		return
 	}
 
 	// Pre-subscribe the Ed25519 session and its ready barrier BEFORE CGGMP21
@@ -376,6 +422,8 @@ func (ec *eventConsumer) consumeTxSigningEvent() error {
 			ec.handleSigningEventFROST(&msg, natMsg)
 		case types.KeyTypeSR25519:
 			ec.handleSigningEventSR25519(&msg, natMsg)
+		case types.KeyTypeCorona, types.KeyTypePulsar, types.KeyTypeMagnetar:
+			ec.handleSigningEventPQ(&msg, natMsg)
 		default:
 			logger.Error("Unsupported key type for signing", nil,
 				"walletID", msg.WalletID,

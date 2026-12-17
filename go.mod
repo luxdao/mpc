@@ -45,6 +45,7 @@ require (
 	golang.org/x/term v0.45.0
 	google.golang.org/api v0.275.0
 	lux.network/cc v0.3.2
+	lux.network/corona v0.10.8
 	lux.network/crypto v1.20.18
 	lux.network/database v1.21.7
 	lux.network/fhe v1.11.5
@@ -52,7 +53,9 @@ require (
 	lux.network/hsm v1.2.2
 	lux.network/lattice/v7 v7.1.9
 	lux.network/log v1.6.5
+	lux.network/magnetar v1.4.2
 	lux.network/metric v1.11.5
+	lux.network/pulsar v1.9.8
 	lux.network/threshold v1.12.21
 	lux.network/zap v1.2.13
 )
@@ -268,18 +271,15 @@ require (
 	lux.network/compress v0.1.5 // indirect
 	lux.network/concurrent v0.1.3 // indirect
 	lux.network/container v0.2.8 // indirect
-	lux.network/corona v0.10.8 // indirect
 	lux.network/crypto/ipa v1.2.5 // indirect
 	lux.network/dkg v0.5.2 // indirect
 	lux.network/ids v1.3.6 // indirect
 	lux.network/lens v0.2.4 // indirect
-	lux.network/magnetar v1.4.2 // indirect
 	lux.network/math v1.5.6 // indirect
 	lux.network/mdns v0.2.2 // indirect
 	lux.network/mlwe v0.3.1 // indirect
 	lux.network/mock v0.2.1 // indirect
 	lux.network/pq v1.1.3 // indirect
-	lux.network/pulsar v1.9.8 // indirect
 	lux.network/zapdb v1.10.8 // indirect
 	modernc.org/libc v1.72.3 // indirect
 	modernc.org/mathutil v1.7.1 // indirect

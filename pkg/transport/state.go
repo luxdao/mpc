@@ -207,13 +207,16 @@ func NewKeyInfoStore(state *StateStore, nodeID string) *KeyInfoStore {
 // Each curve gets its own field; an empty field means that curve was never
 // minted for this wallet.
 type KeyInfo struct {
-	WalletID    string `json:"wallet_id"`
-	Threshold   int    `json:"threshold"`
-	ECDSAPubKey string `json:"public_key"` // secp256k1 (CGGMP21), hex
-	EdDSAPubKey string `json:"eddsa_key"`  // ed25519 (FROST), hex
-	KeyData     []byte `json:"key_data"`   // Additional data
-	CreatedAt   int64  `json:"created_at"`
-	NodeID      string `json:"node_id"` // Node that initiated keygen
+	WalletID       string `json:"wallet_id"`
+	Threshold      int    `json:"threshold"`
+	ECDSAPubKey    string `json:"public_key"`                 // secp256k1 (CGGMP21), hex
+	EdDSAPubKey    string `json:"eddsa_key"`                  // ed25519 (FROST), hex
+	CoronaPubKey   string `json:"corona_pub_key,omitempty"`   // Corona Module-LWE PQ GroupKey (CORG), hex
+	PulsarPubKey   string `json:"pulsar_pub_key,omitempty"`   // Pulsar-65 threshold FIPS 204 ML-DSA-65 GroupKey (PULG), hex
+	MagnetarPubKey string `json:"magnetar_pub_key,omitempty"` // Magnetar FIPS 205 SLH-DSA GroupKey (MAGG), hex
+	KeyData        []byte `json:"key_data"`                   // Additional data
+	CreatedAt      int64  `json:"created_at"`
+	NodeID         string `json:"node_id"` // Node that initiated keygen
 }
 
 // RecordsCurves reports whether this record names any curve at all.
@@ -225,7 +228,7 @@ type KeyInfo struct {
 // per-curve check on this, and let the missing share be the thing that fails
 // closed for records that say nothing.
 func (k KeyInfo) RecordsCurves() bool {
-	return k.ECDSAPubKey != "" || k.EdDSAPubKey != ""
+	return k.ECDSAPubKey != "" || k.EdDSAPubKey != "" || k.CoronaPubKey != "" || k.PulsarPubKey != "" || k.MagnetarPubKey != ""
 }
 
 // PublicKeyFor returns the wallet's public key on the named curve, and whether
@@ -240,6 +243,12 @@ func (k KeyInfo) PublicKeyFor(keyType types.KeyType) (string, bool) {
 		return k.ECDSAPubKey, k.ECDSAPubKey != ""
 	case types.KeyTypeEd25519:
 		return k.EdDSAPubKey, k.EdDSAPubKey != ""
+	case types.KeyTypeCorona:
+		return k.CoronaPubKey, k.CoronaPubKey != ""
+	case types.KeyTypePulsar:
+		return k.PulsarPubKey, k.PulsarPubKey != ""
+	case types.KeyTypeMagnetar:
+		return k.MagnetarPubKey, k.MagnetarPubKey != ""
 	default:
 		// sr25519 and anything else: no keygen leg mints it, so no field
 		// records it. Reporting "absent" is the truth, and fails closed.
@@ -275,6 +284,41 @@ func (s *KeyInfoStore) RegisterKey(walletID string, threshold int, ecdsaKey, edd
 	}
 	if eddsaKey != "" {
 		info.EdDSAPubKey = eddsaKey
+	}
+	if len(keyData) != 0 {
+		info.KeyData = keyData
+	}
+
+	data, err := json.Marshal(info)
+	if err != nil {
+		return err
+	}
+
+	return s.state.Put(s.prefix+walletID, data)
+}
+
+// RegisterPQKey upserts a wallet's post-quantum public key (Corona, Pulsar, or
+// Magnetar) without disturbing any other curve keys recorded on the wallet.
+func (s *KeyInfoStore) RegisterPQKey(walletID string, threshold int, keyType types.KeyType, pubKeyHex string, keyData []byte) error {
+	info := KeyInfo{WalletID: walletID, NodeID: s.nodeID}
+	if existing, err := s.Get(walletID); err == nil && existing != nil {
+		info = *existing
+		info.WalletID = walletID
+		info.NodeID = s.nodeID
+	}
+
+	if threshold != 0 {
+		info.Threshold = threshold
+	}
+	if pubKeyHex != "" {
+		switch keyType {
+		case types.KeyTypeCorona:
+			info.CoronaPubKey = pubKeyHex
+		case types.KeyTypePulsar:
+			info.PulsarPubKey = pubKeyHex
+		case types.KeyTypeMagnetar:
+			info.MagnetarPubKey = pubKeyHex
+		}
 	}
 	if len(keyData) != 0 {
 		info.KeyData = keyData

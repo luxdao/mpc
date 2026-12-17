@@ -48,12 +48,17 @@ type MPCBackend interface {
 // hashes the secp256k1 pubkey with Keccak256 — that's HOW. The value
 // IS "EVM-runtime account address" — that's WHAT.
 type KeygenResult struct {
-	WalletID    string `json:"wallet_id"`
-	ECDSAPubKey string `json:"ecdsa_pub_key"`
-	EDDSAPubKey string `json:"eddsa_pub_key"`
-	EVMAddress  string `json:"evm_address,omitempty"`
-	BtcAddress  string `json:"btc_address,omitempty"`
-	SolAddress  string `json:"sol_address,omitempty"`
+	WalletID       string `json:"wallet_id"`
+	ECDSAPubKey    string `json:"ecdsa_pub_key,omitempty"`
+	EDDSAPubKey    string `json:"eddsa_pub_key,omitempty"`
+	CoronaPubKey   string `json:"corona_pub_key,omitempty"`
+	PulsarPubKey   string `json:"pulsar_pub_key,omitempty"`
+	MagnetarPubKey string `json:"magnetar_pub_key,omitempty"`
+	EVMAddress     string `json:"evm_address,omitempty"`
+	PQAddress      string `json:"pq_address,omitempty"`
+	BtcAddress     string `json:"btc_address,omitempty"`
+	SolAddress     string `json:"sol_address,omitempty"`
+	Protocol       string `json:"protocol,omitempty"`
 
 	// Threshold is the number of signers required to use this key, and
 	// Participants is the configured party set it was generated across.
@@ -81,13 +86,17 @@ type SignResult struct {
 }
 
 type ClusterStatus struct {
-	NodeID         string `json:"node_id"`
-	Mode           string `json:"mode"`
-	ExpectedPeers  int    `json:"expected_peers"`
-	ConnectedPeers int    `json:"connected_peers"`
-	Ready          bool   `json:"ready"`
-	Threshold      int    `json:"threshold"`
-	Version        string `json:"version"`
+	NodeID         string   `json:"node_id"`
+	Mode           string   `json:"mode"`
+	ExpectedPeers  int      `json:"expected_peers"`
+	ConnectedPeers int      `json:"connected_peers"`
+	Ready          bool     `json:"ready"`
+	Threshold      int      `json:"threshold"`
+	PQThreshold    bool     `json:"pq_threshold"`
+	StrictPQ       bool     `json:"strict_pq"`
+	PQSchemes      []string `json:"pq_schemes"`
+	Protocols      []string `json:"protocols"`
+	Version        string   `json:"version"`
 }
 
 // HSMProvider abstracts hardware security module operations for co-signing.

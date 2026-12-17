@@ -586,6 +586,12 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 	// Hoisted above the internal HTTP API block so the /sign handler can call
 	// TriggerSign; it depends only on values constructed above (pubSub,
 	// peerRegistry, factory, keyInfoStore, identity, nodeID, threshold).
+	profDef, profErr := chainProfileFromString(c.String("chain-profile"))
+	if profErr != nil {
+		return fmt.Errorf("invalid --chain-profile: %w", profErr)
+	}
+	strictPQ := profDef == thresholdd.ProfileStrictPQ
+
 	mpcBackend := &ConsensusMPCBackend{
 		pubSub:       pubSub,
 		peerRegistry: peerRegistry,
@@ -594,6 +600,7 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 		identity:     consensusIdentity,
 		nodeID:       nodeID,
 		threshold:    threshold,
+		strictPQ:     strictPQ,
 	}
 
 	// Answer opening requests. Every node serves this, because an opening needs
@@ -709,21 +716,17 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 
 			w.Header().Set("Content-Type", "application/json")
 			w.WriteHeader(httpCode)
-			resp := map[string]interface{}{
-				"status":          status,
-				"node_id":         nodeID,
-				"mode":            "consensus",
-				"expected_peers":  len(peerIDs),
-				"connected_peers": len(connected),
-				"ready":           allReady,
-				"signing_quorum":  quorum,
-				"ready_count":     readyCount,
-				"threshold":       threshold,
-				// threshold = minimum signers required (operator surface).
-				// Present alongside ready_count so an operator can see how
-				// close to losing quorum the ensemble is.
-				"version": Version,
-			}
+			resp := buildHealthzResponse(
+				status,
+				nodeID,
+				len(peerIDs),
+				len(connected),
+				allReady,
+				quorum,
+				readyCount,
+				threshold,
+				strictPQ,
+			)
 			json.NewEncoder(w).Encode(resp)
 		}
 		mux.HandleFunc("/healthz", healthHandler)
@@ -783,6 +786,7 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 				WalletID string   `json:"wallet_id"`
 				Curve    string   `json:"curve,omitempty"`
 				Curves   []string `json:"curves,omitempty"`
+				Protocol string   `json:"protocol,omitempty"`
 			}
 			if r.Body != nil {
 				json.NewDecoder(r.Body).Decode(&req)
@@ -792,10 +796,17 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 				json.NewEncoder(w).Encode(map[string]string{"error": "org_id is required"})
 				return
 			}
-			if _, _, err := eventconsumer.ResolveKeygenCurves(req.Curve, req.Curves); err != nil {
+			if err := validateKeygenCurveProtocol(req.Curve, req.Protocol, strictPQ); err != nil {
 				w.WriteHeader(http.StatusBadRequest)
 				json.NewEncoder(w).Encode(map[string]string{"error": err.Error()})
 				return
+			}
+			if _, _, _, isPQ := resolvePQProtocol(req.Curve, req.Protocol); !isPQ {
+				if _, _, err := eventconsumer.ResolveKeygenCurves(req.Curve, req.Curves); err != nil {
+					w.WriteHeader(http.StatusBadRequest)
+					json.NewEncoder(w).Encode(map[string]string{"error": err.Error()})
+					return
+				}
 			}
 			if req.WalletID == "" {
 				// Generate a deterministic wallet ID from timestamp + node
@@ -824,15 +835,16 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 			}
 			defer unsub.Unsubscribe()
 
-			// Create and publish GenerateKeyMessage, signed by this node
-			sig := consensusIdentity.SignMessage([]byte(walletID))
+			// Create and publish GenerateKeyMessage, signed by this node over canonical Raw()
 			msg := types.GenerateKeyMessage{
-				OrgID:     req.OrgID,
-				WalletID:  walletID,
-				Curve:     req.Curve,
-				Curves:    req.Curves,
-				Signature: sig,
+				OrgID:    req.OrgID,
+				WalletID: walletID,
+				Curve:    req.Curve,
+				Curves:   req.Curves,
+				Protocol: req.Protocol,
 			}
+			rawMsg, _ := msg.Raw()
+			msg.Signature = consensusIdentity.SignMessage(rawMsg)
 			msgData, _ := json.Marshal(msg)
 
 			if err := pubSub.Publish("mpc:generate", msgData); err != nil {
@@ -841,7 +853,7 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 				return
 			}
 
-			logger.Info("Audit: keygen triggered", "nodeID", nodeID, "orgID", req.OrgID, "walletID", walletID, "remote", r.RemoteAddr)
+			logger.Info("Audit: keygen triggered", "nodeID", nodeID, "orgID", req.OrgID, "walletID", walletID, "curve", req.Curve, "protocol", req.Protocol, "remote", r.RemoteAddr)
 
 			// Wait for result with 60s timeout
 			select {
@@ -851,20 +863,11 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 					"result_type": result.ResultType,
 				}
 				if result.ResultType == event.ResultTypeSuccess {
-					resp["ecdsa_pub_key"] = hex.EncodeToString(result.ECDSAPubKey)
-					resp["eddsa_pub_key"] = hex.EncodeToString(result.EDDSAPubKey)
-					if len(result.ECDSAPubKey) >= 32 {
-						resp["evm_address"] = pubKeyToEVMAddress(result.ECDSAPubKey)
-						resp["btc_address"] = pubKeyToBtcAddress(result.ECDSAPubKey)
-					}
-					if solAddr := eddsaPubKeyToSolAddress(result.EDDSAPubKey); solAddr != "" {
-						resp["sol_address"] = solAddr
-					}
-					if tonAddr := eddsaPubKeyToTonAddress(result.EDDSAPubKey); tonAddr != "" {
-						resp["ton_address"] = tonAddr
-					}
-					if xrpAddr := ecdsaPubKeyToXrpAddress(result.ECDSAPubKey); xrpAddr != "" {
-						resp["xrp_address"] = xrpAddr
+					pqKeyType, pqPubHex := populateKeygenResponse(resp, result)
+					if pqKeyType != "" && factory.KeyInfoStore() != nil {
+						if err := factory.KeyInfoStore().RegisterPQKey(result.WalletID, threshold, pqKeyType, pqPubHex, nil); err != nil {
+							logger.Warn("Failed to record PQ key in KeyInfoStore", "walletID", result.WalletID, "keyType", pqKeyType, "err", err)
+						}
 					}
 				} else {
 					resp["error"] = result.ErrorReason
@@ -913,8 +916,11 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 				OrgID          string `json:"org_id"`
 				WalletID       string `json:"wallet_id"`
 				Network        string `json:"network"`
+				Curve          string `json:"curve"`
+				Protocol       string `json:"protocol"`
 				ChainID        int    `json:"chain_id"`
 				PayloadHash    string `json:"payload_hash"`
+				Message        string `json:"message"`
 				IdempotencyKey string `json:"idempotency_key"`
 			}
 			if r.Body != nil {
@@ -924,13 +930,47 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 					return
 				}
 			}
+			if isExcludedPQHybrid(req.Curve, req.Protocol) {
+				w.WriteHeader(http.StatusBadRequest)
+				json.NewEncoder(w).Encode(map[string]string{"error": "hybrid X-Wing scheme is excluded from strict-PQ; use corona, pulsar, or magnetar"})
+				return
+			}
 
+			payloadHex := req.PayloadHash
+			if payloadHex == "" {
+				payloadHex = req.Message
+			}
+
+			// Explicit PQ protocol/curve overrides the network selector so callers
+			// requesting protocol=corona|pulsar|magnetar route directly to the
+			// matching native PQ threshold scheme.
+			var (
+				network  types.NetworkCode
+				pqScheme string
+			)
+			if pqNet, _, scheme, ok := resolvePQProtocol(req.Curve, req.Protocol); ok {
+				network = pqNet
+				pqScheme = scheme
+			} else {
+				var parseErr error
+				network, parseErr = types.ParseNetwork(req.Network)
+				if parseErr != nil {
+					w.WriteHeader(http.StatusBadRequest)
+					json.NewEncoder(w).Encode(map[string]string{"error": parseErr.Error()})
+					return
+				}
+			}
+
+			canonNetwork := req.Network
+			if pqScheme != "" {
+				canonNetwork = string(network)
+			}
 			fields := signFields{
 				OrgID:       req.OrgID,
 				WalletID:    req.WalletID,
-				Network:     req.Network,
+				Network:     canonNetwork,
 				ChainID:     req.ChainID,
-				PayloadHash: req.PayloadHash,
+				PayloadHash: payloadHex,
 			}
 			// Boundary validation: idempotency_key + org_id required.
 			if err := validateSignRequest(req.IdempotencyKey, fields); err != nil {
@@ -939,16 +979,9 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 				return
 			}
 
-			network, err := types.ParseNetwork(req.Network)
-			if err != nil {
-				w.WriteHeader(http.StatusBadRequest)
-				json.NewEncoder(w).Encode(map[string]string{"error": err.Error()})
-				return
-			}
-
 			// Decode and length-check at the boundary, by curve, so a malformed
 			// request fails here and never inside the signer.
-			payload, err := decodeSignPayload(network, req.PayloadHash)
+			payload, err := decodeSignPayload(network, payloadHex)
 			if err != nil {
 				w.WriteHeader(http.StatusBadRequest)
 				json.NewEncoder(w).Encode(map[string]string{"error": err.Error()})
@@ -971,12 +1004,16 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 				return
 			}
 
-			logger.Info("Audit: sign completed", "nodeID", nodeID, "orgID", req.OrgID, "walletID", req.WalletID, "sessionID", res.SessionID, "remote", r.RemoteAddr)
-			json.NewEncoder(w).Encode(map[string]string{
+			logger.Info("Audit: sign completed", "nodeID", nodeID, "orgID", req.OrgID, "walletID", req.WalletID, "sessionID", res.SessionID, "protocol", pqScheme, "remote", r.RemoteAddr)
+			respBody := map[string]string{
 				"session_id": res.SessionID,
 				"signature":  res.Signature,
 				"status":     res.Status,
-			})
+			}
+			if pqScheme != "" {
+				respBody["protocol"] = pqScheme
+			}
+			json.NewEncoder(w).Encode(respBody)
 		})))
 
 		srv := &http.Server{
@@ -1080,18 +1117,6 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 				if thrErr != nil {
 					logger.Error("Failed to build threshold dispatcher", thrErr)
 				} else {
-					// Strict-PQ gate (Red M-2): the dispatcher's
-					// Sign_Ctx_Profile consults a ChainProfileResolver before
-					// allowing the single-party dealer shortcut on ctx-bound
-					// signing (pulsar/magnetar sign_ctx). With NO resolver
-					// wired the gate fails OPEN — every chainID, strict-PQ
-					// chains included, slips through. Wire the node's posture
-					// BEFORE Start so the gate is live on the first accepted
-					// sign_ctx, and fails CLOSED by default.
-					profDef, profErr := chainProfileFromString(c.String("chain-profile"))
-					if profErr != nil {
-						logger.Fatal("Invalid --chain-profile", profErr)
-					}
 					thrSrv.SetChainProfileResolver(
 						buildChainProfileResolver(profDef, splitCSV(c.String("legacy-chains"))),
 					)
@@ -1099,6 +1124,13 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 					if startErr := thrSrv.Start(); startErr != nil {
 						logger.Error("Failed to start threshold dispatcher", startErr, "addr", thrAddr)
 					} else {
+						if isThresholdLoopback(thrAddr) {
+							logger.Warn(
+								"Threshold ZAP dispatcher binds :port via luxfi/zap NodeConfig (bearer-token auth enforced; isolate port via NetworkPolicy until luxfi/zap exposes Host bind)",
+								"configured_addr", thrAddr,
+								"port", thrPort,
+							)
+						}
 						logger.Info(
 							"Threshold dispatcher (ZAP) starting",
 							"addr", thrAddr,
@@ -1246,6 +1278,7 @@ type ConsensusMPCBackend struct {
 	identity     envelopeSigner
 	nodeID       string
 	threshold    int
+	strictPQ     bool
 }
 
 func (b *ConsensusMPCBackend) TriggerKeygen(orgID, walletID string) (*mpcapi.KeygenResult, error) {
@@ -1454,6 +1487,10 @@ func (b *ConsensusMPCBackend) ExportKeyShare(orgID, walletID string) ([]byte, er
 func (b *ConsensusMPCBackend) GetClusterStatus() *mpcapi.ClusterStatus {
 	ready := b.peerRegistry.ArePeersReady()
 	connected := b.factory.Transport().GetPeers()
+	pqSchemes := make([]string, len(mpcdPQSchemes))
+	copy(pqSchemes, mpcdPQSchemes)
+	protocols := make([]string, len(mpcdSupportedProtocols))
+	copy(protocols, mpcdSupportedProtocols)
 	return &mpcapi.ClusterStatus{
 		NodeID:         b.nodeID,
 		Mode:           "consensus",
@@ -1461,6 +1498,10 @@ func (b *ConsensusMPCBackend) GetClusterStatus() *mpcapi.ClusterStatus {
 		ConnectedPeers: len(connected),
 		Ready:          ready,
 		Threshold:      b.threshold,
+		PQThreshold:    true,
+		StrictPQ:       b.strictPQ,
+		PQSchemes:      pqSchemes,
+		Protocols:      protocols,
 		Version:        Version,
 	}
 }
