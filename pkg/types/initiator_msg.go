@@ -21,9 +21,11 @@ type InitiatorMessage interface {
 }
 
 type GenerateKeyMessage struct {
-	OrgID     string `json:"org_id,omitempty"`
-	WalletID  string `json:"wallet_id"`
-	Signature []byte `json:"signature"`
+	OrgID     string   `json:"org_id,omitempty"`
+	WalletID  string   `json:"wallet_id"`
+	Curve     string   `json:"curve,omitempty"`
+	Curves    []string `json:"curves,omitempty"`
+	Signature []byte   `json:"signature"`
 }
 
 type SignTxMessage struct {

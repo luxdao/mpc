@@ -21,6 +21,7 @@ import (
 	"github.com/luxfi/mpc/pkg/keyinfo"
 	"github.com/luxfi/mpc/pkg/kvstore"
 	"github.com/luxfi/mpc/pkg/messaging"
+	mpcprotocol "github.com/luxfi/mpc/pkg/protocol"
 	"github.com/luxfi/mpc/pkg/types"
 	"github.com/luxfi/mpc/pkg/utils"
 )
@@ -140,7 +141,7 @@ func newSR25519SigningSession(
 			identityStore: identityStore,
 		},
 		config:         config,
-		messagesCh:     make(chan *protocol.Message, 100),
+		messagesCh:     make(chan *protocol.Message, 256),
 		messageHash:    signedMessage,
 		signingContext: signingContext,
 		signerIDs:      signerIDs,
@@ -217,7 +218,7 @@ func (s *sr25519SigningSession) Init() {
 		nil, // No prometheus registry
 		startFunc,
 		[]byte(s.sessionID),
-		protocol.DefaultConfig(),
+		mpcprotocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		cancel()

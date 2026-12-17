@@ -31,7 +31,7 @@ type CGGMP21Protocol struct {
 // NewCGGMP21Protocol creates a new CGGMP21 protocol adapter
 func NewCGGMP21Protocol() *CGGMP21Protocol {
 	return &CGGMP21Protocol{
-		pool:   pool.NewPool(0), // Use max threads
+		pool:   protocol.NewThresholdPool(),
 		logger: log.NewTestLogger(log.InfoLevel),
 	}
 }
@@ -68,7 +68,7 @@ func (p *CGGMP21Protocol) KeyGen(selfID string, partyIDs []string, threshold int
 		nil, // No prometheus registry
 		startFunc,
 		sessionID,
-		mpsProtocol.DefaultConfig(),
+		protocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create keygen handler: %w", err)
@@ -100,7 +100,7 @@ func (p *CGGMP21Protocol) Refresh(cfg protocol.KeyGenConfig) (protocol.Party, er
 		nil, // No prometheus registry
 		startFunc,
 		sessionID,
-		mpsProtocol.DefaultConfig(),
+		protocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create refresh handler: %w", err)
@@ -138,7 +138,7 @@ func (p *CGGMP21Protocol) Sign(cfg protocol.KeyGenConfig, signers []string, mess
 		nil, // No prometheus registry
 		startFunc,
 		sessionID,
-		mpsProtocol.DefaultConfig(),
+		protocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create sign handler: %w", err)
@@ -176,7 +176,7 @@ func (p *CGGMP21Protocol) PreSign(cfg protocol.KeyGenConfig, signers []string) (
 		nil, // No prometheus registry
 		startFunc,
 		sessionID,
-		mpsProtocol.DefaultConfig(),
+		protocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create presign handler: %w", err)
@@ -213,7 +213,7 @@ func (p *CGGMP21Protocol) PreSignOnline(cfg protocol.KeyGenConfig, preSig protoc
 		nil, // No prometheus registry
 		startFunc,
 		sessionID,
-		mpsProtocol.DefaultConfig(),
+		protocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create presign online handler: %w", err)

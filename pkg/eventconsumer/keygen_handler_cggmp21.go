@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/hex"
 	"fmt"
-	"time"
 
 	"github.com/luxfi/mpc/pkg/logger"
 )
@@ -20,7 +19,9 @@ func (ec *eventConsumer) runCGGMP21Keygen(ctx context.Context, orgID, walletID s
 	if err != nil {
 		return nil, fmt.Errorf("failed to create CGGMP21 key generation session: %w", err)
 	}
-	keygenSession.Init()
+	if u, ok := keygenSession.(interface{ Unsubscribe() }); ok {
+		defer u.Unsubscribe()
+	}
 
 	monitorCtx, done := context.WithCancel(ctx)
 	defer done()
@@ -41,10 +42,15 @@ func (ec *eventConsumer) runCGGMP21Keygen(ctx context.Context, orgID, walletID s
 		}
 	}()
 
-	keygenSession.ListenToIncomingMessageAsync()
+	// Subscribe to broadcast/direct topics and the ready barrier BEFORE Init()
+	// creates the worker pool so early peer messages are buffered, never dropped.
+	barrier := startReadyBarrier(ec.pubsub, "cggmp21", walletID, ec.node.ID(), ec.node.ExpectedParticipants())
+	defer barrier.Close()
 
-	// Small delay for peer setup
-	time.Sleep(DefaultSessionStartupDelay * time.Millisecond)
+	keygenSession.ListenToIncomingMessageAsync()
+	keygenSession.Init()
+
+	barrier.Wait(ctx, keygenReadyBarrierTimeout)
 
 	go keygenSession.ProcessOutboundMessage()
 

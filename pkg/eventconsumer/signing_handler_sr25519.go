@@ -81,9 +81,6 @@ func (ec *eventConsumer) handleSigningEventSR25519(msg *types.SignTxMessage, nat
 	// Mark session as already processed
 	ec.addSession(msg.OrgID, msg.WalletID, msg.TxID)
 
-	// Initialize the session
-	session.Init()
-
 	ctx, done := context.WithCancel(context.Background())
 
 	// Monitor for errors
@@ -108,8 +105,9 @@ func (ec *eventConsumer) handleSigningEventSR25519(msg *types.SignTxMessage, nat
 		}
 	}()
 
-	// Start listening to incoming messages
+	// Subscribe BEFORE Init() creates the worker pool so early messages are buffered.
 	session.ListenToIncomingMessageAsync()
+	session.Init()
 
 	// Small delay to ensure all nodes are ready
 	time.Sleep(DefaultSessionStartupDelay * time.Millisecond)

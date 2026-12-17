@@ -130,6 +130,8 @@ type session struct {
 	selfPartyID        party.ID
 	partyIDs           []party.ID
 	subscriberList     []messaging.Subscription
+	subMu              sync.Mutex
+	listenOnce         sync.Once
 	rounds             int
 	outCh              chan msg
 	errCh              chan error
@@ -281,12 +283,24 @@ func (s *session) ErrChan() <-chan error {
 }
 
 func (s *session) unsubscribe() {
-	for _, sub := range s.subscriberList {
+	s.subMu.Lock()
+	subs := s.subscriberList
+	s.subscriberList = nil
+	s.subMu.Unlock()
+	for _, sub := range subs {
 		if err := sub.Unsubscribe(); err != nil {
 			s.logger.Error().Err(err).Msg("Failed to unsubscribe")
 		}
 	}
-	s.subscriberList = nil
+	if s.processing != nil {
+		s.processing.stop()
+	}
+}
+
+// Unsubscribe detaches all pub/sub subscriptions owned by this session and
+// stops its deduplication cleanup goroutine. Safe to call multiple times.
+func (s *session) Unsubscribe() {
+	s.unsubscribe()
 }
 
 func (s *session) Stop() {

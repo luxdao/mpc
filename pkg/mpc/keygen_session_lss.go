@@ -22,6 +22,7 @@ import (
 	"github.com/luxfi/mpc/pkg/keyinfo"
 	"github.com/luxfi/mpc/pkg/kvstore"
 	"github.com/luxfi/mpc/pkg/messaging"
+	mpcprotocol "github.com/luxfi/mpc/pkg/protocol"
 	"github.com/luxfi/mpc/pkg/types"
 	"github.com/luxfi/mpc/pkg/utils"
 )
@@ -52,9 +53,6 @@ func newLSSKeygenSession(
 	identityStore identity.Store,
 	orgID string,
 ) *lssKeygenSession {
-	// Create thread pool
-	threadPool := pool.NewPool(0) // Use max threads
-
 	return &lssKeygenSession{
 		session: session{
 			walletID:           walletID,
@@ -85,8 +83,7 @@ func newLSSKeygenSession(
 			},
 			identityStore: identityStore,
 		},
-		pool:       threadPool,
-		messagesCh: make(chan *protocol.Message, 100),
+		messagesCh: make(chan *protocol.Message, 256),
 		done:       false,
 	}
 }
@@ -138,6 +135,10 @@ func (s *lssKeygenSession) Init() {
 		Int("numParties", len(s.partyIDs)).
 		Msg("Initializing LSS keygen session (supports dynamic resharing)")
 
+	if s.pool == nil {
+		s.pool = mpcprotocol.NewThresholdPool()
+	}
+
 	// Create LSS protocol logger
 	s.protocolLogger = log.NewTestLogger(log.InfoLevel)
 
@@ -152,7 +153,7 @@ func (s *lssKeygenSession) Init() {
 		nil, // No prometheus registry
 		startFunc,
 		[]byte(s.walletID), // Use walletID as session ID
-		protocol.DefaultConfig(),
+		mpcprotocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		cancel()

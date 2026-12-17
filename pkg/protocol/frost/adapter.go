@@ -29,7 +29,7 @@ type FROSTProtocol struct {
 // NewFROSTProtocol creates a new FROST protocol adapter
 func NewFROSTProtocol() *FROSTProtocol {
 	return &FROSTProtocol{
-		pool:   pool.NewPool(0), // Use max threads
+		pool:   protocol.NewThresholdPool(),
 		logger: log.NewTestLogger(log.InfoLevel),
 	}
 }
@@ -66,7 +66,7 @@ func (p *FROSTProtocol) KeyGen(selfID string, partyIDs []string, threshold int) 
 		nil, // No prometheus registry
 		startFunc,
 		sessionID,
-		mpsProtocol.DefaultConfig(),
+		protocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create FROST keygen handler: %w", err)
@@ -106,7 +106,7 @@ func (p *FROSTProtocol) Refresh(cfg protocol.KeyGenConfig) (protocol.Party, erro
 		nil, // No prometheus registry
 		startFunc,
 		sessionID,
-		mpsProtocol.DefaultConfig(),
+		protocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create FROST refresh handler: %w", err)
@@ -145,7 +145,7 @@ func (p *FROSTProtocol) Sign(cfg protocol.KeyGenConfig, signers []string, messag
 		nil, // No prometheus registry
 		startFunc,
 		sessionID,
-		mpsProtocol.DefaultConfig(),
+		protocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create FROST sign handler: %w", err)

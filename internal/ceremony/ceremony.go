@@ -22,6 +22,7 @@ import (
 	"time"
 
 	log "github.com/luxfi/log"
+	mpcprotocol "github.com/luxfi/mpc/pkg/protocol"
 	"github.com/luxfi/threshold/pkg/party"
 	"github.com/luxfi/threshold/pkg/protocol"
 )
@@ -61,7 +62,7 @@ func Run(
 			nil,
 			start(id),
 			sessionID,
-			protocol.DefaultConfig(),
+			mpcprotocol.DefaultThresholdConfig(),
 		)
 		if err != nil {
 			return nil, fmt.Errorf("party %s failed to start: %w", id, err)

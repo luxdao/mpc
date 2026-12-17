@@ -18,6 +18,7 @@ import (
 	"github.com/luxfi/mpc/pkg/keyinfo"
 	"github.com/luxfi/mpc/pkg/kvstore"
 	"github.com/luxfi/mpc/pkg/messaging"
+	mpcprotocol "github.com/luxfi/mpc/pkg/protocol"
 	"github.com/luxfi/mpc/pkg/types"
 	"github.com/luxfi/mpc/pkg/utils"
 )
@@ -82,7 +83,7 @@ func newSR25519KeygenSession(
 			},
 			identityStore: identityStore,
 		},
-		messagesCh: make(chan *protocol.Message, 100),
+		messagesCh: make(chan *protocol.Message, 256),
 		done:       false,
 	}
 }
@@ -154,7 +155,7 @@ func (s *sr25519KeygenSession) Init() {
 		nil, // No prometheus registry
 		startFunc,
 		[]byte(s.walletID),
-		protocol.DefaultConfig(),
+		mpcprotocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		cancel()
