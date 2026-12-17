@@ -4,11 +4,11 @@ import (
 	"context"
 	"encoding/hex"
 	"fmt"
-	"time"
 
 	"github.com/luxfi/mpc/pkg/address"
 	"github.com/luxfi/mpc/pkg/event"
 	"github.com/luxfi/mpc/pkg/logger"
+	"github.com/luxfi/mpc/pkg/mpc"
 )
 
 // runEd25519Keygen runs FROST distributed key generation over edwards25519 and
@@ -29,12 +29,20 @@ import (
 // The shape mirrors runCGGMP21Keygen: run the ceremony, return the key, publish
 // nothing. Whether the wallet as a whole succeeded is the orchestrator's call.
 func (ec *eventConsumer) runEd25519Keygen(ctx context.Context, orgID, walletID string) ([]byte, error) {
+	barrier := startReadyBarrier(ec.pubsub, "ed25519", walletID, ec.node.ID(), ec.node.ExpectedParticipants())
+	defer barrier.Close()
+
 	session, err := ec.node.CreateEdDSAKeyGenSession(walletID, ec.mpcThreshold, ec.genKeyResultQueue, orgID)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create Ed25519 keygen session: %w", err)
 	}
-	session.Init()
+	if u, ok := session.(interface{ Unsubscribe() }); ok {
+		defer u.Unsubscribe()
+	}
+	return ec.runEd25519KeygenSession(ctx, session, barrier)
+}
 
+func (ec *eventConsumer) runEd25519KeygenSession(ctx context.Context, session mpc.FROSTKeygenSession, barrier *readyBarrier) ([]byte, error) {
 	monitorCtx, done := context.WithCancel(ctx)
 	defer done()
 
@@ -53,10 +61,14 @@ func (ec *eventConsumer) runEd25519Keygen(ctx context.Context, orgID, walletID s
 		}
 	}()
 
+	// Subscribe BEFORE Init() initializes the protocol handler/workers so early
+	// Round 1/2 broadcasts from peers are buffered in messagesCh and never dropped.
 	session.ListenToIncomingMessageAsync()
+	session.Init()
 
-	// Small delay for peer setup, matching the CGGMP21 leg.
-	time.Sleep(DefaultSessionStartupDelay * time.Millisecond)
+	if barrier != nil {
+		barrier.Wait(ctx, keygenReadyBarrierTimeout)
+	}
 
 	go session.ProcessOutboundMessage()
 
@@ -88,7 +100,7 @@ func (ec *eventConsumer) runEd25519Keygen(ctx context.Context, orgID, walletID s
 		return nil, fmt.Errorf("Ed25519 keygen error: %w", err)
 
 	case <-ctx.Done():
-		return nil, fmt.Errorf("Ed25519 keygen timed out after %v", KeyGenTimeOut)
+		return nil, fmt.Errorf("Ed25519 keygen timed out after %v", Ed25519KeyGenTimeOut)
 	}
 }
 

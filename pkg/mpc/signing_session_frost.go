@@ -21,6 +21,7 @@ import (
 	"github.com/luxfi/mpc/pkg/keyinfo"
 	"github.com/luxfi/mpc/pkg/kvstore"
 	"github.com/luxfi/mpc/pkg/messaging"
+	mpcprotocol "github.com/luxfi/mpc/pkg/protocol"
 	"github.com/luxfi/mpc/pkg/types"
 	"github.com/luxfi/mpc/pkg/utils"
 )
@@ -107,9 +108,6 @@ func newFROSTSigningSession(
 		return nil, loadErr
 	}
 
-	// Create thread pool
-	threadPool := pool.NewPool(0) // Use max threads
-
 	return &frostSigningSession{
 		session: session{
 			walletID:           walletID,
@@ -140,9 +138,8 @@ func newFROSTSigningSession(
 			},
 			identityStore: identityStore,
 		},
-		pool:       threadPool,
 		config:     config,
-		messagesCh: make(chan *protocol.Message, 100),
+		messagesCh: make(chan *protocol.Message, 256),
 		// Passed through untouched — see the field comment on message.
 		message:      message,
 		signerIDs:    signerIDs,
@@ -204,6 +201,10 @@ func (s *frostSigningSession) Init() {
 		Bool("useBroadcast", s.useBroadcast).
 		Msg("Initializing FROST signing session")
 
+	if s.pool == nil {
+		s.pool = mpcprotocol.NewThresholdPool()
+	}
+
 	// Create protocol logger
 	s.protocolLogger = log.NewTestLogger(log.InfoLevel)
 
@@ -217,7 +218,7 @@ func (s *frostSigningSession) Init() {
 		nil, // No prometheus registry
 		startFunc,
 		[]byte(s.sessionID),
-		protocol.DefaultConfig(),
+		mpcprotocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		cancel()

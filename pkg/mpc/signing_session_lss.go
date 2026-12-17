@@ -24,6 +24,7 @@ import (
 	"github.com/luxfi/mpc/pkg/keyinfo"
 	"github.com/luxfi/mpc/pkg/kvstore"
 	"github.com/luxfi/mpc/pkg/messaging"
+	mpcprotocol "github.com/luxfi/mpc/pkg/protocol"
 	"github.com/luxfi/mpc/pkg/types"
 	"github.com/luxfi/mpc/pkg/utils"
 )
@@ -93,9 +94,6 @@ func newLSSSigningSession(
 		normalizedHash = hash[:]
 	}
 
-	// Create thread pool
-	threadPool := pool.NewPool(0) // Use max threads
-
 	return &lssSigningSession{
 		session: session{
 			walletID:           walletID,
@@ -126,9 +124,8 @@ func newLSSSigningSession(
 			},
 			identityStore: identityStore,
 		},
-		pool:         threadPool,
 		config:       config,
-		messagesCh:   make(chan *protocol.Message, 100),
+		messagesCh:   make(chan *protocol.Message, 256),
 		messageHash:  normalizedHash,
 		signerIDs:    signerIDs,
 		useBroadcast: useBroadcast,
@@ -190,6 +187,10 @@ func (s *lssSigningSession) Init() {
 		Bool("useBroadcast", s.useBroadcast).
 		Msg("Initializing LSS signing session")
 
+	if s.pool == nil {
+		s.pool = mpcprotocol.NewThresholdPool()
+	}
+
 	// Create protocol logger
 	s.protocolLogger = log.NewTestLogger(log.InfoLevel)
 
@@ -206,7 +207,7 @@ func (s *lssSigningSession) Init() {
 		nil, // No prometheus registry
 		startFunc,
 		[]byte(s.sessionID),
-		protocol.DefaultConfig(),
+		mpcprotocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		cancel()

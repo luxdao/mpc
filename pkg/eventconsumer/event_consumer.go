@@ -179,6 +179,13 @@ func (ec *eventConsumer) handleKeyGenEvent(natMsg *nats.Msg) {
 		return
 	}
 
+	wantSecp256k1, wantEd25519, err := ResolveKeygenCurves(msg.Curve, msg.Curves)
+	if err != nil {
+		logger.Error("Invalid keygen curve selection", err, "walletID", msg.WalletID)
+		ec.handleKeygenSessionError(msg.WalletID, err, "Invalid keygen curve", natMsg)
+		return
+	}
+
 	ec.trackSession(msg.OrgID, msg.WalletID, "")
 	defer ec.untrackSession(msg.OrgID, msg.WalletID, "")
 
@@ -187,22 +194,59 @@ func (ec *eventConsumer) handleKeyGenEvent(natMsg *nats.Msg) {
 		ResultType: event.ResultTypeSuccess,
 	}
 
-	secpCtx, cancelSecp := context.WithTimeout(context.Background(), KeyGenTimeOut)
-	ecdsaPubKey, err := ec.runCGGMP21Keygen(secpCtx, msg.OrgID, msg.WalletID)
-	cancelSecp()
-	if err != nil {
-		ec.handleKeygenSessionError(msg.WalletID, err, "CGGMP21 key generation failed", natMsg)
-		return
-	}
-	result.ECDSAPubKey = ecdsaPubKey
+	// Pre-subscribe the Ed25519 session and its ready barrier BEFORE CGGMP21
+	// runs when both legs are requested. If peers finish CGGMP21 at slightly
+	// different times, early FROST Round 1/2 messages are already buffered in
+	// messagesCh instead of dropped before subscription.
+	var (
+		edSession mpc.FROSTKeygenSession
+		edBarrier *readyBarrier
+	)
+	if wantEd25519 {
+		edBarrier = startReadyBarrier(ec.pubsub, "ed25519", msg.WalletID, ec.node.ID(), ec.node.ExpectedParticipants())
+		defer edBarrier.Close()
 
-	ed25519Ctx, cancelEd := context.WithTimeout(context.Background(), Ed25519KeyGenTimeOut)
-	eddsaPubKey, err := ec.runEd25519Keygen(ed25519Ctx, msg.OrgID, msg.WalletID)
-	cancelEd()
-	if err != nil {
-		logEd25519LegSkipped(msg.WalletID, err)
-	} else {
-		result.EDDSAPubKey = eddsaPubKey
+		var createErr error
+		edSession, createErr = ec.node.CreateEdDSAKeyGenSession(msg.WalletID, ec.mpcThreshold, ec.genKeyResultQueue, msg.OrgID)
+		if createErr != nil {
+			if !wantSecp256k1 {
+				ec.handleKeygenSessionError(msg.WalletID, createErr, "Failed to create Ed25519 keygen session", natMsg)
+				return
+			}
+			logEd25519LegSkipped(msg.WalletID, createErr)
+			edSession = nil
+		} else {
+			edSession.ListenToIncomingMessageAsync()
+			if u, ok := edSession.(interface{ Unsubscribe() }); ok {
+				defer u.Unsubscribe()
+			}
+		}
+	}
+
+	if wantSecp256k1 {
+		secpCtx, cancelSecp := context.WithTimeout(context.Background(), KeyGenTimeOut)
+		ecdsaPubKey, err := ec.runCGGMP21Keygen(secpCtx, msg.OrgID, msg.WalletID)
+		cancelSecp()
+		if err != nil {
+			ec.handleKeygenSessionError(msg.WalletID, err, "CGGMP21 key generation failed", natMsg)
+			return
+		}
+		result.ECDSAPubKey = ecdsaPubKey
+	}
+
+	if wantEd25519 && edSession != nil {
+		ed25519Ctx, cancelEd := context.WithTimeout(context.Background(), Ed25519KeyGenTimeOut)
+		eddsaPubKey, err := ec.runEd25519KeygenSession(ed25519Ctx, edSession, edBarrier)
+		cancelEd()
+		if err != nil {
+			if !wantSecp256k1 {
+				ec.handleKeygenSessionError(msg.WalletID, err, "Ed25519 key generation failed", natMsg)
+				return
+			}
+			logEd25519LegSkipped(msg.WalletID, err)
+		} else {
+			result.EDDSAPubKey = eddsaPubKey
+		}
 	}
 
 	// Nothing below this line may relax the curve check. If an EdDSA key is
@@ -495,8 +539,8 @@ func (ec *eventConsumer) consumeReshareEvent() error {
 
 		if oldSession != nil {
 			ctxOld, doneOld := context.WithCancel(ctx)
-			oldSession.Init()
 			oldSession.ListenToIncomingMessageAsync()
+			oldSession.Init()
 			go oldSession.Reshare(doneOld)
 
 			wg.Add(1)
@@ -518,8 +562,8 @@ func (ec *eventConsumer) consumeReshareEvent() error {
 
 		if newSession != nil {
 			ctxNew, doneNew := context.WithCancel(ctx)
-			newSession.Init()
 			newSession.ListenToIncomingMessageAsync()
+			newSession.Init()
 			go newSession.Reshare(doneNew)
 
 			wg.Add(1)

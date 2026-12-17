@@ -21,6 +21,7 @@ import (
 	"github.com/luxfi/mpc/pkg/keyinfo"
 	"github.com/luxfi/mpc/pkg/kvstore"
 	"github.com/luxfi/mpc/pkg/messaging"
+	mpcprotocol "github.com/luxfi/mpc/pkg/protocol"
 	"github.com/luxfi/mpc/pkg/types"
 	"github.com/luxfi/mpc/pkg/utils"
 )
@@ -53,9 +54,6 @@ func newCGGMP21KeygenSession(
 	identityStore identity.Store,
 	orgID string,
 ) *cggmp21KeygenSession {
-	// Create thread pool
-	threadPool := pool.NewPool(0) // Use max threads
-
 	return &cggmp21KeygenSession{
 		session: session{
 			walletID:           walletID,
@@ -86,55 +84,60 @@ func newCGGMP21KeygenSession(
 			},
 			identityStore: identityStore,
 		},
-		pool:       threadPool,
-		messagesCh: make(chan *protocol.Message, 100),
+		messagesCh: make(chan *protocol.Message, 256),
 		done:       false,
 	}
 }
 
 // ListenToIncomingMessageAsync overrides the base session's method to call the correct ProcessInboundMessage
 func (s *cggmp21KeygenSession) ListenToIncomingMessageAsync() {
-	// Subscribe to broadcast messages
-	broadcastTopic := s.topicComposer.ComposeBroadcastTopic()
-	broadcastSub, err := s.pubSub.Subscribe(broadcastTopic, func(m *nats.Msg) {
-		s.logger.Debug().
-			Str("topic", broadcastTopic).
-			Int("size", len(m.Data)).
-			Msg("Received broadcast message")
-		s.ProcessInboundMessage(m.Data) // Calls cggmp21KeygenSession's implementation
+	s.listenOnce.Do(func() {
+		// Subscribe to broadcast messages
+		broadcastTopic := s.topicComposer.ComposeBroadcastTopic()
+		broadcastSub, err := s.pubSub.Subscribe(broadcastTopic, func(m *nats.Msg) {
+			s.logger.Debug().
+				Str("topic", broadcastTopic).
+				Int("size", len(m.Data)).
+				Msg("Received broadcast message")
+			s.ProcessInboundMessage(m.Data) // Calls cggmp21KeygenSession's implementation
+		})
+
+		if err != nil {
+			s.logger.Error().Err(err).Msgf("Failed to subscribe to broadcast topic %s", broadcastTopic)
+			s.errCh <- err
+			return
+		}
+
+		s.subMu.Lock()
+		s.subscriberList = append(s.subscriberList, broadcastSub)
+		s.subMu.Unlock()
+
+		// Subscribe to direct messages
+		// Use extractNodeID to match the routing done in sendMsg
+		directTopic := s.topicComposer.ComposeDirectTopic(extractNodeID(string(s.selfPartyID)))
+		directSub, err := s.pubSub.Subscribe(directTopic, func(m *nats.Msg) {
+			s.logger.Debug().
+				Str("topic", directTopic).
+				Int("size", len(m.Data)).
+				Msg("Received direct message")
+			s.ProcessInboundMessage(m.Data) // Calls cggmp21KeygenSession's implementation
+		})
+
+		if err != nil {
+			s.logger.Error().Err(err).Msgf("Failed to subscribe to direct topic %s", directTopic)
+			s.errCh <- err
+			return
+		}
+
+		s.subMu.Lock()
+		s.subscriberList = append(s.subscriberList, directSub)
+		s.subMu.Unlock()
+
+		s.logger.Info().
+			Str("broadcast", broadcastTopic).
+			Str("direct", directTopic).
+			Msg("Listening to incoming messages")
 	})
-
-	if err != nil {
-		s.logger.Error().Err(err).Msgf("Failed to subscribe to broadcast topic %s", broadcastTopic)
-		s.errCh <- err
-		return
-	}
-
-	s.subscriberList = append(s.subscriberList, broadcastSub)
-
-	// Subscribe to direct messages
-	// Use extractNodeID to match the routing done in sendMsg
-	directTopic := s.topicComposer.ComposeDirectTopic(extractNodeID(string(s.selfPartyID)))
-	directSub, err := s.pubSub.Subscribe(directTopic, func(m *nats.Msg) {
-		s.logger.Debug().
-			Str("topic", directTopic).
-			Int("size", len(m.Data)).
-			Msg("Received direct message")
-		s.ProcessInboundMessage(m.Data) // Calls cggmp21KeygenSession's implementation
-	})
-
-	if err != nil {
-		s.logger.Error().Err(err).Msgf("Failed to subscribe to direct topic %s", directTopic)
-		s.errCh <- err
-		return
-	}
-
-	s.subscriberList = append(s.subscriberList, directSub)
-
-	s.logger.Info().
-		Str("broadcast", broadcastTopic).
-		Str("direct", directTopic).
-		Msg("Listening to incoming messages")
 }
 
 func (s *cggmp21KeygenSession) Init() {
@@ -143,6 +146,12 @@ func (s *cggmp21KeygenSession) Init() {
 		Int("threshold", s.threshold).
 		Interface("partyIDs", s.partyIDs).
 		Msg("Initializing CGGMP21 keygen session")
+
+	// Allocate worker pool inside Init (after ListenToIncomingMessageAsync has subscribed)
+	// and bound concurrency by GOMAXPROCS rather than host NumCPU.
+	if s.pool == nil {
+		s.pool = mpcprotocol.NewThresholdPool()
+	}
 
 	// Create protocol logger
 	s.protocolLogger = log.NewTestLogger(log.InfoLevel)
@@ -158,7 +167,7 @@ func (s *cggmp21KeygenSession) Init() {
 		nil, // No prometheus registry
 		startFunc,
 		[]byte(s.walletID),
-		protocol.DefaultConfig(),
+		mpcprotocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		cancel()
@@ -352,6 +361,9 @@ func (s *cggmp21KeygenSession) ProcessOutboundMessage() {
 func (s *cggmp21KeygenSession) publishResult() {
 	s.resultMutex.Lock()
 	defer s.resultMutex.Unlock()
+	if s.pool != nil {
+		s.pool.TearDown()
+	}
 
 	if s.resultErr != nil {
 		// Report to the caller and to nobody else. This session used to publish

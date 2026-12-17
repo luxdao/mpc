@@ -24,6 +24,7 @@ import (
 	"github.com/luxfi/mpc/pkg/keyinfo"
 	"github.com/luxfi/mpc/pkg/kvstore"
 	"github.com/luxfi/mpc/pkg/messaging"
+	mpcprotocol "github.com/luxfi/mpc/pkg/protocol"
 	"github.com/luxfi/mpc/pkg/types"
 	"github.com/luxfi/mpc/pkg/utils"
 )
@@ -86,9 +87,6 @@ func newCGGMP21SigningSession(
 		return nil, loadErr
 	}
 
-	// Create thread pool
-	threadPool := pool.NewPool(0) // Use max threads
-
 	return &cggmp21SigningSession{
 		session: session{
 			walletID:           walletID,
@@ -119,9 +117,8 @@ func newCGGMP21SigningSession(
 			},
 			identityStore: identityStore,
 		},
-		pool:         threadPool,
 		config:       config,
-		messagesCh:   make(chan *protocol.Message, 100),
+		messagesCh:   make(chan *protocol.Message, 256),
 		messageHash:  messageHash,
 		signerIDs:    signerIDs,
 		useBroadcast: useBroadcast,
@@ -183,6 +180,10 @@ func (s *cggmp21SigningSession) Init() {
 		Bool("useBroadcast", s.useBroadcast).
 		Msg("Initializing CGGMP21 signing session")
 
+	if s.pool == nil {
+		s.pool = mpcprotocol.NewThresholdPool()
+	}
+
 	// Create protocol logger
 	s.protocolLogger = log.NewTestLogger(log.InfoLevel)
 
@@ -197,7 +198,7 @@ func (s *cggmp21SigningSession) Init() {
 		nil, // No prometheus registry
 		startFunc,
 		[]byte(s.sessionID),
-		protocol.DefaultConfig(),
+		mpcprotocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		cancel()

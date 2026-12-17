@@ -17,6 +17,7 @@ import (
 	"github.com/luxfi/mpc/pkg/keyinfo"
 	"github.com/luxfi/mpc/pkg/kvstore"
 	"github.com/luxfi/mpc/pkg/messaging"
+	mpcprotocol "github.com/luxfi/mpc/pkg/protocol"
 	"github.com/luxfi/mpc/pkg/types"
 	"github.com/luxfi/mpc/pkg/utils"
 )
@@ -110,54 +111,61 @@ func newFROSTKeygenSession(
 			},
 			identityStore: identityStore,
 		},
-		messagesCh: make(chan *protocol.Message, 100),
+		messagesCh: make(chan *protocol.Message, 256),
 		done:       false,
 	}
 }
 
-// ListenToIncomingMessageAsync subscribes to FROST keygen messages
+// ListenToIncomingMessageAsync subscribes to FROST keygen messages.
+// Safe to call before Init() and idempotent across repeated calls.
 func (s *frostKeygenSession) ListenToIncomingMessageAsync() {
-	// Subscribe to broadcast messages
-	broadcastTopic := s.topicComposer.ComposeBroadcastTopic()
-	broadcastSub, err := s.pubSub.Subscribe(broadcastTopic, func(m *nats.Msg) {
-		s.logger.Debug().
-			Str("topic", broadcastTopic).
-			Int("size", len(m.Data)).
-			Msg("FROST: Received broadcast message")
-		s.ProcessInboundMessage(m.Data)
+	s.listenOnce.Do(func() {
+		// Subscribe to broadcast messages
+		broadcastTopic := s.topicComposer.ComposeBroadcastTopic()
+		broadcastSub, err := s.pubSub.Subscribe(broadcastTopic, func(m *nats.Msg) {
+			s.logger.Debug().
+				Str("topic", broadcastTopic).
+				Int("size", len(m.Data)).
+				Msg("FROST: Received broadcast message")
+			s.ProcessInboundMessage(m.Data)
+		})
+
+		if err != nil {
+			s.logger.Error().Err(err).Msgf("FROST: Failed to subscribe to broadcast topic %s", broadcastTopic)
+			s.errCh <- err
+			return
+		}
+
+		s.subMu.Lock()
+		s.subscriberList = append(s.subscriberList, broadcastSub)
+		s.subMu.Unlock()
+
+		// Subscribe to direct messages
+		// Use extractNodeID to match how sendMsg publishes (strips :keygen:1 suffix)
+		directTopic := s.topicComposer.ComposeDirectTopic(extractNodeID(string(s.selfPartyID)))
+		directSub, err := s.pubSub.Subscribe(directTopic, func(m *nats.Msg) {
+			s.logger.Debug().
+				Str("topic", directTopic).
+				Int("size", len(m.Data)).
+				Msg("FROST: Received direct message")
+			s.ProcessInboundMessage(m.Data)
+		})
+
+		if err != nil {
+			s.logger.Error().Err(err).Msgf("FROST: Failed to subscribe to direct topic %s", directTopic)
+			s.errCh <- err
+			return
+		}
+
+		s.subMu.Lock()
+		s.subscriberList = append(s.subscriberList, directSub)
+		s.subMu.Unlock()
+
+		s.logger.Info().
+			Str("broadcast", broadcastTopic).
+			Str("direct", directTopic).
+			Msg("FROST: Listening to incoming messages")
 	})
-
-	if err != nil {
-		s.logger.Error().Err(err).Msgf("FROST: Failed to subscribe to broadcast topic %s", broadcastTopic)
-		s.errCh <- err
-		return
-	}
-
-	s.subscriberList = append(s.subscriberList, broadcastSub)
-
-	// Subscribe to direct messages
-	// Use extractNodeID to match how sendMsg publishes (strips :keygen:1 suffix)
-	directTopic := s.topicComposer.ComposeDirectTopic(extractNodeID(string(s.selfPartyID)))
-	directSub, err := s.pubSub.Subscribe(directTopic, func(m *nats.Msg) {
-		s.logger.Debug().
-			Str("topic", directTopic).
-			Int("size", len(m.Data)).
-			Msg("FROST: Received direct message")
-		s.ProcessInboundMessage(m.Data)
-	})
-
-	if err != nil {
-		s.logger.Error().Err(err).Msgf("FROST: Failed to subscribe to direct topic %s", directTopic)
-		s.errCh <- err
-		return
-	}
-
-	s.subscriberList = append(s.subscriberList, directSub)
-
-	s.logger.Info().
-		Str("broadcast", broadcastTopic).
-		Str("direct", directTopic).
-		Msg("FROST: Listening to incoming messages")
 }
 
 func (s *frostKeygenSession) Init() {
@@ -185,7 +193,7 @@ func (s *frostKeygenSession) Init() {
 		nil, // No prometheus registry
 		startFunc,
 		[]byte(s.walletID),
-		protocol.DefaultConfig(),
+		mpcprotocol.DefaultThresholdConfig(),
 	)
 	if err != nil {
 		cancel()
@@ -437,6 +445,21 @@ func (s *frostKeygenSession) publishResult() {
 		// IMPORTANT: Always send to externalFinishChan so WaitForFinish() doesn't block forever
 		s.externalFinishChan <- ""
 		return
+	}
+
+	// Ensure keyinfo exists so Ed25519-only wallets (where CGGMP21 was skipped)
+	// are immediately signable via CreateEdDSASignSession.
+	if s.keyinfoStore != nil {
+		keyInfo := &keyinfo.KeyInfo{
+			ParticipantPeerIDs: convertFromPartyIDs(s.partyIDs),
+			Threshold:          s.threshold,
+			Version:            1,
+		}
+		if err := s.keyinfoStore.Save(s.walletID, keyInfo); err != nil {
+			s.logger.Error().Err(err).Msgf("FROST: Failed to save key info for wallet %s", s.walletID)
+			s.externalFinishChan <- ""
+			return
+		}
 	}
 
 	// Publish the public key only if it re-encodes cleanly. An empty string here

@@ -72,6 +72,17 @@ func (p *Node) KeyInfoStore() keyinfo.Store {
 	return p.keyinfoStore
 }
 
+// ExpectedParticipants returns the number of nodes participating in a keygen
+// ceremony (all configured peers plus self).
+func (p *Node) ExpectedParticipants() int {
+	if p.peerRegistry != nil {
+		if n := int(p.peerRegistry.GetReadyPeersCount()); n > 0 {
+			return n
+		}
+	}
+	return len(p.peerIDs) + 1
+}
+
 func (p *Node) CreateKeyGenSession(
 	walletID string,
 	threshold int,

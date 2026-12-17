@@ -779,8 +779,10 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 
 			// Parse request body — orgID is required for tenant isolation.
 			var req struct {
-				OrgID    string `json:"org_id"`
-				WalletID string `json:"wallet_id"`
+				OrgID    string   `json:"org_id"`
+				WalletID string   `json:"wallet_id"`
+				Curve    string   `json:"curve,omitempty"`
+				Curves   []string `json:"curves,omitempty"`
 			}
 			if r.Body != nil {
 				json.NewDecoder(r.Body).Decode(&req)
@@ -788,6 +790,11 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 			if req.OrgID == "" {
 				w.WriteHeader(http.StatusBadRequest)
 				json.NewEncoder(w).Encode(map[string]string{"error": "org_id is required"})
+				return
+			}
+			if _, _, err := eventconsumer.ResolveKeygenCurves(req.Curve, req.Curves); err != nil {
+				w.WriteHeader(http.StatusBadRequest)
+				json.NewEncoder(w).Encode(map[string]string{"error": err.Error()})
 				return
 			}
 			if req.WalletID == "" {
@@ -822,6 +829,8 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 			msg := types.GenerateKeyMessage{
 				OrgID:     req.OrgID,
 				WalletID:  walletID,
+				Curve:     req.Curve,
+				Curves:    req.Curves,
 				Signature: sig,
 			}
 			msgData, _ := json.Marshal(msg)
