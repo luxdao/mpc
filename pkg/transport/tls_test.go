@@ -84,14 +84,11 @@ func TestPQTLSHandshake(t *testing.T) {
 	t.Logf("Curve ID: %s", state.CurveID.String())
 	t.Logf("Server name: %s", state.ServerName)
 
-	// Check PQ was negotiated
-	isPQ := state.CurveID == tls.X25519MLKEM768 ||
-		state.CurveID == tls.SecP256r1MLKEM768 ||
-		state.CurveID == tls.SecP384r1MLKEM1024
-	if !isPQ {
-		t.Errorf("expected post-quantum curve, got %s (%d)", state.CurveID.String(), state.CurveID)
+	// Check pure PQ ML-KEM-1024 was negotiated
+	if state.CurveID != tls.MLKEM1024 {
+		t.Errorf("expected pure post-quantum MLKEM1024, got %s (%d)", state.CurveID.String(), state.CurveID)
 	} else {
-		t.Logf("Post-quantum key exchange confirmed: %s", state.CurveID.String())
+		t.Logf("Pure post-quantum key exchange confirmed: %s", state.CurveID.String())
 	}
 
 	// Verify data flows

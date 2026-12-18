@@ -19,9 +19,8 @@ import (
 
 // PQ TLS 1.3 configuration for MPC node-to-node communication.
 //
-// Go 1.24+ negotiates X25519MLKEM768 (hybrid post-quantum) by default.
-// Go 1.26+ also negotiates SecP256r1MLKEM768 and SecP384r1MLKEM1024.
-// No extra configuration needed — just use crypto/tls with TLS 1.3.
+// Go 1.27+ native pure post-quantum TLS 1.3 with ML-KEM-1024 (zero EC / P-256 /
+// X25519 classical fallback).
 //
 // The Ed25519 identity key is reused as the TLS certificate key, providing
 // mutual authentication between MPC nodes without a separate PKI.
@@ -67,17 +66,11 @@ func NewServerTLSConfig(nodeID string, privKey ed25519.PrivateKey, pubKey ed2551
 	}
 
 	return &tls.Config{
-		Certificates: []tls.Certificate{cert},
-		MinVersion:   tls.VersionTLS13,
-		// Go 1.26 defaults include X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024.
-		// Explicit CurvePreferences ensures PQ hybrid is preferred even if defaults change.
-		CurvePreferences: []tls.CurveID{
-			tls.X25519MLKEM768,     // Hybrid PQ: X25519 + ML-KEM-768
-			tls.SecP256r1MLKEM768,  // Hybrid PQ: P-256 + ML-KEM-768
-			tls.SecP384r1MLKEM1024, // Hybrid PQ: P-384 + ML-KEM-1024
-			tls.X25519,             // Classical fallback
-			tls.CurveP256,          // Classical fallback
-		},
+		Certificates:           []tls.Certificate{cert},
+		MinVersion:             tls.VersionTLS13,
+		MaxVersion:             tls.VersionTLS13,
+		SessionTicketsDisabled: true,
+		CurvePreferences:       []tls.CurveID{tls.MLKEM1024},
 		// Skip client cert verification for now — nodes authenticate via Ed25519
 		// identity messages in the ZAP protocol after TLS handshake.
 		ClientAuth: tls.NoClientCert,
@@ -147,15 +140,11 @@ func NewClientTLSConfig(nodeID string, privKey ed25519.PrivateKey, pubKey ed2551
 	}
 
 	return &tls.Config{
-		Certificates: []tls.Certificate{cert},
-		MinVersion:   tls.VersionTLS13,
-		CurvePreferences: []tls.CurveID{
-			tls.X25519MLKEM768,
-			tls.SecP256r1MLKEM768,
-			tls.SecP384r1MLKEM1024,
-			tls.X25519,
-			tls.CurveP256,
-		},
+		Certificates:           []tls.Certificate{cert},
+		MinVersion:             tls.VersionTLS13,
+		MaxVersion:             tls.VersionTLS13,
+		SessionTicketsDisabled: true,
+		CurvePreferences:       []tls.CurveID{tls.MLKEM1024},
 		// Self-signed certs require skipping the CA chain verification,
 		// but we enforce TOFU pinning in VerifyConnection below.
 		InsecureSkipVerify: true,
