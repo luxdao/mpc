@@ -94,22 +94,29 @@ ENV GOWORK=off
 # set the two builds below compile, and GOFLAGS=-mod=mod lets `go build` record
 # any sum that is still missing. Smaller fetch, smaller credential surface, and
 # a build that can no longer be broken by a module it does not use.
-RUN --mount=type=secret,id=gh_token \
-    sh -c 'if [ -s /run/secrets/gh_token ]; then \
-             git config --global credential."https://github.com".helper \
-               "!f() { echo username=x-access-token; echo \"password=$(cat /run/secrets/gh_token)\"; }; f"; \
-           fi; \
-           rm -f go.sum; \
-           go mod download'
-
 # Per SCALE_STANDARD.md §2 (https://github.com/hanzoai/hips/blob/main/docs/SCALE_STANDARD.md)
 # — every Go production Dockerfile that emits JSON to a client builds
 # with GOEXPERIMENT=jsonv2 (composed with runtimesecret for the MPC
 # data-plane secrecy guarantees). Verified -12% time / -23% allocs on
 # the edge POST roundtrip vs encoding/json v1.
 ENV GOEXPERIMENT=runtimesecret,jsonv2
-RUN CGO_ENABLED=1 GOOS=linux go build -ldflags="-s -w -linkmode external -extldflags '-static'" -tags 'sqlite_omit_load_extension' -o mpcd ./cmd/mpcd
-RUN CGO_ENABLED=1 GOOS=linux go build -ldflags="-s -w -linkmode external -extldflags '-static'" -tags 'sqlite_omit_load_extension' -o mpc  ./cmd/mpc
+RUN --mount=type=secret,id=gh_token \
+    --mount=type=secret,id=GIT_AUTH_TOKEN \
+    sh -c 'set -eu; \
+           trap "rm -f /root/.gitconfig" EXIT; \
+           if [ -s /run/secrets/GIT_AUTH_TOKEN ]; then \
+             tok="$(cat /run/secrets/GIT_AUTH_TOKEN)"; \
+             for org in luxfi hanzoai hanzo-inc zap-proto; do \
+               git config --global "url.https://x:${tok}@factory.hanzo.ai/${org}/.insteadOf" "https://github.com/${org}/"; \
+             done; \
+           elif [ -s /run/secrets/gh_token ]; then \
+             git config --global credential."https://github.com".helper \
+               "!f() { echo username=x-access-token; echo \"password=$(cat /run/secrets/gh_token)\"; }; f"; \
+           fi; \
+           rm -f go.sum; \
+           go mod download; \
+           CGO_ENABLED=1 GOOS=linux go build -ldflags="-s -w -linkmode external -extldflags '\''-static'\''" -tags sqlite_omit_load_extension -o mpcd ./cmd/mpcd; \
+           CGO_ENABLED=1 GOOS=linux go build -ldflags="-s -w -linkmode external -extldflags '\''-static'\''" -tags sqlite_omit_load_extension -o mpc  ./cmd/mpc'
 
 FROM alpine:3.21
 # Runtime — statically linked binaries above don't need shared libs, but
