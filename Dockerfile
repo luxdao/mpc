@@ -115,8 +115,8 @@ RUN --mount=type=secret,id=gh_token \
            fi; \
            rm -f go.sum; \
            go mod download; \
-           CGO_ENABLED=1 GOOS=linux go build -ldflags="-s -w -linkmode external -extldflags '\''-static'\''" -tags sqlite_omit_load_extension -o mpcd ./cmd/mpcd; \
-           CGO_ENABLED=1 GOOS=linux go build -ldflags="-s -w -linkmode external -extldflags '\''-static'\''" -tags sqlite_omit_load_extension -o mpc  ./cmd/mpc'
+           CGO_ENABLED=1 GOOS=linux go build -ldflags="-s -w -linkmode external -extldflags '\''-static -Wl,--allow-multiple-definition'\''" -tags sqlite_omit_load_extension -o mpcd ./cmd/mpcd; \
+           CGO_ENABLED=1 GOOS=linux go build -ldflags="-s -w -linkmode external -extldflags '\''-static -Wl,--allow-multiple-definition'\''" -tags sqlite_omit_load_extension -o mpc  ./cmd/mpc'
 
 FROM alpine:3.21
 # Runtime — statically linked binaries above don't need shared libs, but
