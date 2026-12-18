@@ -1,11 +1,9 @@
 # syntax=docker/dockerfile:1
 # Stage 1: Build embedded admin UI
-FROM node:22-alpine AS ui
-# Pin pnpm to a known-good version so corepack doesn't pull a tagged-but-unsigned
-# release. v10.x supports `onlyBuiltDependencies` in package.json and does not
-# fail the install step on ignored build scripts (newer v11 returns non-zero
-# unless explicitly approved, even in non-interactive Docker builds).
-RUN corepack enable && corepack prepare pnpm@10.16.1 --activate
+# Use alpine:3.21 + apk nodejs/npm instead of node:22-alpine whose bundled
+# /opt/yarn-v1.22.22/bin/yarn layer triggers EACCES in rootless BuildKit.
+FROM alpine:3.21 AS ui
+RUN apk add --no-cache nodejs npm && npm install -g pnpm@10.16.1
 WORKDIR /ui
 COPY ui/package.json ui/pnpm-lock.yaml* ./
 # `--frozen-lockfile` first so verifiable builds win; fall back to a
