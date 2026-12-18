@@ -66,11 +66,17 @@ func (s *Server) StartZAP(addr string) error {
 		return fmt.Errorf("zap listen address %q: port is not a number: %w", addr, err)
 	}
 
+	tlsCfg, err := loadZAPServerTLSFromEnv()
+	if err != nil {
+		return fmt.Errorf("zap load PQ mTLS config: %w", err)
+	}
+
 	node := zap.NewNode(zap.NodeConfig{
 		NodeID:      fmt.Sprintf("mpc-api-%d", port),
 		ServiceType: "_mpc._tcp",
 		Port:        port,
 		NoDiscovery: true,
+		TLS:         tlsCfg,
 	})
 
 	node.Handle(OpMPCKeygen, s.zapKeygen)
@@ -82,12 +88,25 @@ func (s *Server) StartZAP(addr string) error {
 	if err := node.Start(); err != nil {
 		return fmt.Errorf("zap start: %w", err)
 	}
-	logger.Info("ZAP server started", "port", port)
+	s.zapNode = node
+	tlsMode := "plaintext"
+	if tlsCfg != nil {
+		tlsMode = "pq-mtls(MLKEM1024,X25519MLKEM768)"
+	}
+	logger.Info("ZAP server started", "port", port, "tls", tlsMode)
 
 	// Forward events to ZAP peers
 	go s.zapEventForwarder(node)
 
 	return nil
+}
+
+// StopZAP tears down the MPC-API ZAP listener if started. Idempotent.
+func (s *Server) StopZAP() {
+	if s.zapNode != nil {
+		s.zapNode.Stop()
+		s.zapNode = nil
+	}
 }
 
 // zapArgs is every argument any op on this surface takes. One struct, decoded

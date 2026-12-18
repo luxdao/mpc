@@ -78,11 +78,17 @@ func StartKMSZAP(backend MPCBackend, nodeID, listenAddr string) (*KMSZapServer, 
 		return nil, fmt.Errorf("zap: parse listen %q: %w", listenAddr, err)
 	}
 
+	tlsCfg, err := loadZAPServerTLSFromEnv()
+	if err != nil {
+		return nil, fmt.Errorf("zap: load PQ mTLS config: %w", err)
+	}
+
 	node := zap.NewNode(zap.NodeConfig{
 		NodeID:      nodeID,
 		ServiceType: "_mpc-kms._tcp",
 		Port:        port,
 		NoDiscovery: true, // direct dial only — no mDNS leakage from prod pods
+		TLS:         tlsCfg,
 	})
 
 	s := &KMSZapServer{
@@ -111,8 +117,13 @@ func StartKMSZAP(backend MPCBackend, nodeID, listenAddr string) (*KMSZapServer, 
 	if err := node.Start(); err != nil {
 		return nil, fmt.Errorf("zap: start node: %w", err)
 	}
+	tlsMode := "plaintext"
+	if tlsCfg != nil {
+		tlsMode = "pq-mtls(MLKEM1024,X25519MLKEM768)"
+	}
 	logger.Info("KMS ZAP server started",
 		"addr", listenAddr, "nodeID", nodeID,
+		"tls", tlsMode,
 		"caps", "X25519+ML-KEM-768")
 	return s, nil
 }

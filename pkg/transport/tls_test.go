@@ -84,11 +84,11 @@ func TestPQTLSHandshake(t *testing.T) {
 	t.Logf("Curve ID: %s", state.CurveID.String())
 	t.Logf("Server name: %s", state.ServerName)
 
-	// Check pure PQ ML-KEM-1024 was negotiated
-	if state.CurveID != tls.MLKEM1024 {
-		t.Errorf("expected pure post-quantum MLKEM1024, got %s (%d)", state.CurveID.String(), state.CurveID)
+	// Check PQ key exchange was negotiated (pure MLKEM1024 or X25519MLKEM768 hybrid; zero classical fallback)
+	if state.CurveID != tls.MLKEM1024 && state.CurveID != tls.X25519MLKEM768 {
+		t.Errorf("expected post-quantum curve (MLKEM1024 or X25519MLKEM768), got %s (%d)", state.CurveID.String(), state.CurveID)
 	} else {
-		t.Logf("Pure post-quantum key exchange confirmed: %s", state.CurveID.String())
+		t.Logf("Post-quantum key exchange confirmed: %s", state.CurveID.String())
 	}
 
 	// Verify data flows
@@ -104,4 +104,54 @@ func TestPQTLSHandshake(t *testing.T) {
 	}
 
 	<-done
+}
+
+func TestPQTLSRejectsClassicalCurves(t *testing.T) {
+	_, serverPriv, _ := ed25519.GenerateKey(rand.Reader)
+	serverPub := serverPriv.Public().(ed25519.PublicKey)
+
+	serverTLS, err := NewServerTLSConfig("server", serverPriv, serverPub)
+	if err != nil {
+		t.Fatal(err)
+	}
+	listener, err := tls.Listen("tcp", "127.0.0.1:0", serverTLS)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer listener.Close()
+
+	go func() {
+		for {
+			conn, err := listener.Accept()
+			if err != nil {
+				return
+			}
+			go func(c net.Conn) {
+				defer c.Close()
+				_ = c.(*tls.Conn).Handshake()
+			}(conn)
+		}
+	}()
+
+	for _, tc := range []struct {
+		name  string
+		curve tls.CurveID
+	}{
+		{"P256", tls.CurveP256},
+		{"X25519", tls.X25519},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			cfg := &tls.Config{
+				InsecureSkipVerify: true,
+				MinVersion:         tls.VersionTLS13,
+				MaxVersion:         tls.VersionTLS13,
+				CurvePreferences:   []tls.CurveID{tc.curve},
+			}
+			conn, err := tls.DialWithDialer(&net.Dialer{Timeout: 5 * time.Second}, "tcp", listener.Addr().String(), cfg)
+			if err == nil {
+				conn.Close()
+				t.Fatalf("classical curve %s unexpectedly succeeded", tc.name)
+			}
+		})
+	}
 }

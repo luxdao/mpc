@@ -1173,6 +1173,7 @@ func runNodeConsensus(ctx context.Context, c *cli.Command) error {
 				if err := apiServer.StartZAP(apiZapAddr); err != nil {
 					logger.Error("Failed to start MPC-API ZAP server", err, "addr", apiZapAddr)
 				} else {
+					defer apiServer.StopZAP()
 					logger.Info("MPC-API ZAP server ready", "addr", apiZapAddr)
 				}
 			}

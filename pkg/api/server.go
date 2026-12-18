@@ -12,6 +12,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	chimw "github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
+	"lux.network/zap"
 
 	"lux.network/mpc/pkg/custody"
 	"lux.network/mpc/pkg/db"
@@ -143,6 +144,9 @@ type Server struct {
 	// signing progress, wallet events). Handlers publish here; WebSocket
 	// clients and ZAP subscribers receive.
 	Events *EventBus
+
+	// zapNode is the optional MPC-API ZAP listener started via StartZAP.
+	zapNode *zap.Node
 }
 
 // maxBodySize returns middleware that limits request body size to prevent OOM

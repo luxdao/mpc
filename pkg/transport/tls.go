@@ -70,7 +70,7 @@ func NewServerTLSConfig(nodeID string, privKey ed25519.PrivateKey, pubKey ed2551
 		MinVersion:             tls.VersionTLS13,
 		MaxVersion:             tls.VersionTLS13,
 		SessionTicketsDisabled: true,
-		CurvePreferences:       []tls.CurveID{tls.MLKEM1024},
+		CurvePreferences:       []tls.CurveID{tls.MLKEM1024, tls.X25519MLKEM768},
 		// Skip client cert verification for now — nodes authenticate via Ed25519
 		// identity messages in the ZAP protocol after TLS handshake.
 		ClientAuth: tls.NoClientCert,
@@ -144,7 +144,7 @@ func NewClientTLSConfig(nodeID string, privKey ed25519.PrivateKey, pubKey ed2551
 		MinVersion:             tls.VersionTLS13,
 		MaxVersion:             tls.VersionTLS13,
 		SessionTicketsDisabled: true,
-		CurvePreferences:       []tls.CurveID{tls.MLKEM1024},
+		CurvePreferences:       []tls.CurveID{tls.MLKEM1024, tls.X25519MLKEM768},
 		// Self-signed certs require skipping the CA chain verification,
 		// but we enforce TOFU pinning in VerifyConnection below.
 		InsecureSkipVerify: true,
