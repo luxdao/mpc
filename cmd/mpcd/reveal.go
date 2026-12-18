@@ -20,11 +20,11 @@ import (
 
 	"github.com/nats-io/nats.go"
 
-	"github.com/luxfi/mpc/pkg/event"
-	"github.com/luxfi/mpc/pkg/kvstore"
-	"github.com/luxfi/mpc/pkg/logger"
-	"github.com/luxfi/mpc/pkg/messaging"
-	"github.com/luxfi/mpc/pkg/reveal"
+	"lux.network/mpc/pkg/event"
+	"lux.network/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/logger"
+	"lux.network/mpc/pkg/messaging"
+	"lux.network/mpc/pkg/reveal"
 )
 
 // revealDeadline bounds how long a request waits for its quorum. Long enough

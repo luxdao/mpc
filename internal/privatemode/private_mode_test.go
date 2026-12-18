@@ -16,8 +16,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/luxfi/mpc/pkg/audit"
-	"github.com/luxfi/mpc/pkg/identity"
+	"lux.network/mpc/pkg/audit"
+	"lux.network/mpc/pkg/identity"
 )
 
 func TestPrivateMode_NoRegistrarTraffic(t *testing.T) {

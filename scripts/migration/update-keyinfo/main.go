@@ -7,8 +7,8 @@ import (
 
 	"github.com/hashicorp/consul/api"
 
-	"github.com/luxfi/mpc/pkg/config"
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/config"
+	"lux.network/mpc/pkg/logger"
 )
 
 // script to add key type prefix ecdsa for existing keys

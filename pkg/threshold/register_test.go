@@ -6,7 +6,7 @@ package threshold
 import (
 	"testing"
 
-	cryptothreshold "github.com/luxfi/crypto/threshold"
+	cryptothreshold "lux.network/crypto/threshold"
 )
 
 // TestImportDoesNotRegister pins the security-relevant invariant that merely

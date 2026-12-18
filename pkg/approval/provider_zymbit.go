@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	luxhsm "github.com/luxfi/hsm"
+	luxhsm "lux.network/hsm"
 )
 
 // ZymbitProvider produces ECDSA-P256 approval signatures via Zymbit SCM

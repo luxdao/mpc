@@ -11,7 +11,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/logger"
 )
 
 // Registry implements mpc.PeerRegistry using consensus-based transport

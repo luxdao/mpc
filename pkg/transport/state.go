@@ -8,9 +8,9 @@ import (
 	"encoding/json"
 	"sync"
 
-	"github.com/luxfi/mpc/pkg/kvstore"
-	"github.com/luxfi/mpc/pkg/logger"
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/logger"
+	"lux.network/mpc/pkg/types"
 )
 
 // StateStore wraps kvstore.KVStore with consensus-based replication

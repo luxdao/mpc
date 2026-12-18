@@ -15,9 +15,9 @@ import (
 
 	"github.com/nats-io/nats.go"
 
-	"github.com/luxfi/crypto/mldsa"
+	"lux.network/crypto/mldsa"
 
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/logger"
 )
 
 // ConsensusKV implements KV backed by private BFT consensus among MPC nodes.

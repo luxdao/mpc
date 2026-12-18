@@ -5,9 +5,9 @@ import (
 	"crypto/sha256"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/frost"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/frost"
 	"github.com/stretchr/testify/require"
 )
 

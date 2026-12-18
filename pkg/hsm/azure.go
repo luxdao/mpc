@@ -12,7 +12,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys"
 	"github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azsecrets"
 
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/logger"
 )
 
 // AzureProvider implements Provider using Azure Key Vault / Managed HSM.

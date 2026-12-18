@@ -13,7 +13,7 @@ import (
 
 	"github.com/urfave/cli/v3"
 
-	"github.com/luxfi/mpc/pkg/reveal"
+	"lux.network/mpc/pkg/reveal"
 )
 
 // sealCommand writes a secret that only a quorum of the ring can read.

@@ -7,7 +7,7 @@ import (
 
 	"github.com/hanzoai/orm"
 
-	"github.com/luxfi/mpc/pkg/db"
+	"lux.network/mpc/pkg/db"
 )
 
 // userView is the safe API representation — never exposes passwordHash or mfaSecret.

@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/zap"
+	"lux.network/zap"
 
-	"github.com/luxfi/mpc/pkg/types"
-	kmszap "github.com/luxfi/mpc/pkg/zap"
+	"lux.network/mpc/pkg/types"
+	kmszap "lux.network/mpc/pkg/zap"
 )
 
 // stubBackend implements MPCBackend with deterministic results so tests can

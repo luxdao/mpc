@@ -7,7 +7,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/curve"
 )
 
 // The point of Seal is that it needs nothing but the published key. This holds

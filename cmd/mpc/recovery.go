@@ -9,7 +9,7 @@ import (
 	"github.com/urfave/cli/v3"
 	"golang.org/x/term"
 
-	"github.com/luxfi/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/kvstore"
 )
 
 // recoverDatabase handles the database recovery from encrypted backup files

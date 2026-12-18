@@ -15,8 +15,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/fhe"
-	"github.com/luxfi/threshold/protocols/tfhe"
+	"lux.network/fhe"
+	"lux.network/threshold/protocols/tfhe"
 )
 
 // PartyClient is the per-member RPC client, one per node holding one share.

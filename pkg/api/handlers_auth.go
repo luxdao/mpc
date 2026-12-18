@@ -9,7 +9,7 @@ import (
 	"github.com/hanzoai/orm"
 	"github.com/pquerna/otp/totp"
 
-	"github.com/luxfi/mpc/pkg/db"
+	"lux.network/mpc/pkg/db"
 )
 
 func (s *Server) handleRegister(w http.ResponseWriter, r *http.Request) {

@@ -10,10 +10,10 @@ import (
 	"github.com/nats-io/nats.go/jetstream"
 	"github.com/spf13/viper"
 
-	"github.com/luxfi/mpc/pkg/event"
-	"github.com/luxfi/mpc/pkg/logger"
-	"github.com/luxfi/mpc/pkg/messaging"
-	"github.com/luxfi/mpc/pkg/mpc"
+	"lux.network/mpc/pkg/event"
+	"lux.network/mpc/pkg/logger"
+	"lux.network/mpc/pkg/messaging"
+	"lux.network/mpc/pkg/mpc"
 )
 
 const (

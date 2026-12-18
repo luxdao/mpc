@@ -13,7 +13,7 @@ import (
 
 	"github.com/cronokirby/saferith"
 	r255 "github.com/gtank/ristretto255"
-	"github.com/luxfi/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/curve"
 )
 
 // ristretto255Order is l = 2^252 + 27742317777372353535851937790883648493.

@@ -3,12 +3,12 @@ package kvstore
 import (
 	"errors"
 
-	"github.com/luxfi/database"
-	"github.com/luxfi/database/encdb"
-	"github.com/luxfi/database/zapdb"
-	"github.com/luxfi/metric"
+	"lux.network/database"
+	"lux.network/database/encdb"
+	"lux.network/database/zapdb"
+	"lux.network/metric"
 
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/logger"
 )
 
 var (

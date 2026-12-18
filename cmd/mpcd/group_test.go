@@ -10,13 +10,13 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/frost"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/frost"
 
-	"github.com/luxfi/mpc/internal/ceremony"
-	"github.com/luxfi/mpc/pkg/mpc"
-	revealpkg "github.com/luxfi/mpc/pkg/reveal"
+	"lux.network/mpc/internal/ceremony"
+	"lux.network/mpc/pkg/mpc"
+	revealpkg "lux.network/mpc/pkg/reveal"
 )
 
 // desk is one node's local store, held in memory for the length of a test.

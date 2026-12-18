@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/intent"
+	"lux.network/mpc/pkg/intent"
 )
 
 func ci(to string) *intent.CanonicalIntent {

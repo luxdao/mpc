@@ -18,7 +18,7 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/intent"
+	"lux.network/mpc/pkg/intent"
 )
 
 // FHEVerifier-side errors. Distinct from LocalVerifier errors so the audit

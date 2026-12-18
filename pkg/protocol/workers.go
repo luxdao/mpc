@@ -3,8 +3,8 @@ package protocol
 import (
 	"runtime"
 
-	"github.com/luxfi/threshold/pkg/pool"
-	thresholdProtocol "github.com/luxfi/threshold/pkg/protocol"
+	"lux.network/threshold/pkg/pool"
+	thresholdProtocol "lux.network/threshold/pkg/protocol"
 )
 
 // MaxProtocolWorkers caps per-session worker goroutines so containers running

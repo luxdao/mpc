@@ -10,16 +10,16 @@ import (
 	"math/big"
 	"sync"
 
-	log "github.com/luxfi/log"
-	mpsEcdsa "github.com/luxfi/threshold/pkg/ecdsa"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	mpsProtocol "github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/cmp"
-	"github.com/luxfi/threshold/protocols/cmp/config"
+	log "lux.network/log"
+	mpsEcdsa "lux.network/threshold/pkg/ecdsa"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	mpsProtocol "lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/cmp"
+	"lux.network/threshold/protocols/cmp/config"
 
-	"github.com/luxfi/mpc/pkg/protocol"
+	"lux.network/mpc/pkg/protocol"
 )
 
 // CGGMP21Protocol implements the Protocol interface using CGGMP21

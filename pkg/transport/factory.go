@@ -65,8 +65,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/luxfi/mpc/pkg/kvstore"
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/logger"
 )
 
 // FactoryConfig configures the consensus-embedded transport stack

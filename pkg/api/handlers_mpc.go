@@ -24,9 +24,9 @@ import (
 
 	"github.com/hanzoai/orm"
 
-	"github.com/luxfi/mpc/pkg/db"
-	"github.com/luxfi/mpc/pkg/types"
-	"github.com/luxfi/mpc/pkg/webauthn"
+	"lux.network/mpc/pkg/db"
+	"lux.network/mpc/pkg/types"
+	"lux.network/mpc/pkg/webauthn"
 )
 
 // logBiometricBindingWarning records a structured warning when the R3-8

@@ -27,7 +27,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/wallet"
+	"lux.network/mpc/pkg/wallet"
 )
 
 // tieredWalletRegistry holds the global registry. Accessed via the

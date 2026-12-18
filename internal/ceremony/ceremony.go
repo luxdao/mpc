@@ -21,10 +21,10 @@ import (
 	"sync"
 	"time"
 
-	log "github.com/luxfi/log"
-	mpcprotocol "github.com/luxfi/mpc/pkg/protocol"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
+	log "lux.network/log"
+	mpcprotocol "lux.network/mpc/pkg/protocol"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
 )
 
 // Timeout bounds a whole ceremony so a stalled protocol fails in seconds

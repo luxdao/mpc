@@ -6,7 +6,7 @@ import (
 
 	"github.com/hanzoai/orm"
 
-	"github.com/luxfi/mpc/pkg/db"
+	"lux.network/mpc/pkg/db"
 )
 
 func (s *Server) handleListWebhooks(w http.ResponseWriter, r *http.Request) {

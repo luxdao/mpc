@@ -14,8 +14,8 @@ import (
 
 	"github.com/hanzoai/orm"
 
-	"github.com/luxfi/mpc/pkg/db"
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/db"
+	"lux.network/mpc/pkg/types"
 )
 
 // handleTradeSubmit accepts a trade from the ATS and creates a pending approval.

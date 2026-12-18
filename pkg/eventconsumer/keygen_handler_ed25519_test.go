@@ -5,10 +5,10 @@ import (
 	"crypto/rand"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/curve"
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/mpc/pkg/event"
+	"lux.network/mpc/pkg/event"
 )
 
 // assertKeygenResultConsistent is the last gate before a wallet is announced.

@@ -9,8 +9,8 @@ import (
 
 	"github.com/nats-io/nats.go"
 
-	"github.com/luxfi/mpc/pkg/logger"
-	"github.com/luxfi/mpc/pkg/messaging"
+	"lux.network/mpc/pkg/logger"
+	"lux.network/mpc/pkg/messaging"
 )
 
 const (

@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	luxhsm "github.com/luxfi/hsm"
+	luxhsm "lux.network/hsm"
 )
 
 // YubiHSMProvider produces ECDSA-P256 approval signatures via a Yubico

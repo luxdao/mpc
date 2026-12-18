@@ -32,8 +32,8 @@ import (
 	"strings"
 	"sync"
 
-	mpcapi "github.com/luxfi/mpc/pkg/api"
-	"github.com/luxfi/mpc/pkg/types"
+	mpcapi "lux.network/mpc/pkg/api"
+	"lux.network/mpc/pkg/types"
 )
 
 // Boundary errors surfaced by the cache / request validation. The HTTP handler

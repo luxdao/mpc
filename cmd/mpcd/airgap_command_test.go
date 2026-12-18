@@ -6,7 +6,7 @@ package main
 import (
 	"testing"
 
-	"github.com/luxfi/hsm"
+	"lux.network/hsm"
 )
 
 // TestAirgapProvidersRoundTripFactory enforces the contract documented

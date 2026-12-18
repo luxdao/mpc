@@ -1,4 +1,4 @@
-module github.com/luxfi/mpc
+module lux.network/mpc
 
 go 1.27.1
 
@@ -31,17 +31,6 @@ require (
 	github.com/hanzoai/sqlite v0.4.0
 	github.com/hanzos3/go-sdk v1.0.2
 	github.com/hashicorp/consul/api v1.33.7
-	github.com/luxfi/cc v0.3.0
-	github.com/luxfi/crypto v1.20.2
-	github.com/luxfi/database v1.21.5
-	github.com/luxfi/fhe v1.11.3
-	github.com/luxfi/geth v1.20.2
-	github.com/luxfi/hsm v1.1.3
-	github.com/luxfi/lattice/v7 v7.1.4
-	github.com/luxfi/log v1.4.3
-	github.com/luxfi/metric v1.8.1
-	github.com/luxfi/threshold v1.12.16
-	github.com/luxfi/zap v1.2.6
 	github.com/mitchellh/mapstructure v1.5.0
 	github.com/mr-tron/base58 v1.3.0
 	github.com/nats-io/nats.go v1.50.0
@@ -55,6 +44,17 @@ require (
 	golang.org/x/crypto v0.54.0
 	golang.org/x/term v0.45.0
 	google.golang.org/api v0.275.0
+	lux.network/cc v0.3.2
+	lux.network/crypto v1.20.18
+	lux.network/database v1.21.7
+	lux.network/fhe v1.11.5
+	lux.network/geth v1.20.7
+	lux.network/hsm v1.2.2
+	lux.network/lattice/v7 v7.1.9
+	lux.network/log v1.6.5
+	lux.network/metric v1.11.5
+	lux.network/threshold v1.12.21
+	lux.network/zap v1.2.13
 )
 
 require (
@@ -71,7 +71,7 @@ require (
 	github.com/Azure/azure-sdk-for-go/sdk/internal v1.12.0 // indirect
 	github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal v1.2.0 // indirect
 	github.com/AzureAD/microsoft-authentication-library-for-go v1.6.0 // indirect
-	github.com/agl/ed25519 v0.0.0-20200225211852-fd4d107ace12 // indirect
+	github.com/agl/ed25519 v0.0.0-20170116200512-5312a6153412 // indirect
 	github.com/andybalholm/brotli v1.2.1 // indirect
 	github.com/ansel1/merry v1.8.1 // indirect
 	github.com/ansel1/merry/v2 v2.2.2 // indirect
@@ -138,7 +138,6 @@ require (
 	github.com/hanzoai/pubsub-go v1.0.0 // indirect
 	github.com/hanzoai/sqlcipher v0.1.1 // indirect
 	github.com/hanzoai/tasks v1.52.0 // indirect
-	github.com/hanzoai/vfs v0.4.3 // indirect
 	github.com/hanzoai/xorm v1.4.4 // indirect
 	github.com/hanzokv/go/v9 v9.22.0 // indirect
 	github.com/hanzos3/crc64nvme v1.1.2 // indirect
@@ -160,33 +159,37 @@ require (
 	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
 	github.com/jackc/pgx/v5 v5.9.1 // indirect
 	github.com/jackc/puddle/v2 v2.2.2 // indirect
-	github.com/klauspost/compress v1.18.6 // indirect
+	github.com/klauspost/compress v1.19.1 // indirect
 	github.com/klauspost/cpuid/v2 v2.3.0 // indirect
 	github.com/klauspost/crc32 v1.3.0 // indirect
 	github.com/kylelemons/godebug v1.1.0 // indirect
 	github.com/luxfi/accel v1.2.4 // indirect
 	github.com/luxfi/age v1.6.0 // indirect
 	github.com/luxfi/cache v1.3.1 // indirect
-	github.com/luxfi/compress v0.1.1 // indirect
-	github.com/luxfi/concurrent v0.1.1 // indirect
 	github.com/luxfi/consensus v1.36.81 // indirect
 	github.com/luxfi/constants v1.6.2 // indirect
 	github.com/luxfi/container v0.2.2 // indirect
 	github.com/luxfi/corona v0.10.4 // indirect
-	github.com/luxfi/crypto/ipa v1.2.4 // indirect
+	github.com/luxfi/crypto v1.20.2 // indirect
 	github.com/luxfi/dkg v0.3.5 // indirect
+	github.com/luxfi/fhe v1.8.2 // indirect
+	github.com/luxfi/geth v1.20.2 // indirect
 	github.com/luxfi/ids v1.3.2 // indirect
+	github.com/luxfi/lattice/v7 v7.1.4 // indirect
 	github.com/luxfi/lens v0.2.1 // indirect
+	github.com/luxfi/log v1.4.3 // indirect
 	github.com/luxfi/magnetar v1.2.3 // indirect
 	github.com/luxfi/math v1.5.1 // indirect
 	github.com/luxfi/math/big v0.1.0 // indirect
 	github.com/luxfi/mdns v0.1.1 // indirect
+	github.com/luxfi/metric v1.8.1 // indirect
 	github.com/luxfi/mlwe v0.3.0 // indirect
 	github.com/luxfi/mock v0.1.1 // indirect
 	github.com/luxfi/pq v1.1.2 // indirect
 	github.com/luxfi/pulsar v1.9.2 // indirect
 	github.com/luxfi/sampler v1.1.0 // indirect
-	github.com/luxfi/zapdb v1.10.6 // indirect
+	github.com/luxfi/threshold v1.12.3 // indirect
+	github.com/luxfi/zap v1.2.6 // indirect
 	github.com/mattn/go-colorable v0.1.15 // indirect
 	github.com/mattn/go-isatty v0.0.22 // indirect
 	github.com/mgutz/ansi v0.0.0-20200706080929-d51e80ef957d // indirect
@@ -215,7 +218,6 @@ require (
 	github.com/spf13/cast v1.10.0 // indirect
 	github.com/spf13/cobra v1.10.2 // indirect
 	github.com/spf13/pflag v1.0.10 // indirect
-	github.com/stretchr/objx v0.5.3 // indirect
 	github.com/subosito/gotenv v1.6.0 // indirect
 	github.com/supranational/blst v0.3.16 // indirect
 	github.com/syndtr/goleveldb v1.0.1-0.20220721030215-126854af5e6d // indirect
@@ -231,7 +233,10 @@ require (
 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.67.0 // indirect
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0 // indirect
 	go.opentelemetry.io/otel v1.44.0 // indirect
+	go.opentelemetry.io/otel/log v0.20.0 // indirect
 	go.opentelemetry.io/otel/metric v1.44.0 // indirect
+	go.opentelemetry.io/otel/sdk v1.44.0 // indirect
+	go.opentelemetry.io/otel/sdk/log v0.20.0 // indirect
 	go.opentelemetry.io/otel/trace v1.44.0 // indirect
 	go.uber.org/atomic v1.11.0 // indirect
 	go.uber.org/mock v0.6.0 // indirect
@@ -241,7 +246,7 @@ require (
 	golang.org/x/exp v0.0.0-20260529124908-c761662dc8c9 // indirect
 	golang.org/x/image v0.38.0 // indirect
 	golang.org/x/mod v0.37.0 // indirect
-	golang.org/x/net v0.56.0 // indirect
+	golang.org/x/net v0.57.0 // indirect
 	golang.org/x/oauth2 v0.36.0 // indirect
 	golang.org/x/sync v0.22.0 // indirect
 	golang.org/x/sys v0.47.0 // indirect
@@ -253,9 +258,29 @@ require (
 	google.golang.org/genproto/googleapis/api v0.0.0-20260615183401-62b3387ff324 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260622175928-b703f567277d // indirect
 	google.golang.org/grpc v1.81.1 // indirect
-	google.golang.org/protobuf v1.36.11 // indirect
+	google.golang.org/protobuf v1.36.12-0.20260120151049-f2248ac996af // indirect
 	gopkg.in/natefinch/lumberjack.v2 v2.2.1 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
+	hanzo.ai/vfs v0.7.3 // indirect
+	lux.network/accel v1.3.4 // indirect
+	lux.network/age v1.6.1 // indirect
+	lux.network/cache v1.3.7 // indirect
+	lux.network/compress v0.1.5 // indirect
+	lux.network/concurrent v0.1.3 // indirect
+	lux.network/container v0.2.8 // indirect
+	lux.network/corona v0.10.8 // indirect
+	lux.network/crypto/ipa v1.2.5 // indirect
+	lux.network/dkg v0.5.2 // indirect
+	lux.network/ids v1.3.6 // indirect
+	lux.network/lens v0.2.4 // indirect
+	lux.network/magnetar v1.4.2 // indirect
+	lux.network/math v1.5.6 // indirect
+	lux.network/mdns v0.2.2 // indirect
+	lux.network/mlwe v0.3.1 // indirect
+	lux.network/mock v0.2.1 // indirect
+	lux.network/pq v1.1.3 // indirect
+	lux.network/pulsar v1.9.8 // indirect
+	lux.network/zapdb v1.10.8 // indirect
 	modernc.org/libc v1.72.3 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.11.0 // indirect
@@ -268,14 +293,7 @@ require (
 // v0.1.1 (not v0.1.0): v0.1.0's git bytes were force-republished, so its zip
 // hash diverges from the immutable sum.golang.org pin and no copy verifies;
 // v0.1.1 is the clean patch the proxy + checksum db agree on.
-replace github.com/agl/ed25519 => github.com/luxfi/edwards25519 v0.1.1
-
-replace github.com/luxfi/log v1.3.0 => github.com/luxfi/log v1.4.1
 
 // luxfi/genesis v1.5.21 / v1.5.22 are missing from proxy.golang.org; no
 // luxfi/mpc code path imports them, but transitive resolution can pick them
 // up. Excluded until genesis retags.
-exclude (
-	github.com/luxfi/genesis v1.5.21
-	github.com/luxfi/genesis v1.5.22
-)

@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/thresholdd"
+	"lux.network/threshold/pkg/thresholdd"
 )
 
 func TestChainProfileFromString(t *testing.T) {

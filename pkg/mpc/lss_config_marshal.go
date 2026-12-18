@@ -4,9 +4,9 @@ import (
 	"fmt"
 
 	"github.com/fxamacker/cbor/v2"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	lssConfig "github.com/luxfi/threshold/protocols/lss/config"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	lssConfig "lux.network/threshold/protocols/lss/config"
 )
 
 // lssConfigMarshal is the CBOR-friendly representation of LSS Config

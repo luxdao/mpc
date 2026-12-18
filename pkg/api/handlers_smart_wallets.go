@@ -7,9 +7,9 @@ import (
 
 	"github.com/hanzoai/orm"
 
-	"github.com/luxfi/mpc/pkg/db"
-	"github.com/luxfi/mpc/pkg/smart"
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/db"
+	"lux.network/mpc/pkg/smart"
+	"lux.network/mpc/pkg/types"
 )
 
 func (s *Server) handleDeploySmartWallet(w http.ResponseWriter, r *http.Request) {

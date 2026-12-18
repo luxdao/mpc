@@ -10,14 +10,14 @@ import (
 	"sync"
 
 	"github.com/fxamacker/cbor/v2"
-	log "github.com/luxfi/log"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	mpsProtocol "github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/frost"
+	log "lux.network/log"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	mpsProtocol "lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/frost"
 
-	"github.com/luxfi/mpc/pkg/protocol"
+	"lux.network/mpc/pkg/protocol"
 )
 
 // FROSTProtocol implements the Protocol interface using FROST for EdDSA

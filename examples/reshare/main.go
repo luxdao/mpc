@@ -7,11 +7,11 @@ import (
 	"syscall"
 
 	"github.com/google/uuid"
-	"github.com/luxfi/mpc/pkg/client"
-	"github.com/luxfi/mpc/pkg/config"
-	"github.com/luxfi/mpc/pkg/event"
-	"github.com/luxfi/mpc/pkg/logger"
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/client"
+	"lux.network/mpc/pkg/config"
+	"lux.network/mpc/pkg/event"
+	"lux.network/mpc/pkg/logger"
+	"lux.network/mpc/pkg/types"
 	"github.com/nats-io/nats.go"
 	"github.com/spf13/viper"
 )

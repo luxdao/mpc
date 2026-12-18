@@ -22,7 +22,7 @@ import (
 	"errors"
 	"strings"
 
-	lattice "github.com/luxfi/lattice/v7/types"
+	lattice "lux.network/lattice/v7/types"
 )
 
 // GPUArch identifies the architectural family of a GPU. The scheduler uses

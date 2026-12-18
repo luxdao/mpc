@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/luxfi/mpc/pkg/kvstore"
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/logger"
 )
 
 func main() {

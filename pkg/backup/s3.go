@@ -11,8 +11,8 @@ import (
 	s3 "github.com/hanzos3/go-sdk"
 	"github.com/hanzos3/go-sdk/pkg/credentials"
 
-	"github.com/luxfi/mpc/pkg/kvstore"
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/logger"
 )
 
 // S3Config configures S3-compatible backup storage

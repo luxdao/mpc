@@ -12,13 +12,13 @@ import (
 	"github.com/nats-io/nats.go"
 	"github.com/spf13/viper"
 
-	"github.com/luxfi/mpc/pkg/event"
-	"github.com/luxfi/mpc/pkg/identity"
-	"github.com/luxfi/mpc/pkg/keyinfo"
-	"github.com/luxfi/mpc/pkg/logger"
-	"github.com/luxfi/mpc/pkg/messaging"
-	"github.com/luxfi/mpc/pkg/mpc"
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/event"
+	"lux.network/mpc/pkg/identity"
+	"lux.network/mpc/pkg/keyinfo"
+	"lux.network/mpc/pkg/logger"
+	"lux.network/mpc/pkg/messaging"
+	"lux.network/mpc/pkg/mpc"
+	"lux.network/mpc/pkg/types"
 )
 
 const (

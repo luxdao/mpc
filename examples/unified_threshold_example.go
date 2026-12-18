@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/luxfi/mpc/pkg/threshold"
+	"lux.network/mpc/pkg/threshold"
 )
 
 func main() {

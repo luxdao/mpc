@@ -8,13 +8,13 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/frost"
-	tr "github.com/luxfi/threshold/protocols/reveal"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/frost"
+	tr "lux.network/threshold/protocols/reveal"
 
-	"github.com/luxfi/mpc/internal/ceremony"
-	"github.com/luxfi/mpc/pkg/mpc"
+	"lux.network/mpc/internal/ceremony"
+	"lux.network/mpc/pkg/mpc"
 )
 
 const (

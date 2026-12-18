@@ -10,8 +10,8 @@ import (
 
 	"github.com/hanzoai/orm"
 
-	"github.com/luxfi/mpc/pkg/db"
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/db"
+	"lux.network/mpc/pkg/types"
 )
 
 func (s *Server) handleCreateTransaction(w http.ResponseWriter, r *http.Request) {

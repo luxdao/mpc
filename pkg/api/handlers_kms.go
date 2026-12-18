@@ -13,7 +13,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/types"
 )
 
 // ValidatorKeySet holds the MPC wallet reference for a validator's custodied

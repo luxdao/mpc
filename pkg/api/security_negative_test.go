@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/mpc/pkg/db"
-	"github.com/luxfi/mpc/pkg/mpc"
+	"lux.network/mpc/pkg/db"
+	"lux.network/mpc/pkg/mpc"
 )
 
 // ============================================================================

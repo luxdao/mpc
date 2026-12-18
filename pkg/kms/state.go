@@ -30,7 +30,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/database"
+	"lux.network/database"
 )
 
 // Errors surfaced by the store + gate. Callers MUST distinguish — a

@@ -22,12 +22,12 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/zap"
+	"lux.network/zap"
 
-	"github.com/luxfi/mpc/pkg/logger"
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/logger"
+	"lux.network/mpc/pkg/types"
 
-	kmszap "github.com/luxfi/mpc/pkg/zap"
+	kmszap "lux.network/mpc/pkg/zap"
 )
 
 // KMS-facing opcode constants. These are the contract with

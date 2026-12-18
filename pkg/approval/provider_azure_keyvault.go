@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	luxhsm "github.com/luxfi/hsm"
+	luxhsm "lux.network/hsm"
 )
 
 // AzureKeyVaultProvider produces ES256 (P-256) approval signatures via

@@ -22,8 +22,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/crypto"
+	"lux.network/geth/common"
 )
 
 // digestLen is the width of an EVM signing digest: Keccak256 is 32 bytes, and

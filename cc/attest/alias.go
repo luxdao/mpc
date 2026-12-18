@@ -21,7 +21,7 @@
 // republishes against the leaf and mpc's tfhe dependency is resolved.
 package attest
 
-import cc "github.com/luxfi/cc/attest"
+import cc "lux.network/cc/attest"
 
 // Re-exported types. Type aliases ⇒ identical types to the leaf, so the
 // kms.CompositeAttestation release-gate interface is satisfied by values

@@ -19,11 +19,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/fhe"
-	"github.com/luxfi/lattice/v7/multiparty"
-	"github.com/luxfi/lattice/v7/utils/sampling"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/protocols/tfhe"
+	"lux.network/fhe"
+	"lux.network/lattice/v7/multiparty"
+	"lux.network/lattice/v7/utils/sampling"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/protocols/tfhe"
 )
 
 var ceremonyNoise = []byte("lux-mpc-tfhe-session-test-noise-seed-v1")

@@ -3,11 +3,11 @@ package mpc
 import (
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/mpc/internal/ceremony"
+	"lux.network/mpc/internal/ceremony"
 )
 
 // The in-process ceremony driver itself lives in internal/ceremony, shared with

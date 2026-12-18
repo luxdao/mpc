@@ -27,7 +27,7 @@ import (
 
 	"github.com/mr-tron/base58"
 
-	"github.com/luxfi/mpc/pkg/address"
+	"lux.network/mpc/pkg/address"
 
 	"github.com/nats-io/nats.go"
 	"github.com/spf13/viper"
@@ -36,24 +36,24 @@ import (
 	"github.com/hanzoai/base"
 	"github.com/hanzoai/base/apis"
 	"github.com/hanzoai/base/core"
-	"github.com/luxfi/hsm"
+	"lux.network/hsm"
 
-	uimpc "github.com/luxfi/mpc/ui"
+	uimpc "lux.network/mpc/ui"
 
-	"github.com/luxfi/threshold/pkg/thresholdd"
+	"lux.network/threshold/pkg/thresholdd"
 
-	mpcapi "github.com/luxfi/mpc/pkg/api"
-	"github.com/luxfi/mpc/pkg/backup"
-	"github.com/luxfi/mpc/pkg/db"
-	"github.com/luxfi/mpc/pkg/event"
-	"github.com/luxfi/mpc/pkg/eventconsumer"
-	"github.com/luxfi/mpc/pkg/keyinfo"
-	"github.com/luxfi/mpc/pkg/kvstore"
-	"github.com/luxfi/mpc/pkg/logger"
-	"github.com/luxfi/mpc/pkg/messaging"
-	"github.com/luxfi/mpc/pkg/mpc"
-	"github.com/luxfi/mpc/pkg/transport"
-	"github.com/luxfi/mpc/pkg/types"
+	mpcapi "lux.network/mpc/pkg/api"
+	"lux.network/mpc/pkg/backup"
+	"lux.network/mpc/pkg/db"
+	"lux.network/mpc/pkg/event"
+	"lux.network/mpc/pkg/eventconsumer"
+	"lux.network/mpc/pkg/keyinfo"
+	"lux.network/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/logger"
+	"lux.network/mpc/pkg/messaging"
+	"lux.network/mpc/pkg/mpc"
+	"lux.network/mpc/pkg/transport"
+	"lux.network/mpc/pkg/types"
 )
 
 const (

@@ -16,8 +16,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/mpc/pkg/intent"
-	"github.com/luxfi/mpc/pkg/risk"
+	"lux.network/mpc/pkg/intent"
+	"lux.network/mpc/pkg/risk"
 )
 
 // Verifier-side errors. Each is returned to the caller to fail the sign.

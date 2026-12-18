@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 // Quorum describes how to reach the MPC signing oracle over HTTP. It is the

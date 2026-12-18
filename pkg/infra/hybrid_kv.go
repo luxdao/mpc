@@ -1,7 +1,7 @@
 package infra
 
 import (
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/logger"
 )
 
 // HybridKV implements KV by routing key share material to an encrypted store

@@ -16,7 +16,7 @@ import (
 	"github.com/urfave/cli/v3"
 	"golang.org/x/term"
 
-	"github.com/luxfi/mpc/pkg/common/pathutil"
+	"lux.network/mpc/pkg/common/pathutil"
 )
 
 // Identity structure (for identity.json)

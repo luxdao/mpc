@@ -13,12 +13,12 @@ import (
 	chimw "github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
 
-	"github.com/luxfi/mpc/pkg/custody"
-	"github.com/luxfi/mpc/pkg/db"
-	"github.com/luxfi/mpc/pkg/txtracker"
-	"github.com/luxfi/mpc/pkg/types"
-	"github.com/luxfi/mpc/pkg/wallet"
-	"github.com/luxfi/mpc/pkg/webauthn"
+	"lux.network/mpc/pkg/custody"
+	"lux.network/mpc/pkg/db"
+	"lux.network/mpc/pkg/txtracker"
+	"lux.network/mpc/pkg/types"
+	"lux.network/mpc/pkg/wallet"
+	"lux.network/mpc/pkg/webauthn"
 )
 
 // MPCBackend is the interface the API layer uses to trigger MPC operations.

@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	luxhsm "github.com/luxfi/hsm"
+	luxhsm "lux.network/hsm"
 )
 
 // AWSKMSProvider produces ECDSA-P256 / secp256k1 approval signatures using

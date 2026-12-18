@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/crypto/mldsa"
+	"lux.network/crypto/mldsa"
 )
 
 // MLDSAProvider produces ML-DSA-65 (FIPS 204, NIST level 3) post-quantum

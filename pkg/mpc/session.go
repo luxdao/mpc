@@ -5,17 +5,17 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/party"
 	"github.com/nats-io/nats.go"
 	"github.com/rs/zerolog"
 
-	"github.com/luxfi/mpc/pkg/common/errors"
-	"github.com/luxfi/mpc/pkg/encoding"
-	"github.com/luxfi/mpc/pkg/identity"
-	"github.com/luxfi/mpc/pkg/keyinfo"
-	"github.com/luxfi/mpc/pkg/kvstore"
-	"github.com/luxfi/mpc/pkg/messaging"
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/common/errors"
+	"lux.network/mpc/pkg/encoding"
+	"lux.network/mpc/pkg/identity"
+	"lux.network/mpc/pkg/keyinfo"
+	"lux.network/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/messaging"
+	"lux.network/mpc/pkg/types"
 )
 
 const (

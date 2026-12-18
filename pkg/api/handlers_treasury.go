@@ -26,7 +26,7 @@ import (
 
 	"github.com/hanzoai/orm"
 
-	"github.com/luxfi/mpc/pkg/db"
+	"lux.network/mpc/pkg/db"
 )
 
 // platformHSMKeyPathPrefix is the fixed prefix every treasury `platform_hsm`

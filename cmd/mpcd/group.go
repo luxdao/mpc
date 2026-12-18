@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/luxfi/mpc/pkg/kvstore"
-	"github.com/luxfi/mpc/pkg/reveal"
+	"lux.network/mpc/pkg/kvstore"
+	"lux.network/mpc/pkg/reveal"
 )
 
 // groupHandler answers with the group key a caller seals to.

@@ -16,9 +16,9 @@ import (
 
 	"github.com/spf13/viper"
 
-	"github.com/luxfi/mpc/pkg/common/pathutil"
-	"github.com/luxfi/mpc/pkg/logger"
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/common/pathutil"
+	"lux.network/mpc/pkg/logger"
+	"lux.network/mpc/pkg/types"
 )
 
 // NodeIdentity represents a node's identity information

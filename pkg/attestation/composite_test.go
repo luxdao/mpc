@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	lattice "github.com/luxfi/lattice/v7/types"
+	lattice "lux.network/lattice/v7/types"
 )
 
 // fixedTime returns a deterministic timestamp used by every test envelope.

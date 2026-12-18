@@ -6,7 +6,7 @@ import (
 	"github.com/avast/retry-go"
 	"github.com/nats-io/nats.go"
 
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/logger"
 )
 
 type DirectMessaging interface {

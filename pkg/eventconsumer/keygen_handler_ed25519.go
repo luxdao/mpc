@@ -5,10 +5,10 @@ import (
 	"encoding/hex"
 	"fmt"
 
-	"github.com/luxfi/mpc/pkg/address"
-	"github.com/luxfi/mpc/pkg/event"
-	"github.com/luxfi/mpc/pkg/logger"
-	"github.com/luxfi/mpc/pkg/mpc"
+	"lux.network/mpc/pkg/address"
+	"lux.network/mpc/pkg/event"
+	"lux.network/mpc/pkg/logger"
+	"lux.network/mpc/pkg/mpc"
 )
 
 // runEd25519Keygen runs FROST distributed key generation over edwards25519 and

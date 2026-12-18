@@ -29,7 +29,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/threshold/pkg/thresholdd"
+	"lux.network/threshold/pkg/thresholdd"
 )
 
 // startEmbeddedDispatcher brings up the threshold ZAP dispatcher on an

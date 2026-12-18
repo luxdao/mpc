@@ -6,7 +6,7 @@ package registry
 import (
 	"errors"
 
-	lattice "github.com/luxfi/lattice/v7/types"
+	lattice "lux.network/lattice/v7/types"
 )
 
 // LanePolicy describes the trust + IO floor that a scheduling lane

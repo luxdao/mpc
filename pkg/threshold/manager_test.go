@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/mpc/pkg/threshold"
+	"lux.network/mpc/pkg/threshold"
 )
 
 func TestManager(t *testing.T) {

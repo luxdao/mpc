@@ -8,9 +8,9 @@ import (
 
 	"github.com/nats-io/nats.go"
 
-	"github.com/luxfi/mpc/pkg/logger"
-	"github.com/luxfi/mpc/pkg/mpc"
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/logger"
+	"lux.network/mpc/pkg/mpc"
+	"lux.network/mpc/pkg/types"
 )
 
 // handleSigningEventCGGMP21 handles signing events for CGGMP21 protocol

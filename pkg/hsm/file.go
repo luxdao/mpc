@@ -13,7 +13,7 @@ import (
 
 	"filippo.io/age"
 
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/logger"
 )
 
 // FileProvider implements Provider using the local filesystem.

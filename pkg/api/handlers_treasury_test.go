@@ -19,7 +19,7 @@ import (
 
 	"github.com/hanzoai/orm"
 
-	"github.com/luxfi/mpc/pkg/db"
+	"lux.network/mpc/pkg/db"
 )
 
 // seedRegulatorTreasury installs a treasury wallet + operation ready for the

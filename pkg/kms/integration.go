@@ -14,7 +14,7 @@ import (
 
 	"golang.org/x/crypto/scrypt"
 
-	"github.com/luxfi/mpc/pkg/logger"
+	"lux.network/mpc/pkg/logger"
 )
 
 // MPCKMSIntegration provides KMS integration for MPC nodes

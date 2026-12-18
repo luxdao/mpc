@@ -11,11 +11,11 @@ import (
 	"github.com/nats-io/nats.go"
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/mpc/pkg/event"
-	"github.com/luxfi/mpc/pkg/keyinfo"
-	"github.com/luxfi/mpc/pkg/messaging"
-	"github.com/luxfi/mpc/pkg/mpc"
-	"github.com/luxfi/mpc/pkg/types"
+	"lux.network/mpc/pkg/event"
+	"lux.network/mpc/pkg/keyinfo"
+	"lux.network/mpc/pkg/messaging"
+	"lux.network/mpc/pkg/mpc"
+	"lux.network/mpc/pkg/types"
 )
 
 func TestResolveKeygenCurves(t *testing.T) {
