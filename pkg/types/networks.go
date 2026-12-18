@@ -51,6 +51,14 @@ const (
 	// Other networks
 	NetworkTON        NetworkCode = "TON"
 	NetworkTONTestnet NetworkCode = "TON-testnet"
+
+	// Post-quantum threshold & hash-based networks (Corona, Pulsar-65 ML-DSA, Magnetar SLH-DSA)
+	NetworkCorona   NetworkCode = "CORONA"
+	NetworkPulsar   NetworkCode = "PULSAR"
+	NetworkMagnetar NetworkCode = "MAGNETAR"
+	NetworkLuxPQ    NetworkCode = "LUX-PQ"
+	NetworkHanzoPQ  NetworkCode = "HANZO-PQ"
+	NetworkZooPQ    NetworkCode = "ZOO-PQ"
 )
 
 // networkKeyType is the single table recording which chain signs with which
@@ -88,6 +96,17 @@ var networkKeyType = map[NetworkCode]KeyType{
 	NetworkDOT:        KeyTypeSR25519,
 	NetworkDOTTestnet: KeyTypeSR25519,
 	NetworkKSM:        KeyTypeSR25519,
+
+	// Post-quantum schemes:
+	//   - Corona: Module-LWE threshold signatures (Corona-SHA3)
+	//   - Pulsar: LP-4015 threshold FIPS 204 ML-DSA-65 (Lux / Hanzo / Zoo PQ custody default)
+	//   - Magnetar: FIPS 205 SLH-DSA hash-based PQ signatures
+	NetworkCorona:   KeyTypeCorona,
+	NetworkPulsar:   KeyTypePulsar,
+	NetworkMagnetar: KeyTypeMagnetar,
+	NetworkLuxPQ:    KeyTypePulsar,
+	NetworkHanzoPQ:  KeyTypePulsar,
+	NetworkZooPQ:    KeyTypePulsar,
 }
 
 // networkAlias maps the chain vocabulary this product stores on its own
@@ -121,6 +140,19 @@ var networkAlias = map[string]NetworkCode{
 	"polkadot": NetworkDOT,
 	"ksm":      NetworkKSM,
 	"kusama":   NetworkKSM,
+	"corona":      NetworkCorona,
+	"pulsar":      NetworkPulsar,
+	"pulsar-m-65": NetworkPulsar,
+	"pulsar-65":   NetworkPulsar,
+	"ml-dsa-65":   NetworkPulsar,
+	"mldsa":       NetworkPulsar,
+	"magnetar":    NetworkMagnetar,
+	"slh-dsa":     NetworkMagnetar,
+	"slhdsa":      NetworkMagnetar,
+	"lux-pq":      NetworkLuxPQ,
+	"hanzo-pq":    NetworkHanzoPQ,
+	"zoo-pq":      NetworkZooPQ,
+	"pq":          NetworkPulsar,
 }
 
 // ErrUnknownNetwork reports that a request named a network whose signing curve

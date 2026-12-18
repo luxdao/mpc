@@ -8,6 +8,9 @@ const (
 	KeyTypeSecp256k1 KeyType = "secp256k1"
 	KeyTypeEd25519   KeyType = "ed25519"
 	KeyTypeSR25519   KeyType = "sr25519"
+	KeyTypeCorona    KeyType = "corona"
+	KeyTypePulsar    KeyType = "pulsar"
+	KeyTypeMagnetar  KeyType = "magnetar"
 )
 
 // InitiatorMessage is anything that carries a payload to verify and its signature.
@@ -25,6 +28,7 @@ type GenerateKeyMessage struct {
 	WalletID  string   `json:"wallet_id"`
 	Curve     string   `json:"curve,omitempty"`
 	Curves    []string `json:"curves,omitempty"`
+	Protocol  string   `json:"protocol,omitempty"`
 	Signature []byte   `json:"signature"`
 }
 
@@ -77,10 +81,14 @@ func (m *SignTxMessage) InitiatorID() string {
 }
 
 func (m *GenerateKeyMessage) Raw() ([]byte, error) {
+	base := m.WalletID
 	if m.OrgID != "" {
-		return []byte(m.OrgID + ":" + m.WalletID), nil
+		base = m.OrgID + ":" + m.WalletID
 	}
-	return []byte(m.WalletID), nil
+	if m.Curve != "" || m.Protocol != "" {
+		return []byte(base + ":curve=" + m.Curve + ":protocol=" + m.Protocol), nil
+	}
+	return []byte(base), nil
 }
 
 func (m *GenerateKeyMessage) Sig() []byte {
